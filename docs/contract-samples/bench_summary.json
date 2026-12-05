@@ -1,0 +1,277 @@
+{
+  "meta": {
+    "compiler": "g++ 15.2.0",
+    "cpu": "AMD Ryzen 5 6600H with Radeon Graphics",
+    "flags": "-O2 -march=native -fno-omit-frame-pointer",
+    "pmu": true,
+    "pmu_reason": "ok",
+    "reps": 5,
+    "seed": 42
+  },
+  "results": [
+    {
+      "algorithm": "insertion",
+      "allocations": 0,
+      "comparisons": 99,
+      "kind": "iterative",
+      "max_depth": 0,
+      "moves": 198,
+      "n": 100,
+      "pmu": {
+        "branch_misses": 9,
+        "cycles": 10391,
+        "instructions": 28912,
+        "ipc": 2.782407852949668,
+        "llc_misses": 14
+      },
+      "scenario": "best",
+      "time_ns": {
+        "median": 2885.0,
+        "p25": 2795.0,
+        "p75": 2935.0
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "allocations": 0,
+      "comparisons": 199,
+      "kind": "iterative",
+      "max_depth": 0,
+      "moves": 398,
+      "n": 200,
+      "pmu": {
+        "branch_misses": 8,
+        "cycles": 18979,
+        "instructions": 57098,
+        "ipc": 3.0084830602244588,
+        "llc_misses": 20
+      },
+      "scenario": "best",
+      "time_ns": {
+        "median": 5390.0,
+        "p25": 5380.0,
+        "p75": 5430.0
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "allocations": 0,
+      "comparisons": 2391,
+      "kind": "iterative",
+      "max_depth": 0,
+      "moves": 2494,
+      "n": 100,
+      "pmu": {
+        "branch_misses": 646,
+        "cycles": 112912,
+        "instructions": 336155,
+        "ipc": 2.9771414907184357,
+        "llc_misses": 9
+      },
+      "scenario": "average",
+      "time_ns": {
+        "median": 32500.0,
+        "p25": 31228.0,
+        "p75": 34415.0
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "allocations": 0,
+      "comparisons": 10236,
+      "kind": "iterative",
+      "max_depth": 0,
+      "moves": 10440,
+      "n": 200,
+      "pmu": {
+        "branch_misses": 1935,
+        "cycles": 435272,
+        "instructions": 1385484,
+        "ipc": 3.183030381003143,
+        "llc_misses": 17
+      },
+      "scenario": "average",
+      "time_ns": {
+        "median": 128240.0,
+        "p25": 125585.0,
+        "p75": 133841.0
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "allocations": 0,
+      "comparisons": 4888,
+      "kind": "iterative",
+      "max_depth": 0,
+      "moves": 5039,
+      "n": 100,
+      "pmu": {
+        "branch_misses": 247,
+        "cycles": 222998,
+        "instructions": 704782,
+        "ipc": 3.1604857442667647,
+        "llc_misses": 9
+      },
+      "scenario": "worst",
+      "time_ns": {
+        "median": 64341.0,
+        "p25": 63759.0,
+        "p75": 65843.0
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "allocations": 0,
+      "comparisons": 19640,
+      "kind": "iterative",
+      "max_depth": 0,
+      "moves": 19916,
+      "n": 200,
+      "pmu": {
+        "branch_misses": 832,
+        "cycles": 839142,
+        "instructions": 2727573,
+        "ipc": 3.2504307971713966,
+        "llc_misses": 76
+      },
+      "scenario": "worst",
+      "time_ns": {
+        "median": 248505.0,
+        "p25": 242144.0,
+        "p75": 251953.0
+      }
+    },
+    {
+      "algorithm": "merge",
+      "allocations": 1,
+      "comparisons": 316,
+      "kind": "recursive",
+      "max_depth": 8,
+      "moves": 1344,
+      "n": 100,
+      "pmu": {
+        "branch_misses": 155,
+        "cycles": 84302,
+        "instructions": 256930,
+        "ipc": 3.047733149865958,
+        "llc_misses": 129
+      },
+      "scenario": "best",
+      "time_ns": {
+        "median": 24286.0,
+        "p25": 24085.0,
+        "p75": 26780.0
+      }
+    },
+    {
+      "algorithm": "merge",
+      "allocations": 1,
+      "comparisons": 732,
+      "kind": "recursive",
+      "max_depth": 9,
+      "moves": 3088,
+      "n": 200,
+      "pmu": {
+        "branch_misses": 179,
+        "cycles": 181777,
+        "instructions": 576604,
+        "ipc": 3.172040467165813,
+        "llc_misses": 91
+      },
+      "scenario": "best",
+      "time_ns": {
+        "median": 52498.0,
+        "p25": 52178.0,
+        "p75": 52879.0
+      }
+    },
+    {
+      "algorithm": "merge",
+      "allocations": 1,
+      "comparisons": 544,
+      "kind": "recursive",
+      "max_depth": 8,
+      "moves": 1344,
+      "n": 100,
+      "pmu": {
+        "branch_misses": 959,
+        "cycles": 86601,
+        "instructions": 228493,
+        "ipc": 2.638456830752532,
+        "llc_misses": 24
+      },
+      "scenario": "average",
+      "time_ns": {
+        "median": 24767.0,
+        "p25": 23594.0,
+        "p75": 25618.0
+      }
+    },
+    {
+      "algorithm": "merge",
+      "allocations": 1,
+      "comparisons": 1283,
+      "kind": "recursive",
+      "max_depth": 9,
+      "moves": 3088,
+      "n": 200,
+      "pmu": {
+        "branch_misses": 2872,
+        "cycles": 205681,
+        "instructions": 508908,
+        "ipc": 2.4742586821339843,
+        "llc_misses": 311
+      },
+      "scenario": "average",
+      "time_ns": {
+        "median": 59141.0,
+        "p25": 56967.0,
+        "p75": 61656.0
+      }
+    },
+    {
+      "algorithm": "merge",
+      "allocations": 1,
+      "comparisons": 370,
+      "kind": "recursive",
+      "max_depth": 8,
+      "moves": 1344,
+      "n": 100,
+      "pmu": {
+        "branch_misses": 364,
+        "cycles": 78059,
+        "instructions": 233361,
+        "ipc": 2.9895463687723387,
+        "llc_misses": 34
+      },
+      "scenario": "worst",
+      "time_ns": {
+        "median": 22542.0,
+        "p25": 21780.0,
+        "p75": 23574.0
+      }
+    },
+    {
+      "algorithm": "merge",
+      "allocations": 1,
+      "comparisons": 870,
+      "kind": "recursive",
+      "max_depth": 9,
+      "moves": 3088,
+      "n": 200,
+      "pmu": {
+        "branch_misses": 997,
+        "cycles": 167534,
+        "instructions": 516761,
+        "ipc": 3.0845141881647904,
+        "llc_misses": 177
+      },
+      "scenario": "worst",
+      "time_ns": {
+        "median": 48301.0,
+        "p25": 46488.0,
+        "p75": 53621.0
+      }
+    }
+  ]
+}

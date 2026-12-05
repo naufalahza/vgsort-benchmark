@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "algorithm": "merge",
+    "genre_filter": null,
+    "kind": "recursive",
+    "n": 500,
+    "pmu_enabled": false,
+    "publisher_filter": null,
+    "scenario": "average",
+    "seed": 42,
+    "validated_sorted": true
+  },
+  "metrics": {
+    "allocations": 1,
+    "comparisons": 3850,
+    "elapsed_ns": 373410,
+    "max_depth": 10,
+    "moves": 8976,
+    "pmu": null
+  },
+  "top_games": [
+    {
+      "genre": "Shooter",
+      "global_sales": 8.09,
+      "name": "GoldenEye 007",
+      "platform": "N64",
+      "publisher": "Nintendo",
+      "rank": 85,
+      "year": 1997
+    },
+    {
+      "genre": "Sports",
+      "global_sales": 6.59,
+      "name": "FIFA 15",
+      "platform": "PS4",
+      "publisher": "Electronic Arts",
+      "rank": 125,
+      "year": 2014
+    },
+    {
+      "genre": "Action",
+      "global_sales": 6.03,
+      "name": "Metal Gear Solid 4: Guns of the Patriots",
+      "platform": "PS3",
+      "publisher": "Konami Digital Entertainment",
+      "rank": 145,
+      "year": 2008
+    },
+    {
+      "genre": "Action",
+      "global_sales": 5.83,
+      "name": "LEGO Star Wars: The Complete Saga",
+      "platform": "Wii",
+      "publisher": "LucasArts",
+      "rank": 151,
+      "year": 2007
+    },
+    {
+      "genre": "Misc",
+      "global_sales": 5.42,
+      "name": "Minecraft",
+      "platform": "PS3",
+      "publisher": "Sony Computer Entertainment",
+      "rank": 169,
+      "year": 2014
+    }
+  ]
+}

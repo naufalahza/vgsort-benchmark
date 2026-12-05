@@ -1,0 +1,17 @@
+{
+  "algorithms": [
+    {
+      "kind": "iterative",
+      "name": "insertion"
+    },
+    {
+      "kind": "recursive",
+      "name": "merge"
+    }
+  ],
+  "compiler": "g++ 15.2.0",
+  "cpu": "AMD Ryzen 5 6600H with Radeon Graphics",
+  "flags": "-O2 -march=native -fno-omit-frame-pointer",
+  "pmu_available": true,
+  "pmu_reason": "ok"
+}

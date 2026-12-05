@@ -49,6 +49,7 @@ if(SORTBENCH_BUILD_TESTS)
         src/engine/tests/test_sorts.cpp
         src/engine/tests/test_scenario.cpp
         src/engine/tests/test_profiler.cpp
+        src/engine/tests/test_reporter.cpp
     )
     target_link_libraries(sortbench_tests PRIVATE sortbench_core GTest::gtest_main)
     target_compile_options(sortbench_tests PRIVATE -Wall -Wextra -Wpedantic)
