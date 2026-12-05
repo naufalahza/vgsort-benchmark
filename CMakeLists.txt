@@ -51,9 +51,11 @@ if(SORTBENCH_BUILD_TESTS)
         src/engine/tests/test_profiler.cpp
         src/engine/tests/test_reporter.cpp
     )
-    target_link_libraries(sortbench_tests PRIVATE sortbench_core GTest::gtest_main)
+    target_link_libraries(sortbench_tests PRIVATE
+      sortbench_core GTest::gtest_main)
     target_compile_options(sortbench_tests PRIVATE -Wall -Wextra -Wpedantic)
-    target_compile_definitions(sortbench_tests PRIVATE SORTBENCH_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+    target_compile_definitions(sortbench_tests PRIVATE
+      SORTBENCH_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
     include(GoogleTest)
     gtest_discover_tests(sortbench_tests)
 endif()

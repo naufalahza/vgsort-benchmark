@@ -1,4 +1,8 @@
 CompileFlags:
+  CompilationDatabase: build/debug
   Add:
     - -std=c++23
-    - "-I./src/cpp/include"
+  Remove:
+    - -fmodules-ts
+    - -fmodule-mapper=*
+    - -fdeps-format=*
