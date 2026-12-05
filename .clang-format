@@ -1,11 +1,8 @@
 ---
-BasedOnStyle: LLVM
 Language: Cpp
 Standard: c++23
+BasedOnStyle: LLVM
 IndentWidth: 4
 ColumnLimit: 100
-AccessModifierOffset: -4
-NamespaceIndentation: None
 PointerAlignment: Left
-SortIncludes: CaseSensitive
-...
+---
