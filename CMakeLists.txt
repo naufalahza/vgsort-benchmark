@@ -12,6 +12,12 @@ option(SORTBENCH_BUILD_TESTS  "Build unit tests" ON)
 find_package(CLI11 CONFIG REQUIRED)
 find_package(nlohmann_json CONFIG REQUIRED)
 
+set(SORTBENCH_EFFECTIVE_FLAGS "${CMAKE_CXX_FLAGS}")
+if(NOT SORTBENCH_EFFECTIVE_FLAGS)
+    set(SORTBENCH_EFFECTIVE_FLAGS "${CMAKE_BUILD_TYPE}")
+endif()
+string(STRIP "${SORTBENCH_EFFECTIVE_FLAGS}" SORTBENCH_EFFECTIVE_FLAGS)
+
 add_library(sortbench_core STATIC
     src/engine/core/csv_loader.cpp
     src/engine/core/scenario.cpp
@@ -24,6 +30,9 @@ add_library(sortbench_core STATIC
 target_include_directories(sortbench_core PUBLIC src/engine/include)
 target_link_libraries(sortbench_core PUBLIC nlohmann_json::nlohmann_json)
 target_compile_options(sortbench_core PRIVATE -Wall -Wextra -Wpedantic)
+target_compile_definitions(sortbench_core PRIVATE
+    SORTBENCH_BUILD_FLAGS="${SORTBENCH_EFFECTIVE_FLAGS}"
+)
 
 if(SORTBENCH_ENABLE_PMU AND CMAKE_SYSTEM_NAME STREQUAL "Linux")
     target_compile_definitions(sortbench_core PUBLIC SORTBENCH_HAS_PMU=1)
@@ -39,6 +48,7 @@ if(SORTBENCH_BUILD_TESTS)
     add_executable(sortbench_tests
         src/engine/tests/test_sorts.cpp
         src/engine/tests/test_scenario.cpp
+        src/engine/tests/test_profiler.cpp
     )
     target_link_libraries(sortbench_tests PRIVATE sortbench_core GTest::gtest_main)
     target_compile_options(sortbench_tests PRIVATE -Wall -Wextra -Wpedantic)
