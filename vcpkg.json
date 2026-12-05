@@ -1,0 +1,16 @@
+{
+  "name": "sortbench",
+  "version-string": "1.0.0",
+  "dependencies": [
+    "cli11",
+    "nlohmann-json"
+  ],
+  "features": {
+    "tests": {
+      "description": "Unit tests",
+      "dependencies": [
+        "gtest"
+      ]
+    }
+  }
+}

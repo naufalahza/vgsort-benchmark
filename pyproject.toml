@@ -1,0 +1,31 @@
+[project]
+name = "sortbench-dashboard"
+version = "1.0.0"
+description = "Interactive dashboard and statistical analysis for sortbench (Insertion Sort vs Merge Sort)"
+requires-python = ">=3.12"
+dependencies = [
+    "streamlit>=1.40",
+    "polars>=1.10",
+    "numpy>=2.1",
+    "scipy>=1.14",
+    "plotly>=5.24",
+    "kaleido>=0.2.1",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.7",
+    "pytest>=8.3",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src/dashboard"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src/dashboard"]
+testpaths = ["src/dashboard/tests"]

@@ -1,1 +1,29 @@
 app-spec.md
+
+# C++ / CMake / vcpkg build artifacts
+build/
+vcpkg_installed/
+compile_commands.json
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.exe
+Testing/
+
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# IDE / OS artifacts
+.vscode/
+.idea/
+.DS_Store
+*:Zone.Identifier
+*.swp
+*~
