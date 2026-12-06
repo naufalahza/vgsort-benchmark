@@ -23,7 +23,7 @@ from ui_common import (
 )
 
 st.set_page_config(page_title="Benchmark Report — sortbench", page_icon="📈", layout="wide")
-st.title("📈 Benchmark Report — Analisis Efisiensi Empiris vs Teoretis")
+st.title("Benchmark Report — Analisis Efisiensi Empiris vs Teoretis")
 st.caption(
     "Visualisasi waktu eksekusi median (+ IQR p25–p75), jumlah perbandingan, skala log-log, "
     "dan curve fitting SciPy (O(n²), O(n log n), O(n))."

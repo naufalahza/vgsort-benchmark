@@ -14,7 +14,7 @@ from analysis import (
 from ui_common import cached_bench_summary, resolve_summary_source
 
 st.set_page_config(page_title="ADR Insight — sortbench", page_icon="🧭", layout="wide")
-st.title("🧭 ADR Insight — Kapan Insertion Sort Lebih Menguntungkan dari Merge Sort?")
+st.title("ADR Insight — Kapan Insertion Sort Lebih Menguntungkan dari Merge Sort?")
 st.caption(
     "Bukti empiris *crossover point* n*, performa skenario update inkremental, dan panduan "
     "keputusan arsitektur (bahan pendukung `docs/ADR-001-insertion-vs-merge.md`)."
@@ -62,7 +62,7 @@ for col, scenario in zip(cols, avail_scenarios, strict=True):
         if cx.crossover_n is not None and cx.method == "empirical_interpolation":
             val = f"n ≈ {cx.crossover_n:.0f}"
         elif cx.insertion_faster_below:
-            val = "Insertion Unggul"
+            val = "Insertion"
         else:
             val = f"n < {int(cx.crossover_n or 0)}"
         st.metric(SCENARIO_LABELS.get(scenario, scenario), val)

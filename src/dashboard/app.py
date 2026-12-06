@@ -17,7 +17,7 @@ st.set_page_config(
     layout="wide",
 )
 
-st.title("🎮 sortbench — Video Game Sales Sorting & Benchmarking")
+st.title("sortbench — Video Game Sales Sorting & Benchmarking")
 st.caption(
     "Engine C++23 (Insertion Sort Iteratif vs Merge Sort Rekursif via Strategy Pattern) "
     "+ Dasbor Analisis Statistik & Profil Hardware PMU Linux"

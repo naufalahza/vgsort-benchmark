@@ -14,7 +14,7 @@ from ui_common import (
 )
 
 st.set_page_config(page_title="Sort Explorer — sortbench", page_icon="🔎", layout="wide")
-st.title("🔎 Sort Explorer — Urutkan Game Berdasarkan Global_Sales")
+st.title("Sort Explorer — Urutkan Game Berdasarkan Global_Sales")
 st.caption(
     "Seluruh proses pengurutan descending & pengukuran dijalankan oleh engine C++23 `sortbench` "
     "melalui kontrak `SortStrategy` (tanpa built-in sort Python)."
