@@ -68,6 +68,15 @@ def test_curve_fitting_r_squared_accuracy() -> None:
     fit_wrong = fit_complexity_model(n, y_quad, "linear")
     assert fit_quad.r_squared > fit_wrong.r_squared
 
+    # Zero-intercept pure leading-term models for log-log asymptotic plotting.
+    fit_quad0 = fit_complexity_model(n, 2.5 * (n**2), "quadratic", zero_intercept=True)
+    fit_nlogn0 = fit_complexity_model(n, 18.0 * n * np.log2(n), "nlogn", zero_intercept=True)
+    fit_lin0 = fit_complexity_model(n, 35.0 * n, "linear", zero_intercept=True)
+    assert fit_quad0.r_squared > 0.99999
+    assert fit_nlogn0.r_squared > 0.99999
+    assert fit_lin0.r_squared > 0.99999
+    assert len(fit_quad0.params) == 1
+
 
 def test_find_crossover_point_empirical_and_edge_cases() -> None:
     # Empirical crossing between n=20 (ins=100 < mrg=200) and n=60 (ins=500 > mrg=300).

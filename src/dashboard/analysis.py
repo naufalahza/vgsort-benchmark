@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import warnings
 from dataclasses import dataclass
 from pathlib import Path
@@ -29,6 +30,13 @@ SCENARIO_LABELS: dict[str, str] = {
     "average": "Average (Random)",
     "worst": "Worst (Reversed / Asc)",
     "incremental": "Incremental (Append k New)",
+}
+
+SCENARIO_COLORS: dict[str, str] = {
+    "best": "#54A24B",
+    "average": "#4C78A8",
+    "worst": "#E45756",
+    "incremental": "#F58518",
 }
 
 
@@ -130,6 +138,18 @@ def _model_quadratic_simple(n: np.ndarray, a: float, c: float) -> np.ndarray:
     return a * (n**2) + c
 
 
+def _model_linear_origin(n: np.ndarray, a: float) -> np.ndarray:
+    return a * n
+
+
+def _model_nlogn_origin(n: np.ndarray, a: float) -> np.ndarray:
+    return a * n * np.log2(np.maximum(n, 2.0))
+
+
+def _model_quadratic_origin(n: np.ndarray, a: float) -> np.ndarray:
+    return a * (n**2)
+
+
 def compute_r_squared(y_true: np.ndarray, y_pred: np.ndarray) -> float:
     """Compute coefficient of determination R^2."""
     ss_res = float(np.sum((y_true - y_pred) ** 2))
@@ -143,6 +163,7 @@ def fit_complexity_model(
     n_values: np.ndarray,
     y_values: np.ndarray,
     model: str,
+    zero_intercept: bool = False,
 ) -> CurveFitResult:
     """Fit a theoretical complexity model (`linear`, `nlogn`, `quadratic`) using SciPy."""
     n_arr = np.asarray(n_values, dtype=np.float64)
@@ -150,22 +171,44 @@ def fit_complexity_model(
     if n_arr.size < 2:
         raise ValueError("Curve fitting membutuhkan minimal 2 titik data.")
 
-    n_grid = np.linspace(float(np.min(n_arr)), float(np.max(n_arr)), 120)
+    n_min = float(np.min(n_arr))
+    n_max = float(np.max(n_arr))
+    if n_min > 0.0 and n_max > n_min:
+        n_grid = np.geomspace(n_min, n_max, 160)
+    else:
+        n_grid = np.linspace(n_min, n_max, 160)
 
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", OptimizeWarning)
         if model == "linear":
-            popt, _ = curve_fit(_model_linear, n_arr, y_arr, maxfev=10_000)
-            y_pred = _model_linear(n_arr, *popt)
-            y_grid = _model_linear(n_grid, *popt)
-            formula = f"{popt[0]:.3e}·n + {popt[1]:.3e}"
+            if zero_intercept:
+                popt, _ = curve_fit(_model_linear_origin, n_arr, y_arr, maxfev=10_000)
+                y_pred = _model_linear_origin(n_arr, *popt)
+                y_grid = _model_linear_origin(n_grid, *popt)
+                formula = f"{popt[0]:.3e}·n"
+            else:
+                popt, _ = curve_fit(_model_linear, n_arr, y_arr, maxfev=10_000)
+                y_pred = _model_linear(n_arr, *popt)
+                y_grid = _model_linear(n_grid, *popt)
+                formula = f"{popt[0]:.3e}·n + {popt[1]:.3e}"
         elif model == "nlogn":
-            popt, _ = curve_fit(_model_nlogn, n_arr, y_arr, maxfev=10_000)
-            y_pred = _model_nlogn(n_arr, *popt)
-            y_grid = _model_nlogn(n_grid, *popt)
-            formula = f"{popt[0]:.3e}·n·log₂(n) + {popt[1]:.3e}"
+            if zero_intercept:
+                popt, _ = curve_fit(_model_nlogn_origin, n_arr, y_arr, maxfev=10_000)
+                y_pred = _model_nlogn_origin(n_arr, *popt)
+                y_grid = _model_nlogn_origin(n_grid, *popt)
+                formula = f"{popt[0]:.3e}·n·log₂(n)"
+            else:
+                popt, _ = curve_fit(_model_nlogn, n_arr, y_arr, maxfev=10_000)
+                y_pred = _model_nlogn(n_arr, *popt)
+                y_grid = _model_nlogn(n_grid, *popt)
+                formula = f"{popt[0]:.3e}·n·log₂(n) + {popt[1]:.3e}"
         elif model == "quadratic":
-            if n_arr.size >= 3:
+            if zero_intercept:
+                popt, _ = curve_fit(_model_quadratic_origin, n_arr, y_arr, maxfev=10_000)
+                y_pred = _model_quadratic_origin(n_arr, *popt)
+                y_grid = _model_quadratic_origin(n_grid, *popt)
+                formula = f"{popt[0]:.3e}·n²"
+            elif n_arr.size >= 3:
                 popt, _ = curve_fit(_model_quadratic, n_arr, y_arr, maxfev=10_000)
                 y_pred = _model_quadratic(n_arr, *popt)
                 y_grid = _model_quadratic(n_grid, *popt)
@@ -470,14 +513,15 @@ def build_loglog_fit_figure(df: pl.DataFrame, scenario: str = "average") -> go.F
         )
 
         model = expected_model_for(algo, scenario)
-        fit = fit_complexity_model(n_vals, y_us, model)
+        model_label = {"linear": "a·n", "nlogn": "a·n·log₂(n)", "quadratic": "a·n²"}[model]
+        fit = fit_complexity_model(n_vals, y_us, model, zero_intercept=True)
         mask = fit.y_grid > 0
         fig.add_trace(
             go.Scatter(
                 x=fit.n_grid[mask],
                 y=fit.y_grid[mask],
                 mode="lines",
-                name=f"{algo.title()} fit {model} (R²={fit.r_squared:.4f})",
+                name=f"{algo.title()} fit {model_label} (R²={fit.r_squared:.4f})",
                 line={"color": color, "width": 2.2, "dash": "dash"},
             )
         )
@@ -551,7 +595,11 @@ def build_hardware_profile_figure(df: pl.DataFrame, scenario: str = "average") -
     return fig
 
 
-def build_crossover_figure(df: pl.DataFrame, scenarios: list[str] | None = None) -> go.Figure:
+def build_crossover_figure(
+    df: pl.DataFrame,
+    scenarios: list[str] | None = None,
+    annotate_crossovers: bool = True,
+) -> go.Figure:
     """Plot speedup ratio (t_insertion / t_merge) vs n to highlight crossover threshold (y = 1)."""
     fig = go.Figure()
     if df.is_empty():
@@ -560,6 +608,7 @@ def build_crossover_figure(df: pl.DataFrame, scenarios: list[str] | None = None)
     avail = df["scenario"].unique(maintain_order=True).to_list()
     selected = [s for s in (scenarios or avail) if s in avail]
 
+    all_n: list[float] = []
     for scenario in selected:
         ins = df.filter((pl.col("algorithm") == "insertion") & (pl.col("scenario") == scenario))
         mrg = df.filter((pl.col("algorithm") == "merge") & (pl.col("scenario") == scenario))
@@ -570,37 +619,100 @@ def build_crossover_figure(df: pl.DataFrame, scenarios: list[str] | None = None)
         )
         if joined.is_empty():
             continue
-        n_vals = joined["n"].to_numpy()
+        n_vals = joined["n"].to_numpy().astype(np.float64)
         ratio = joined["ins_ns"].to_numpy() / np.maximum(joined["mrg_ns"].to_numpy(), 1.0)
         order = np.argsort(n_vals)
+        ordered_n = n_vals[order].tolist()
+        all_n.extend(ordered_n)
+        color = SCENARIO_COLORS.get(scenario)
         fig.add_trace(
             go.Scatter(
-                x=n_vals[order].tolist(),
+                x=ordered_n,
                 y=ratio[order].tolist(),
                 mode="lines+markers",
                 name=SCENARIO_LABELS.get(scenario, scenario),
-                line={"width": 2.5},
+                line={"width": 2.5, **({"color": color} if color else {})},
                 marker={"size": 7},
             )
         )
 
-    fig.add_hline(
-        y=1.0,
-        line_dash="dot",
-        line_color="#222222",
-        annotation_text="Batas Impas (Insertion = Merge)",
-        annotation_position="top left",
+    # Horizontal break-even line at y = 1.0 (note: log-axis annotations use log10 coordinates).
+    fig.add_shape(
+        type="line",
+        x0=0.0,
+        x1=1.0,
+        y0=1.0,
+        y1=1.0,
+        xref="paper",
+        yref="y",
+        line={"dash": "dot", "color": "#222222", "width": 1.6},
     )
+    fig.add_annotation(
+        x=0.99,
+        y=0.0,  # log10(1.0) == 0.0 on Plotly log y-axis
+        xref="paper",
+        yref="y",
+        text="Batas Impas (Insertion = Merge)",
+        showarrow=False,
+        xanchor="right",
+        yanchor="bottom",
+        yshift=6,
+        font={"size": 12, "color": "#222222"},
+    )
+
+    if annotate_crossovers:
+        y_positions = {"average": 0.94, "worst": 0.84}
+        for scenario in selected:
+            cx = find_crossover_point(df, scenario)
+            if (
+                cx.crossover_n is None
+                or cx.crossover_n <= 0.0
+                or cx.method != "empirical_interpolation"
+            ):
+                continue
+            color = SCENARIO_COLORS.get(scenario, "#444444")
+            fig.add_shape(
+                type="line",
+                x0=cx.crossover_n,
+                x1=cx.crossover_n,
+                y0=0.0,
+                y1=1.0,
+                xref="x",
+                yref="paper",
+                line={"dash": "dash", "color": color, "width": 1.5},
+            )
+            fig.add_annotation(
+                x=math.log10(cx.crossover_n),
+                y=y_positions.get(scenario, 0.74),
+                xref="x",
+                yref="paper",
+                text=f"Crossover {scenario.title()} n* ≈ {cx.crossover_n:.1f}",
+                showarrow=False,
+                xanchor="left",
+                xshift=6,
+                font={"size": 12, "color": color},
+                bgcolor="rgba(255,255,255,0.85)",
+                bordercolor=color,
+                borderwidth=1,
+                borderpad=3,
+            )
+
+    xaxis_cfg: dict[str, Any] = {"title": "Ukuran Input (n)", "type": "log"}
+    if all_n:
+        min_n = min(all_n)
+        max_n = max(all_n)
+        if min_n > 0.0 and max_n > min_n:
+            xaxis_cfg["range"] = [math.log10(min_n * 0.8), math.log10(max_n * 1.25)]
 
     fig.update_layout(
         title=(
             "Rasio Waktu Eksekusi (t_Insertion / t_Merge) — Nilai < 1 berarti Insertion Lebih Cepat"
         ),
-        xaxis={"title": "Ukuran Input (n)", "type": "log"},
+        xaxis=xaxis_cfg,
         yaxis={"title": "Rasio t_Insertion / t_Merge (skala log)", "type": "log"},
         template="plotly_white",
         legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "xanchor": "right", "x": 1},
-        margin={"l": 65, "r": 25, "t": 85, "b": 55},
+        margin={"l": 65, "r": 25, "t": 95, "b": 55},
         height=470,
     )
     return fig
