@@ -308,36 +308,36 @@ Eksperimen dilakukan pada build `Release` (`g++ 15.2.0`, `-O2 -march=native -fno
 
 ### 7.2 Cuplikan Data Empiris Kunci (`results/bench_summary.json`, Median dari `R = 31`)
 
-| Skenario | `n` | Insertion Median | Merge Median | Rasio `t_Ins / t_Mrg` | Perbandingan (Ins vs Mrg) | LLC Misses (Ins vs Mrg) | Branch Misses (Ins vs Mrg) |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| `best` | 100 | **3,91 µs** | 33,01 µs | **0,12×** | 99 vs 316 | 10 vs 39 | 2 vs 54 |
-| `best` | 1.000 | **39,33 µs** | 625,48 µs | **0,06×** | 999 vs 4.932 | 162 vs 1.630 | 231 vs 18.835 |
-| `best` | 8.000 | **505,15 µs** | 7.090,49 µs | **0,07×** | 7.999 vs 51.456 | 747 vs 22.873 | 24.785 vs 259.845 |
-| `average` | 50 | **11,99 µs** | 19,65 µs | **0,61×** | 658 vs 219 | 9 vs 158 | 82 vs 22 |
-| `average` | 75 | 22,92 µs | **19,11 µs** | **1,20×** | 1.330 vs 377 | 8 vs 40 | 143 vs 100 |
-| `average` | 100 | 42,42 µs | **26,31 µs** | **1,61×** | 2.391 vs 544 | 20 vs 59 | 375 vs 75 |
-| `average` | 1.000 | 4.725,20 µs | **774,92 µs** | **6,10×** | 244.356 vs 8.663 | 26.664 vs 3.132 | 44.219 vs 15.620 |
-| `average` | 8.000 | 323.487,78 µs | **5.411,41 µs** | **59,78×** | 15.745.126 vs 92.879 | 1.580.524 vs 20.333 | 5.113.895 vs 153.047 |
-| `worst` | 10 | **1,24 µs** | 2,04 µs | **0,61×** | 45 vs 20 | 4 vs 38 | 5 vs 3 |
-| `worst` | 20 | 4,68 µs | **3,99 µs** | **1,17×** | 189 vs 50 | 99 vs 27 | 33 vs 4 |
-| `worst` | 1.000 | 8.992,69 µs | **442,35 µs** | **20,33×** | 490.607 vs 5.693 | 49.354 vs 1.274 | 119.041 vs 9.364 |
-| `worst` | 8.000 | 663.998,37 µs | **5.047,21 µs** | **131,56×** | 31.357.742 vs 58.492 | 2.524.603 vs 18.374 | 13.010.508 vs 107.230 |
-| `incremental` (`k=5`) | 100 | **6,81 µs** | 27,02 µs | **0,25×** | 327 vs 331 | 13 vs 55 | 22 vs 105 |
-| `incremental` (`k=5`) | 1.000 | **93,05 µs** | 434,28 µs | **0,21×** | 4.003 vs 4.966 | 289 vs 1.452 | 1.308 vs 8.869 |
-| `incremental` (`k=5`) | 8.000 | **706,02 µs** | 6.033,83 µs | **0,12×** | 23.483 vs 51.502 | 1.983 vs 22.177 | 24.167 vs 162.084 |
 
+| Skenario              |     $n$ |        Insertion Median |              Merge Median | Rasio $t_{Ins} / t_{Mrg}$ |     Perbandingan (Ins vs Mrg) |     LLC Misses (Ins vs Mrg) |     Branch Misses (Ins vs Mrg) |
+| --------------------- | ------: | ----------------------: | ------------------------: | ------------------------: | ----------------------------: | --------------------------: | -----------------------------: |
+| `best`                |   $100$ |   $\mathbf{3,91 \mu s}$ |             $33,01 \mu s$ |          $\mathbf{0,12×}$ |                 $99$ vs $316$ |                $10$ vs $39$ |                    $2$ vs $54$ |
+| `best`                | $1.000$ |  $\mathbf{39,33 \mu s}$ |            $625,48 \mu s$ |          $\mathbf{0,06×}$ |              $999$ vs $4.932$ |            $162$ vs $1.630$ |              $231$ vs $18.835$ |
+| `best`                | $8.000$ | $\mathbf{505,15 \mu s}$ |          $7.090,49 \mu s$ |          $\mathbf{0,07×}$ |           $7.999$ vs $51.456$ |           $747$ vs $22.873$ |          $24.785$ vs $259.845$ |
+| `average`             |    $50$ |  $\mathbf{11,99 \mu s}$ |             $19,65 \mu s$ |          $\mathbf{0,61×}$ |                $658$ vs $219$ |                $9$ vs $158$ |                   $82$ vs $22$ |
+| `average`             |    $75$ |           $22,92 \mu s$ |    $\mathbf{19,11 \mu s}$ |          $\mathbf{1,20×}$ |              $1.330$ vs $377$ |                 $8$ vs $40$ |                 $143$ vs $100$ |
+| `average`             |   $100$ |           $42,42 \mu s$ |    $\mathbf{26,31 \mu s}$ |          $\mathbf{1,61×}$ |              $2.391$ vs $544$ |                $20$ vs $59$ |                  $375$ vs $75$ |
+| `average`             | $1.000$ |        $4.725,20 \mu s$ |   $\mathbf{774,92 \mu s}$ |          $\mathbf{6,10×}$ |          $244.356$ vs $8.663$ |         $26.664$ vs $3.132$ |           $44.219$ vs $15.620$ |
+| `average`             | $8.000$ |      $323.487,78 \mu s$ | $\mathbf{5.411,41 \mu s}$ |         $\mathbf{59,78×}$ |      $15.745.126$ vs $92.879$ |     $1.580.524$ vs $20.333$ |       $5.113.895$ vs $153.047$ |
+| `worst`               |    $10$ |   $\mathbf{1,24 \mu s}$ |              $2,04 \mu s$ |          $\mathbf{0,61×}$ |                  $45$ vs $20$ |                 $4$ vs $38$ |                     $5$ vs $3$ |
+| `worst`               |    $20$ |            $4,68 \mu s$ |     $\mathbf{3,99 \mu s}$ |          $\mathbf{1,17×}$ |                 $189$ vs $50$ |                $99$ vs $27$ |                    $33$ vs $4$ |
+| `worst`               | $1.000$ |        $8.992,69 \mu s$ |   $\mathbf{442,35 \mu s}$ |         $\mathbf{20,33×}$ |          $490.607$ vs $5.693$ |         $49.354$ vs $1.274$ |           $119.041$ vs $9.364$ |
+| `worst`               | $8.000$ |      $663.998,37 \mu s$ | $\mathbf{5.047,21 \mu s}$ |        $\mathbf{131,56×}$ |      $31.357.742$ vs $58.492$ |     $2.524.603$ vs $18.374$ |      $13.010.508$ vs $107.230$ |
+| `incremental` ($k=5$) |   $100$ |   $\mathbf{6,81 \mu s}$ |             $27,02 \mu s$ |          $\mathbf{0,25×}$ |                $327$ vs $331$ |                $13$ vs $55$ |                  $22$ vs $105$ |
+| `incremental` ($k=5$) | $1.000$ |  $\mathbf{93,05 \mu s}$ |            $434,28 \mu s$ |          $\mathbf{0,21×}$ |            $4.003$ vs $4.966$ |            $289$ vs $1.452$ |             $1.308$ vs $8.869$ |
+| `incremental` ($k=5$) | $8.000$ | $\mathbf{706,02 \mu s}$ |          $6.033,83 \mu s$ |          $\mathbf{0,12×}$ |          $23.483$ vs $51.502$ |         $1.983$ vs $22.177$ |          $24.167$ vs $162.084$ |
 ### 7.3 Validasi Statistik *Curve Fitting* SciPy ($R^2$)
 
-| Algoritma | Skenario | Model Teoretis | $R^2$ (Asimtotik $0$-Intercept) | $R^2$ (OLS Penuh) | $R^2$ Model Pembanding |
-|---|---|---|---:|---:|---:|
-| `Insertion Sort` | `best` | Linear ($a \cdot n$) | `0,9943` | `0,9966` | `nlogn`: `0,9985` |
-| `Insertion Sort` | `average` | Kuadratik ($a \cdot n^2$) | **`0,9993`** | **`0,9998`** | `nlogn`: `0,9356` |
-| `Insertion Sort` | `worst` | Kuadratik ($a \cdot n^2$) | **`0,9996`** | **`0,9999`** | `nlogn`: `0,9376` |
-| `Insertion Sort` | `incremental` | Linear ($a \cdot n$) | `0,9967` | `0,9972` | `nlogn`: `0,9981` |
-| `Merge Sort` | `best` | $a \cdot n \log_2 n$ | **`0,9997`** | **`0,9999`** | — |
-| `Merge Sort` | `average` | $a \cdot n \log_2 n$ | **`0,9974`** | **`0,9978`** | — |
-| `Merge Sort` | `worst` | $a \cdot n \log_2 n$ | **`0,9995`** | **`0,9997`** | — |
-| `Merge Sort` | `incremental` | $a \cdot n \log_2 n$ | **`0,9953`** | **`0,9957`** | — |
+| Algoritma        | Skenario      | Model Teoretis            | $R^2$ (Asimtotik $0$-Intercept) | $R^2$ (OLS Penuh)   | $R^2$ Model Pembanding |
+| ---------------- | ------------- | ------------------------- | ------------------------------: | ------------------: | ---------------------: |
+| `Insertion Sort` | `best`        | Linear ($a \cdot n$)      | $0,9943$                        | $0,9966$            | $n\log n$: $0,9985$    | 
+| `Insertion Sort` | `average`     | Kuadratik ($a \cdot n^2$) | $\mathbf{0,9993}$               | $\mathbf{0,9998}$   | $n\log n$: $0,9356$    |
+| `Insertion Sort` | `worst`       | Kuadratik ($a \cdot n^2$) | $\mathbf{0,9996}$               | $\mathbf{0,9999}$   | $n\log n$: $0,9376$    |
+| `Insertion Sort` | `incremental` | Linear ($a \cdot n$)      | $0,9967$                        | $0,9972$            | $n\log n$: $0,9981$    |
+| `Merge Sort`     | `best`        | $a \cdot n \log_2 n$      | $\mathbf{0,9997}$               | $\mathbf{0,9999}$   | —                      |
+| `Merge Sort`     | `average`     | $a \cdot n \log_2 n$      | $\mathbf{0,9974}$               | $\mathbf{0,9978}$   | —                      |
+| `Merge Sort`     | `worst`       | $a \cdot n \log_2 n$      | $\mathbf{0,9995}$               | $\mathbf{0,9997}$   | —                      |
+| `Merge Sort`     | `incremental` | $a \cdot n \log_2 n$      | $\mathbf{0,9953}$               | $\mathbf{0,9957}$   | —                      |
 
 ---
 
