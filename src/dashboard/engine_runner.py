@@ -46,7 +46,7 @@ def find_sortbench_binary(repo_root: Path | None = None) -> Path:
 
     raise EngineError(
         "Binary `sortbench` belum ditemukan. Bangun engine C++ terlebih dahulu:\n"
-        "  export VCPKG_ROOT=~/vcpkg\n"
+        "  git submodule update --init\n"
         "  cmake --preset release && cmake --build --preset release"
     )
 

@@ -41,6 +41,7 @@ Sebelum menulis atau mengubah kode, **WAJIB** mematuhi aturan modular di folder 
 ```text
 .
 ├── AGENTS.md
+├── .gitmodules
 ├── .rules/                        ← aturan modular per domain
 ├── skills/                        ← skill khusus proyek (+ system)
 ├── README.md                      ← laporan proyek (10 poin wajib)
@@ -48,6 +49,7 @@ Sebelum menulis atau mengubah kode, **WAJIB** mematuhi aturan modular di folder 
 │   └── ADR-001-insertion-vs-merge.md
 ├── CMakeLists.txt
 ├── CMakePresets.json
+├── vcpkg/                         ← git submodule (microsoft/vcpkg)
 ├── vcpkg.json
 ├── pyproject.toml
 ├── uv.lock
@@ -81,12 +83,13 @@ Sebelum menulis atau mengubah kode, **WAJIB** mematuhi aturan modular di folder 
 
 ## 4. Perintah Build, Test, Lint, dan Run
 
-### Engine C++23 (CMake ≥ 3.28 + Ninja + vcpkg)
+### Engine C++23 (CMake ≥ 3.28 + Ninja + vcpkg submodule)
 
 ```bash
-export VCPKG_ROOT="${VCPKG_ROOT:-$HOME/vcpkg}"
+# Inisialisasi submodule vcpkg (bila repo di-clone tanpa --recurse-submodules)
+git submodule update --init
 
-# Configure & build (debug / release)
+# Configure & build (debug / release; vcpkg di-bootstrap otomatis oleh CMake bila perlu)
 cmake --preset debug
 cmake --build --preset debug
 ctest --test-dir build/debug --output-on-failure
@@ -137,7 +140,7 @@ Ikuti urutan tahap dari `app-spec.md` §7 agar kontrak dan verifikasi selalu ter
 
 | # | Tahap | Definition of Done |
 |---|---|---|
-| 0 | **Setup** | `CMakeLists.txt`, `CMakePresets.json`, `vcpkg.json`, `pyproject.toml`, `.gitignore`; `cmake --preset release` & `uv sync` berhasil |
+| 0 | **Setup** | `CMakeLists.txt`, `CMakePresets.json`, `vcpkg/` (submodule), `vcpkg.json`, `pyproject.toml`, `.gitignore`; `cmake --preset release` & `uv sync` berhasil |
 | 1 | **Data** | `data/vgsales.csv` bersih di lokasi target, `Zone.Identifier` dibuang, edge case (`Year=N/A`, tanda kutip, CRLF, nilai kembar) terdokumentasi |
 | 2 | **Core Engine** | `Game`, CSV loader (`std::expected`), `SortStrategy`, `StrategyRegistry`, `InsertionSort`, `MergeSort`, `OpCounter`, `ScenarioGenerator`; seluruh GoogleTest lulus (terurut desc, stabil, `n=0/1`/duplikat, counter akurat) |
 | 3 | **Profiler + PMU** | Timer `steady_clock`, `BenchmarkHarness` (warm-up, copy input, `R=31`, median/IQR, anti-DCE), `PerfCounterGroup` RAII + fallback anggun |

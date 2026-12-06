@@ -73,7 +73,8 @@ Dataset `data/vgsales.csv` memiliki karakteristik nyata yang wajib ditangani:
 
 ## 5. Build, Kualitas Kode, & Unit Test
 
-- **CMake + vcpkg**:
+- **CMake + vcpkg (git submodule di `vcpkg/`)**:
+  - `CMakePresets.json` mengarah langsung ke `${sourceDir}/vcpkg/scripts/buildsystems/vcpkg.cmake` (tanpa perlu `VCPKG_ROOT` eksternal).
   - Dependensi manifest `vcpkg.json`: `cli11`, `nlohmann-json`, serta `gtest` di feature `tests`.
   - Preset `debug` (`CMAKE_BUILD_TYPE=Debug`) dan `release` (`CMAKE_BUILD_TYPE=Release`, `-O2 -march=native -fno-omit-frame-pointer`).
 - **Unit Test (GoogleTest + CTest)**:

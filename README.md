@@ -124,14 +124,14 @@ public:
 
 - **OS**: Linux (native atau WSL2; fitur hardware counter PMU Linux otomatis *graceful fallback* bila kernel membatasi akses tanpa memerlukan `sudo`).
 - **Kompiler C++23**: GCC ≥ 14 (teruji di `g++ 15.2.0`) atau Clang ≥ 18 + libc++ 18.
-- **Build Tools C++**: CMake ≥ 3.28, Ninja, dan [vcpkg](https://github.com/microsoft/vcpkg) (`VCPKG_ROOT` mengarah ke direktori vcpkg).
+- **Build Tools C++**: CMake ≥ 3.28, Ninja, dan [vcpkg](https://github.com/microsoft/vcpkg) (disertakan sebagai *git submodule* di `vcpkg/`; tidak perlu `VCPKG_ROOT` eksternal).
 - **Python**: [`uv`](https://docs.astral.sh/uv/) (mengelola Python ≥ 3.12 dan `.venv/` secara otomatis).
 
 ### 4.2 Quick Start (Clean Clone → Jalankan Lokal)
 
 ```bash
-# 1. Konfigurasi & build Engine C++23 (Release -O2)
-export VCPKG_ROOT="${VCPKG_ROOT:-$HOME/vcpkg}"
+# 1. Inisialisasi submodule vcpkg & build Engine C++23 (Release -O2)
+git submodule update --init
 cmake --preset release
 cmake --build --preset release
 ctest --test-dir build/release --output-on-failure
@@ -162,7 +162,7 @@ Buka **`http://localhost:8501`** di browser untuk mengakses seluruh halaman dasb
 
 #### Proses 0 — Setup & Build Environment (C++23 + Python)
 ```bash
-export VCPKG_ROOT="${VCPKG_ROOT:-$HOME/vcpkg}"
+git submodule update --init
 cmake --preset debug && cmake --build --preset debug
 cmake --preset release && cmake --build --preset release
 uv sync
