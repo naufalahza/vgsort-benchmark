@@ -43,7 +43,6 @@ void MergeSort::merge(std::span<Game> data, std::vector<Game>& buffer, std::size
 
     while (l < mid && r < hi) {
         ++ops.comparisons;
-        // '>=' chooses left half first on ties (stable descending).
         if (data[l].global_sales >= data[r].global_sales) {
             buffer[k++] = std::move(data[l++]);
         } else {

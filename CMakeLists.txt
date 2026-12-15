@@ -12,9 +12,27 @@ option(SORTBENCH_BUILD_TESTS  "Build unit tests" ON)
 find_package(CLI11 CONFIG REQUIRED)
 find_package(nlohmann_json CONFIG REQUIRED)
 
+set(SORTBENCH_WARNING_FLAGS "")
+set(SORTBENCH_RELEASE_FLAGS "")
+if(MSVC)
+    set(SORTBENCH_WARNING_FLAGS /W4 /utf-8 /permissive- /Zc:__cplusplus)
+    set(SORTBENCH_RELEASE_FLAGS /O2 /Oy-)
+else()
+    set(SORTBENCH_WARNING_FLAGS -Wall -Wextra -Wpedantic)
+    set(SORTBENCH_RELEASE_FLAGS -O2 -march=native -fno-omit-frame-pointer)
+endif()
+
 set(SORTBENCH_EFFECTIVE_FLAGS "${CMAKE_CXX_FLAGS}")
 if(NOT SORTBENCH_EFFECTIVE_FLAGS)
-    set(SORTBENCH_EFFECTIVE_FLAGS "${CMAKE_BUILD_TYPE}")
+    if(CMAKE_BUILD_TYPE STREQUAL "Release")
+        string(JOIN " " SORTBENCH_EFFECTIVE_FLAGS ${SORTBENCH_RELEASE_FLAGS})
+    elseif(CMAKE_BUILD_TYPE)
+        set(SORTBENCH_EFFECTIVE_FLAGS "${CMAKE_BUILD_TYPE}")
+    else()
+        # Multi-config generators (e.g. Visual Studio): resolved at compile time via generator expr.
+        string(JOIN " " SORTBENCH_RELEASE_FLAGS_STR ${SORTBENCH_RELEASE_FLAGS})
+        set(SORTBENCH_EFFECTIVE_FLAGS "$<IF:$<CONFIG:Release>,${SORTBENCH_RELEASE_FLAGS_STR},$<CONFIG>>")
+    endif()
 endif()
 string(STRIP "${SORTBENCH_EFFECTIVE_FLAGS}" SORTBENCH_EFFECTIVE_FLAGS)
 
@@ -29,10 +47,16 @@ add_library(sortbench_core STATIC
 )
 target_include_directories(sortbench_core PUBLIC src/engine/include)
 target_link_libraries(sortbench_core PUBLIC nlohmann_json::nlohmann_json)
-target_compile_options(sortbench_core PRIVATE -Wall -Wextra -Wpedantic)
+target_compile_options(sortbench_core PRIVATE
+    ${SORTBENCH_WARNING_FLAGS}
+    $<$<CONFIG:Release>:${SORTBENCH_RELEASE_FLAGS}>
+)
 target_compile_definitions(sortbench_core PRIVATE
     SORTBENCH_BUILD_FLAGS="${SORTBENCH_EFFECTIVE_FLAGS}"
 )
+if(WIN32)
+    target_compile_definitions(sortbench_core PUBLIC NOMINMAX WIN32_LEAN_AND_MEAN)
+endif()
 
 if(SORTBENCH_ENABLE_PMU AND CMAKE_SYSTEM_NAME STREQUAL "Linux")
     target_compile_definitions(sortbench_core PUBLIC SORTBENCH_HAS_PMU=1)
@@ -40,7 +64,10 @@ endif()
 
 add_executable(sortbench src/engine/main.cpp)
 target_link_libraries(sortbench PRIVATE sortbench_core CLI11::CLI11)
-target_compile_options(sortbench PRIVATE -Wall -Wextra -Wpedantic)
+target_compile_options(sortbench PRIVATE
+    ${SORTBENCH_WARNING_FLAGS}
+    $<$<CONFIG:Release>:${SORTBENCH_RELEASE_FLAGS}>
+)
 
 if(SORTBENCH_BUILD_TESTS)
     enable_testing()
@@ -53,7 +80,10 @@ if(SORTBENCH_BUILD_TESTS)
     )
     target_link_libraries(sortbench_tests PRIVATE
       sortbench_core GTest::gtest_main)
-    target_compile_options(sortbench_tests PRIVATE -Wall -Wextra -Wpedantic)
+    target_compile_options(sortbench_tests PRIVATE
+        ${SORTBENCH_WARNING_FLAGS}
+        $<$<CONFIG:Release>:${SORTBENCH_RELEASE_FLAGS}>
+    )
     target_compile_definitions(sortbench_tests PRIVATE
       SORTBENCH_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
     include(GoogleTest)

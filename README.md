@@ -122,12 +122,16 @@ public:
 
 ### 4.1 Prasyarat Sistem
 
-- **OS**: Linux (native atau WSL2; fitur hardware counter PMU Linux otomatis *graceful fallback* bila kernel membatasi akses tanpa memerlukan `sudo`).
-- **Kompiler C++23**: GCC ≥ 14 (teruji di `g++ 15.2.0`) atau Clang ≥ 18 + libc++ 18.
-- **Build Tools C++**: CMake ≥ 3.28, Ninja, dan [vcpkg](https://github.com/microsoft/vcpkg) (disertakan sebagai *git submodule* di `vcpkg/`; tidak perlu `VCPKG_ROOT` eksternal).
-- **Python**: [`uv`](https://docs.astral.sh/uv/) (mengelola Python ≥ 3.12 dan `.venv/` secara otomatis).
+- **OS**: **Linux** (native / WSL2) atau **Windows 10/11 (x64)**. Fitur hardware counter PMU Linux otomatis melakukan *graceful fallback* pada Windows/non-Linux tanpa error.
+- **Kompiler C++23**:
+  - **Linux**: GCC ≥ 14 (teruji di `g++ 15.2.0`) atau Clang ≥ 18 + libc++ 18.
+  - **Windows**: Visual Studio 2022 ≥ 17.10 (MSVC C++23, workload *Desktop development with C++*) **atau** MSYS2 MinGW-w64 GCC ≥ 14.
+- **Build Tools C++**: CMake ≥ 3.28, Ninja (opsional di Windows jika memakai preset Visual Studio `vs`), dan [vcpkg](https://github.com/microsoft/vcpkg) (disertakan sebagai *git submodule* di `vcpkg/`; tidak perlu `VCPKG_ROOT` eksternal).
+- **Python**: [`uv`](https://docs.astral.sh/uv/) (mengelola Python ≥ 3.12 dan `.venv/` secara otomatis di Linux & Windows).
 
 ### 4.2 Quick Start (Clean Clone → Jalankan Lokal)
+
+#### Linux / WSL2
 
 ```bash
 # 1. Inisialisasi submodule vcpkg & build Engine C++23 (Release -O2)
@@ -147,6 +151,33 @@ uv sync
     --reps 31 --warmup 3 --seed 42 --incremental-k 5 --pmu auto --out results/
 
 # 4. Jalankan Dasbor Web Server Streamlit
+uv run streamlit run src/dashboard/app.py
+```
+
+#### Windows 10/11 (PowerShell)
+
+```powershell
+# 1. Inisialisasi submodule vcpkg
+git submodule update --init
+
+# 2a. Build Engine C++23 dengan Visual Studio 2022 (PowerShell biasa, tanpa perlu Ninja)
+cmake --preset vs
+cmake --build --preset vs-release
+ctest --preset vs-release
+
+# (Alternatif 2b: Jika memakai Developer PowerShell for VS 2022 atau MSYS2 MinGW + Ninja)
+# cmake --preset release
+# cmake --build --preset release
+# ctest --preset release
+
+# 3. Sinkronisasi lingkungan Python
+uv sync
+
+# 4. (Opsional) Uji CLI engine langsung
+.\build\vs\Release\sortbench.exe info
+.\build\vs\Release\sortbench.exe sort --data data\vgsales.csv --algo merge --n 500 --scenario average --top 10
+
+# 5. Jalankan Dasbor Web Server Streamlit (otomatis mendeteksi sortbench.exe)
 uv run streamlit run src/dashboard/app.py
 ```
 

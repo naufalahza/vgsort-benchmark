@@ -61,8 +61,6 @@ struct ParsedRow {
     bool malformed_quotes = false;
 };
 
-// Parse one RFC 4180 line (supporting commas inside double quotes and "" escapes).
-// Parsing per physical line isolates any unclosed-quote corruption to a single row.
 [[nodiscard]] ParsedRow parse_csv_line(std::string_view line, std::size_t line_number) {
     ParsedRow row;
     row.line_number = line_number;
@@ -74,7 +72,7 @@ struct ParsedRow {
     while (true) {
         std::string field;
         if (pos < len && line[pos] == '"') {
-            ++pos; // consume opening quote
+            ++pos;
             bool closed = false;
             while (pos < len) {
                 const char ch = line[pos++];
@@ -99,7 +97,7 @@ struct ParsedRow {
                     row.fields.push_back(std::move(field));
                     continue;
                 }
-                // Unexpected trailing characters after closing quote before delimiter.
+
                 row.malformed_quotes = true;
                 while (pos < len && line[pos] != ',') {
                     field.push_back(line[pos++]);

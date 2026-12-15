@@ -18,7 +18,6 @@ void InsertionSort::sort(std::span<Game> data, OpCounter& ops) const {
         std::size_t j = i;
         while (j > 0) {
             ++ops.comparisons;
-            // Strict '<' preserves relative order of equal global_sales (stable descending).
             if (data[j - 1].global_sales < key.global_sales) {
                 data[j] = std::move(data[j - 1]);
                 ++ops.moves;

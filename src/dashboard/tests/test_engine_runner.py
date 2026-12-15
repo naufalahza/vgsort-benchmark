@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
 from engine_runner import (
@@ -68,3 +70,26 @@ def test_load_filter_choices_preserves_dataset_categories() -> None:
     assert len(publishers) == 579
     assert "Nintendo" in publishers
     assert "N/A" in publishers
+
+
+def test_find_sortbench_binary_resolves_windows_exe_paths(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv("SORTBENCH_BIN", raising=False)
+    monkeypatch.setattr("engine_runner.sys.platform", "win32")
+
+    # Visual Studio multi-config Release layout
+    vs_exe = tmp_path / "build" / "vs" / "Release" / "sortbench.exe"
+    vs_exe.parent.mkdir(parents=True)
+    vs_exe.write_bytes(b"MZ")
+    assert find_sortbench_binary(tmp_path) == vs_exe
+
+    # Ninja Release layout takes precedence over VS layout
+    ninja_exe = tmp_path / "build" / "release" / "sortbench.exe"
+    ninja_exe.parent.mkdir(parents=True)
+    ninja_exe.write_bytes(b"MZ")
+    assert find_sortbench_binary(tmp_path) == ninja_exe
+
+    # SORTBENCH_BIN without .exe suffix still resolves .exe on Windows
+    monkeypatch.setenv("SORTBENCH_BIN", str(tmp_path / "build" / "vs" / "Release" / "sortbench"))
+    assert find_sortbench_binary(tmp_path) == vs_exe

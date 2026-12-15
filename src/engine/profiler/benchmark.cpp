@@ -7,6 +7,7 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #include <fstream>
 #include <optional>
 #include <ranges>
@@ -14,6 +15,21 @@
 #include <string_view>
 #include <utility>
 #include <vector>
+
+#if defined(_WIN32)
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#include <windows.h>
+#if defined(_MSC_VER) && (defined(_M_IX86) || defined(_M_X64))
+#include <intrin.h>
+#elif (defined(__GNUC__) || defined(__clang__)) && (defined(__x86_64__) || defined(__i386__))
+#include <cpuid.h>
+#endif
+#endif
 
 namespace sortbench {
 
@@ -133,17 +149,66 @@ std::string detect_cpu_model() {
             }
         }
     }
+#elif defined(_WIN32)
+#if defined(_MSC_VER) && (defined(_M_IX86) || defined(_M_X64))
+    int regs[4] = {0, 0, 0, 0};
+    __cpuid(regs, static_cast<int>(0x80000000U));
+    const auto max_ext = static_cast<unsigned int>(regs[0]);
+    if (max_ext >= 0x80000004U) {
+        char brand[49]{};
+        for (unsigned int i = 0; i < 3; ++i) {
+            __cpuid(regs, static_cast<int>(0x80000002U + i));
+            std::memcpy(brand + (i * 16U), regs, 16U);
+        }
+        const auto val = trim_spaces(std::string_view{brand});
+        if (!val.empty()) {
+            return std::string{val};
+        }
+    }
+#elif (defined(__GNUC__) || defined(__clang__)) && (defined(__x86_64__) || defined(__i386__))
+    unsigned int eax = 0;
+    unsigned int ebx = 0;
+    unsigned int ecx = 0;
+    unsigned int edx = 0;
+    if (__get_cpuid(0x80000000U, &eax, &ebx, &ecx, &edx) && eax >= 0x80000004U) {
+        char brand[49]{};
+        for (unsigned int i = 0; i < 3; ++i) {
+            __get_cpuid(0x80000002U + i, &eax, &ebx, &ecx, &edx);
+            const unsigned int chunk[4] = {eax, ebx, ecx, edx};
+            std::memcpy(brand + (i * 16U), chunk, 16U);
+        }
+        const auto val = trim_spaces(std::string_view{brand});
+        if (!val.empty()) {
+            return std::string{val};
+        }
+    }
+#endif
+    char env_buf[256]{};
+    const DWORD len = GetEnvironmentVariableA("PROCESSOR_IDENTIFIER", env_buf, sizeof(env_buf));
+    if (len > 0 && len < sizeof(env_buf)) {
+        const auto val = trim_spaces(std::string_view{env_buf, len});
+        if (!val.empty()) {
+            return std::string{val};
+        }
+    }
 #endif
     return "unknown";
 }
 
 std::string detect_compiler_info() {
-#if defined(__clang__)
+#if defined(__clang__) && defined(_MSC_VER)
+    return "clang-cl " + std::to_string(__clang_major__) + "." + std::to_string(__clang_minor__) +
+           "." + std::to_string(__clang_patchlevel__);
+#elif defined(__clang__)
     return "clang++ " + std::to_string(__clang_major__) + "." + std::to_string(__clang_minor__) +
            "." + std::to_string(__clang_patchlevel__);
 #elif defined(__GNUC__)
     return "g++ " + std::to_string(__GNUC__) + "." + std::to_string(__GNUC_MINOR__) + "." +
            std::to_string(__GNUC_PATCHLEVEL__);
+#elif defined(_MSC_VER)
+    return "MSVC " + std::to_string(_MSC_FULL_VER / 10000000) + "." +
+           std::to_string((_MSC_FULL_VER / 100000) % 100) + "." +
+           std::to_string(_MSC_FULL_VER % 100000);
 #else
     return "unknown";
 #endif

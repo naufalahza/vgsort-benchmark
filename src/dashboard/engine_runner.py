@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -20,34 +21,69 @@ def get_repo_root() -> Path:
     return Path(__file__).resolve().parents[2]
 
 
+def _is_runnable_binary(path: Path) -> bool:
+    """Return True if `path` is an existing executable file."""
+    if not path.is_file():
+        return False
+    if sys.platform == "win32":
+        return True
+    return os.access(path, os.X_OK)
+
+
 def find_sortbench_binary(repo_root: Path | None = None) -> Path:
-    """Locate the compiled `sortbench` executable.
+    """Locate the compiled `sortbench` executable (cross-platform: Linux/macOS/Windows).
 
     Resolution order:
-    1. `SORTBENCH_BIN` environment variable
-    2. `<repo_root>/build/release/sortbench`
-    3. `<repo_root>/build/debug/sortbench`
+    1. `SORTBENCH_BIN` environment variable (auto-tries `.exe` suffix on Windows)
+    2. `<repo_root>/build/release/sortbench[.exe]` (Ninja Release)
+    3. `<repo_root>/build/vs/Release/sortbench.exe` & multi-config Release (Windows)
+    4. `<repo_root>/build/debug/sortbench[.exe]` (Ninja Debug)
+    5. `<repo_root>/build/vs/Debug/sortbench.exe` & multi-config Debug (Windows)
     """
+    is_windows = sys.platform == "win32"
+
     env_bin = os.environ.get("SORTBENCH_BIN")
     if env_bin:
         candidate = Path(env_bin).expanduser()
-        if candidate.is_file() and os.access(candidate, os.X_OK):
+        if _is_runnable_binary(candidate):
             return candidate
+        if is_windows and candidate.suffix.lower() != ".exe":
+            exe_candidate = candidate.with_suffix(".exe")
+            if _is_runnable_binary(exe_candidate):
+                return exe_candidate
         raise EngineError(f"SORTBENCH_BIN points to a missing or non-executable file: {candidate}")
 
     root = repo_root or get_repo_root()
-    candidates = [
-        root / "build" / "release" / "sortbench",
-        root / "build" / "debug" / "sortbench",
-    ]
+    if is_windows:
+        candidates = [
+            root / "build" / "release" / "sortbench.exe",
+            root / "build" / "vs" / "Release" / "sortbench.exe",
+            root / "build" / "release" / "Release" / "sortbench.exe",
+            root / "build" / "debug" / "sortbench.exe",
+            root / "build" / "vs" / "Debug" / "sortbench.exe",
+            root / "build" / "debug" / "Debug" / "sortbench.exe",
+        ]
+    else:
+        candidates = [
+            root / "build" / "release" / "sortbench",
+            root / "build" / "debug" / "sortbench",
+        ]
+
     for candidate in candidates:
-        if candidate.is_file() and os.access(candidate, os.X_OK):
+        if _is_runnable_binary(candidate):
             return candidate
 
+    build_hint = (
+        "  cmake --preset vs && cmake --build --preset vs-release\n"
+        "  # atau dengan Ninja (Developer PowerShell / MSYS2 MinGW):\n"
+        "  cmake --preset release && cmake --build --preset release"
+        if is_windows
+        else "  cmake --preset release && cmake --build --preset release"
+    )
     raise EngineError(
         "Binary `sortbench` belum ditemukan. Bangun engine C++ terlebih dahulu:\n"
         "  git submodule update --init\n"
-        "  cmake --preset release && cmake --build --preset release"
+        f"{build_hint}"
     )
 
 
@@ -58,6 +94,8 @@ def _run_json_command(cmd: list[str], cwd: Path | None = None) -> dict[str, Any]
         cwd=str(cwd) if cwd is not None else None,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         check=False,
     )
     if proc.returncode != 0:
