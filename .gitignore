@@ -1,5 +1,6 @@
 app-spec.md
 contract-samples/
+internals/
 
 # C++ / CMake / vcpkg build artifacts
 build/
