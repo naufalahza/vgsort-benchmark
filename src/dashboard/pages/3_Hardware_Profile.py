@@ -18,7 +18,9 @@ from ui_common import (
     resolve_summary_source,
 )
 
-st.set_page_config(page_title="Hardware Profile — sortbench", page_icon="🔬", layout="wide")
+st.set_page_config(
+    page_title="Hardware Profile — Analisis Algoritma Pengurutan", page_icon="🔬", layout="wide"
+)
 st.title("Hardware Profile — Counter PMU Linux (`perf_event_open`)")
 st.caption(
     "Analisis mikroarsitektur CPU: Instructions Per Cycle (IPC), LLC/Cache Misses, "

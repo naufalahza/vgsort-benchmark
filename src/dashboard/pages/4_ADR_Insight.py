@@ -13,7 +13,9 @@ from analysis import (
 )
 from ui_common import cached_bench_summary, resolve_summary_source
 
-st.set_page_config(page_title="ADR Insight — sortbench", page_icon="🧭", layout="wide")
+st.set_page_config(
+    page_title="ADR Insight — Analisis Algoritma Pengurutan", page_icon="🧭", layout="wide"
+)
 st.title("ADR Insight — Kapan Insertion Sort Lebih Menguntungkan dari Merge Sort?")
 st.caption(
     "Bukti empiris *crossover point* n*, performa skenario update inkremental, dan panduan "

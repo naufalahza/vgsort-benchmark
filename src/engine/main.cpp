@@ -364,7 +364,7 @@ int main(int argc, char** argv) {
 #endif
     const auto registry = sortbench::StrategyRegistry::create_default();
 
-    CLI::App app{"sortbench — Video Game Sales Sorting & Benchmarking Engine"};
+    CLI::App app{"Analisis Algoritma Pengurutan Insertion dan Merge pada Penjualan Global Video Game (Engine C++23)"};
     app.set_version_flag("-v,--version", "1.0.0");
     app.require_subcommand(1);
 

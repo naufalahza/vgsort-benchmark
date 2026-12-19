@@ -13,7 +13,9 @@ from ui_common import (
     format_int,
 )
 
-st.set_page_config(page_title="Sort Explorer — sortbench", page_icon="🔎", layout="wide")
+st.set_page_config(
+    page_title="Sort Explorer — Analisis Algoritma Pengurutan", page_icon="🔎", layout="wide"
+)
 st.title("Sort Explorer — Urutkan Game Berdasarkan Global_Sales")
 st.caption(
     "Seluruh proses pengurutan descending & pengukuran dijalankan oleh engine C++23 `sortbench` "

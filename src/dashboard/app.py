@@ -1,4 +1,4 @@
-"""Main entry point for the `sortbench` Streamlit Dashboard."""
+"""Main entry point for the Streamlit Dashboard."""
 
 from __future__ import annotations
 
@@ -12,12 +12,12 @@ from ui_common import (
 )
 
 st.set_page_config(
-    page_title="sortbench — Video Game Sales Sorting & Benchmarking",
+    page_title="Analisis Algoritma Pengurutan Insertion dan Merge pada Penjualan Global Video Game",
     page_icon="🎮",
     layout="wide",
 )
 
-st.title("sortbench — Video Game Sales Sorting & Benchmarking")
+st.title("Analisis Algoritma Pengurutan Insertion dan Merge pada Penjualan Global *Video Game*")
 st.caption(
     "Engine C++23 (Insertion Sort Iteratif vs Merge Sort Rekursif via Strategy Pattern) "
     "+ Dasbor Analisis Statistik & Profil Hardware PMU Linux"

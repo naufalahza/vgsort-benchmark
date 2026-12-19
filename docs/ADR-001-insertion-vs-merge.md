@@ -2,7 +2,7 @@
 
 **Status:** Accepted  
 **Date:** 2026-12-06  
-**Deciders:** Tim Pengembang `sortbench` (Dashboard Internal Publisher Game)  
+**Deciders:** Tim Pengembang Analisis Algoritma Pengurutan Insertion dan Merge pada Penjualan Global *Video Game* (Dashboard Internal Publisher Game)  
 **Konteks Implementasi:** [`SortStrategy`](../src/engine/include/sortbench/sort_strategy.hpp), [`InsertionSort`](../src/engine/algorithms/insertion_sort.cpp), [`MergeSort`](../src/engine/algorithms/merge_sort.cpp), [`StrategyRegistry`](../src/engine/include/sortbench/strategy_registry.hpp)
 
 ---

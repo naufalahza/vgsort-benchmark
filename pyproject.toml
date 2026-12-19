@@ -1,7 +1,7 @@
 [project]
 name = "sortbench-dashboard"
 version = "1.0.0"
-description = "Interactive dashboard and statistical analysis for sortbench (Insertion Sort vs Merge Sort)"
+description = "Interactive dashboard and statistical analysis for Insertion Sort vs Merge Sort on Video Game Global Sales"
 requires-python = ">=3.12"
 dependencies = [
     "streamlit>=1.40",

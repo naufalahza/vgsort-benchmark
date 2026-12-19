@@ -1,4 +1,4 @@
-# sortbench: Fitur Urutkan Game berdasarkan Penjualan Global
+# Analisis Algoritma Pengurutan Insertion dan Merge pada Penjualan Global *Video Game*
 
 [![C++23](https://img.shields.io/badge/Engine-C%2B%2B23-00599C?logo=cplusplus)](src/engine/)
 [![Python 3.12+](https://img.shields.io/badge/Dashboard-Python%20%2B%20Streamlit-FF4B4B?logo=streamlit)](src/dashboard/)
@@ -216,7 +216,7 @@ Seluruh tangkapan layar berikut diambil dari dasbor web Streamlit yang berjalan 
 
 ### 5.1 Halaman Utama
 
-![Halaman Utama Dasbor sortbench](screenshots/ui_home.png)
+![Halaman Utama Dasbor](screenshots/ui_home.png)
 
 Halaman utama menampilkan $4$ indikator kesiapan sistem secara langsung dari keluaran `sortbench info --json`, yaitu status berkas eksekusi C++23, ketersediaan *hardware* PMU Linux pada prosesor AMD Ryzen 5 6600H, keberadaan dataset `data/vgsales.csv`, serta status berkas hasil di `results/`. Bagian bawah halaman turut menyajikan informasi kompiler `g++ 15.2.0`, *flag* optimasi `-O2 -march=native -fno-omit-frame-pointer`, dan daftar algoritma yang terdaftar pada `StrategyRegistry`.
 
@@ -282,7 +282,7 @@ Grafik ini menyajikan metrik IPC, *LLC misses*, dan *branch misses* dari *hardwa
 
 ### 7.1 Rangkuman Kompleksitas Teoretis
 
-Tabel berikut merangkum kelas kompleksitas waktu, ruang tambahan, serta karakteristik implementasi kedua algoritma berdasarkan analisis teoretis CLRS [1] dan desain `sortbench`.
+Tabel berikut merangkum kelas kompleksitas waktu, ruang tambahan, serta karakteristik implementasi kedua algoritma berdasarkan analisis teoretis CLRS [1] dan rancangan implementasi pada proyek ini.
 
 | Dimensi | Insertion Sort (Iteratif) | Merge Sort (Rekursif) |
 |---|---|---|
