@@ -35,7 +35,6 @@ namespace sortbench {
 
 namespace {
 
-// Volatile sink used strictly OUTSIDE the timed region to prevent dead-code elimination.
 volatile std::uint64_t g_dce_sink = 0;
 
 [[nodiscard]] std::uint64_t compute_checksum(std::span<const Game> data) noexcept {
@@ -48,8 +47,6 @@ volatile std::uint64_t g_dce_sink = 0;
     return acc;
 }
 
-// Local manual insertion ordering on small scalar arrays (e.g. R=31 timing samples)
-// to compute exact percentiles without invoking any standard library ordering routine.
 template <typename T> void order_scalars_asc(std::span<T> values) noexcept {
     for (std::size_t i = 1; i < values.size(); ++i) {
         const T key = values[i];
@@ -304,7 +301,6 @@ BenchResult BenchmarkHarness::run_one(const SortStrategy& strategy, ScenarioKind
     pmu_samples.reserve(reps);
 
     for (std::size_t r = 0; r < reps; ++r) {
-        // Deep-copy input outside timer so every repetition sorts identical unsorted input.
         work_buf.assign(base_input.begin(), base_input.end());
         OpCounter ops;
 
@@ -410,12 +406,9 @@ BenchmarkHarness::run(std::span<const SortStrategy* const> strategies,
     }
     }
 
-    // Order sizes ascending cleanly so emitted results are deterministic by (algorithm, scenario,
-    // n).
     std::vector<std::size_t> ordered_sizes(config.sizes.begin(), config.sizes.end());
     order_scalars_asc(std::span<std::size_t>{ordered_sizes});
 
-    // Pre-generate base inputs once per (scenario, n) so every strategy sees the exact same input.
     struct ScenarioInput {
         ScenarioKind scenario;
         std::size_t n;

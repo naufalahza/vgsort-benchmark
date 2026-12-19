@@ -35,7 +35,32 @@ Data pengujian diambil dari dataset Kaggle Video Game Sales oleh Gregory Smith y
 
 Sistem memisahkan lapisan komputasi dan pengukuran di C++23 [3] dari lapisan analisis serta visualisasi di Python melalui kontrak JSON eksplisit agar *overhead* antarmuka tidak memengaruhi waktu eksekusi. Seluruh algoritma pengurutan dan validator ditulis manual tanpa fungsi bawaan seperti `std::sort`, `std::stable_sort`, `std::is_sorted`, `qsort`, `sorted()`, maupun `.sort()`. Pengukuran waktu menggunakan `std::chrono::steady_clock` bersama penghitung operasi `OpCounter` dan *hardware counter* PMU Linux `perf_event_open` [4] hanya membungkus pemanggilan `strategy.sort()`.
 
-![Arsitektur](screenshots/arch_flow.svg)
+```mermaid
+flowchart TD
+    subgraph PY["Python (uv): Presentation and Analysis"]
+        UI["Streamlit Web Dashboard (localhost:8501)"]
+        AN["Analysis: Polars, NumPy, SciPy Curve Fit, Plotly"]
+        RUN["engine_runner.py (subprocess wrapper)"]
+    end
+
+    subgraph CPP["C++23: sortbench Engine"]
+        CLI["CLI Layer (CLI11: info, sort, bench)"]
+        DATA["CSV Loader (RFC 4180) and ScenarioGenerator"]
+        STRAT["SortStrategy (Strategy Pattern and StrategyRegistry)"]
+        PROF["Profiler: steady_clock, OpCounter, Linux PMU"]
+        OUT["JSON and CSV Reporter"]
+    end
+
+    CSV[("data/vgsales.csv")]
+    RES[("results/bench_summary.json and bench_raw.csv")]
+
+    UI --> RUN -->|"spawn sortbench"| CLI
+    CLI --> DATA --> STRAT
+    PROF -.->|"hanya membungkus strategy.sort()"| STRAT
+    STRAT --> OUT --> RES
+    CSV --> DATA
+    RES --> AN --> UI
+```
 
 ## 2. Deskripsi Algoritma dan Relevansi
 
