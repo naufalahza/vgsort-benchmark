@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 784 1152" width="784" height="1152" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,ui-monospace, SFMono-Regular, &quot;Cascadia Code&quot;, &quot;IBM Plex Mono&quot;, &quot;Roboto Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Liberation Mono&quot;, Menlo, Monaco, &quot;Consolas&quot;, &quot;Source Code Pro&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,-apple-system, BlinkMacSystemFont, &quot;Inter Variable&quot;, Inter, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+  <g class="pele-clusters">
+    <g class="pele-cluster" data-id="CPP">
+      <rect x="8" y="455" width="558.34" height="551" fill="var(--_a)" fill-opacity="0.5" stroke="var(--_b)" style="rx:var(--_r)"/>
+      <text class="pele-cluster-label" fill="var(--_m)" x="455.41" y="480.6" text-anchor="middle">C++23: sortbench Engine</text>
+    </g>
+    <g class="pele-cluster" data-id="PY">
+      <rect x="155.37" y="8" width="336.84" height="374" fill="var(--_a)" fill-opacity="0.5" stroke="var(--_b)" style="rx:var(--_r)"/>
+      <text class="pele-cluster-label" fill="var(--_m)" x="315.56" y="33.6" text-anchor="middle">Python (uv): Presentation and Analysis</text>
+    </g>
+  </g>
+  <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round">
+    <g class="pele-edge" data-id="L_UI_RUN_0">
+      <path d="M289.54,228L289.54,269"/>
+      <path class="pele-marker" d="M289.54,276L286.18,268L292.9,268Z" fill="var(--_l)" stroke="none"/>
+    </g>
+    <g class="pele-edge" data-id="L_RUN_CLI_0">
+      <path d="M289.54,342L289.54,382C289.54,392.25 126.93,392.25 126.93,402.5L126.93,508"/>
+      <path class="pele-marker" d="M126.93,515L123.57,507L130.29,507Z" fill="var(--_l)" stroke="none"/>
+    </g>
+    <g class="pele-edge" data-id="L_CLI_DATA_0">
+      <path d="M126.93,581L126.93,622"/>
+      <path class="pele-marker" d="M126.93,629L123.57,621L130.29,621Z" fill="var(--_l)" stroke="none"/>
+    </g>
+    <g class="pele-edge" data-id="L_DATA_STRAT_0">
+      <path d="M190.39,695C190.39,732.5 265.67,732.5 265.67,770L265.67,776"/>
+      <path class="pele-marker" d="M265.67,783L262.31,775L269.03,775Z" fill="var(--_l)" stroke="none"/>
+    </g>
+    <g class="pele-edge" data-id="L_PROF_STRAT_0">
+      <path d="M442.12,695L442.12,755.5C442.12,763.19 366.84,763.19 366.84,770.88L366.84,776" stroke-dasharray="3 4"/>
+      <path class="pele-marker" d="M366.84,783L363.48,775L370.2,775Z" fill="var(--_l)" stroke="none"/>
+    </g>
+    <g class="pele-edge" data-id="L_STRAT_OUT_0">
+      <path d="M316.25,870L316.25,911"/>
+      <path class="pele-marker" d="M316.25,918L312.89,910L319.61,910Z" fill="var(--_l)" stroke="none"/>
+    </g>
+    <g class="pele-edge" data-id="L_OUT_RES_0">
+      <path d="M316.25,966L316.25,1006C316.25,1023.75 419.58,1023.75 419.58,1041.49L419.58,1047.49"/>
+      <path class="pele-marker" d="M419.58,1054.49L416.22,1046.49L422.94,1046.49Z" fill="var(--_l)" stroke="none"/>
+    </g>
+    <g class="pele-edge" data-id="L_CSV_DATA_0">
+      <path d="M693.49,382C693.49,418.5 253.85,418.5 253.85,455L253.85,622"/>
+      <path class="pele-marker" d="M253.85,629L250.49,621L257.21,621Z" fill="var(--_l)" stroke="none"/>
+    </g>
+    <g class="pele-edge" data-id="L_RES_AN_0">
+      <path d="M491.01,1054.49L491.01,1041.49C491.01,1023.75 594.34,1023.75 594.34,1006L594.34,455C594.34,418.5 431.72,418.5 431.72,382L431.72,121"/>
+      <path class="pele-marker" d="M431.72,114L435.08,122L428.36,122Z" fill="var(--_l)" stroke="none"/>
+    </g>
+    <g class="pele-edge" data-id="L_AN_UI_0">
+      <path d="M289.54,114L289.54,155"/>
+      <path class="pele-marker" d="M289.54,162L286.18,154L292.9,154Z" fill="var(--_l)" stroke="none"/>
+    </g>
+  </g>
+  <g class="pele-edge-labels" font-size="14">
+    <g class="pele-edge-label" data-id="L_RUN_CLI_0">
+      <rect x="65.55" y="404.5" width="122.75" height="21" rx="3" fill="var(--_bg)"/>
+      <text x="126.93" y="419.9" text-anchor="middle">spawn sortbench</text>
+    </g>
+    <g class="pele-edge-label" data-id="L_PROF_STRAT_0">
+      <rect x="371.34" y="717.5" width="141.57" height="36" rx="3" fill="var(--_bg)"/>
+      <text text-anchor="middle" xml:space="preserve"><tspan x="442.12" y="731.4">hanya membungkus</tspan><tspan x="442.12" y="749.4">strategy.sort()</tspan></text>
+    </g>
+  </g>
+  <g class="pele-nodes">
+    <g class="pele-node pele-shape-rect" data-id="UI" transform="translate(289.54,195)">
+      <rect x="-114.18" y="-33" width="228.35" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/>
+      <text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Streamlit Web Dashboard</tspan><tspan x="0" y="16.1">(localhost:8501)</tspan></text>
+    </g>
+    <g class="pele-node pele-shape-rect" data-id="AN" transform="translate(360.63,81)">
+      <rect x="-111.57" y="-33" width="223.15" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/>
+      <text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Analysis: Polars, NumPy,</tspan><tspan x="0" y="16.1">SciPy Curve Fit, Plotly</tspan></text>
+    </g>
+    <g class="pele-node pele-shape-rect" data-id="RUN" transform="translate(289.54,309)">
+      <rect x="-101.72" y="-33" width="203.45" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/>
+      <text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">engine_runner.py</tspan><tspan x="0" y="16.1">(subprocess wrapper)</tspan></text>
+    </g>
+    <g class="pele-node pele-shape-rect" data-id="CLI" transform="translate(126.93,548)">
+      <rect x="-98.93" y="-33" width="197.85" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/>
+      <text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">CLI Layer (CLI11: info,</tspan><tspan x="0" y="16.1">sort, bench)</tspan></text>
+    </g>
+    <g class="pele-node pele-shape-rect" data-id="DATA" transform="translate(190.39,662)">
+      <rect x="-107.52" y="-33" width="215.03" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/>
+      <text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">CSV Loader (RFC 4180)</tspan><tspan x="0" y="16.1">and ScenarioGenerator</tspan></text>
+    </g>
+    <g class="pele-node pele-shape-rect" data-id="STRAT" transform="translate(316.25,826.5)">
+      <rect x="-102.58" y="-43.5" width="205.17" height="87" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/>
+      <text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">SortStrategy (Strategy</tspan><tspan x="0" y="5.6">Pattern and</tspan><tspan x="0" y="26.6">StrategyRegistry)</tspan></text>
+    </g>
+    <g class="pele-node pele-shape-rect" data-id="PROF" transform="translate(442.12,662)">
+      <rect x="-104.22" y="-33" width="208.43" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/>
+      <text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Profiler: steady_clock,</tspan><tspan x="0" y="16.1">OpCounter, Linux PMU</tspan></text>
+    </g>
+    <g class="pele-node pele-shape-rect" data-id="OUT" transform="translate(316.25,942)">
+      <rect x="-109.95" y="-24" width="219.9" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/>
+      <text class="pele-label" x="0" y="5.6" text-anchor="middle">JSON and CSV Reporter</text>
+    </g>
+    <g class="pele-node pele-shape-cyl" data-id="CSV" transform="translate(693.49,346.31)">
+      <path d="M-81.83,-24A81.83,11.69 0 0 1 81.83,-24V24A81.83,11.69 0 0 1 -81.83,24Z" fill="var(--_s)" stroke="var(--_b)"/>
+      <path d="M-81.83,-24A81.83,11.69 0 0 0 81.83,-24" fill="none" stroke="var(--_b)"/>
+      <text class="pele-label" x="0" y="11.44" text-anchor="middle">data/vgsales.csv</text>
+    </g>
+    <g class="pele-node pele-shape-cyl" data-id="RES" transform="translate(455.3,1099)">
+      <path d="M-126.19,-33A126.19,12 0 0 1 126.19,-33V33A126.19,12 0 0 1 -126.19,33Z" fill="var(--_s)" stroke="var(--_b)"/>
+      <path d="M-126.19,-33A126.19,12 0 0 0 126.19,-33" fill="none" stroke="var(--_b)"/>
+      <text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="1.1">results/bench_summary.json</tspan><tspan x="0" y="22.1">and bench_raw.csv</tspan></text>
+    </g>
+  </g>
+</svg>
