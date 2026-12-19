@@ -382,7 +382,11 @@ Pada kasus rata-rata (*average case*), secara ekspektasi separuh elemen pada *su
 Pada CLRS Bab 2 (Bagian 2.3) [1], Merge Sort dianalisis melalui tahapan *divide-and-conquer*. Tahap pembagian indeks tengah memerlukan waktu $D(n) = \Theta(1)$, tahap penyelesaian rekursif dua *subarray* berukuran $n / 2$ memerlukan waktu $2T(n / 2)$, dan tahap penggabungan melalui prosedur `MERGE` memerlukan waktu $C(n) = \Theta(n)$. Karena algoritma selalu membelah dan menggabungkan tanpa melihat urutan awal, relasi rekurensi berikut berlaku seragam pada *best*, *average*, maupun *worst case*.
 
 $$
-T(n) = \begin{cases} \Theta(1) & \text{jika } n = 1, \\ 2T(n / 2) + \Theta(n) & \text{jika } n > 1. \end{cases}
+T(n) =
+\begin{cases}
+\Theta(1) & \text{jika } n = 1, \\
+2T(n/2) + \Theta(n) & \text{jika } n > 1.
+\end{cases}
 $$
 
 Solusi asimtotik rekurensi tersebut diselesaikan menggunakan *Master Method* pada CLRS Bab 4 (Bagian 4.5, Teorema 4.1) [1] untuk bentuk umum $T(n) = aT(n / b) + f(n)$ dengan $a > 0$ dan $b > 1$. Dari rekurensi Merge Sort diperoleh parameter $a = 2$, $b = 2$, serta fungsi pendorong $f(n) = \Theta(n)$. Fungsi pembanding (*watershed function*) bernilai $n^{\log_b a} = n^{\log_2 2} = n^1 = n$. Karena terdapat konstanta $k = 0 \ge 0$ sedemikian hingga $f(n) = \Theta(n^{\log_b a} \lg^k n) = \Theta(n \lg^0 n) = \Theta(n)$, maka Kasus 2 pada Teorema Master berlaku dan menghasilkan batas ketat berikut, dengan $\lg n$ menyatakan $\log_2 n$.
