@@ -1,7 +1,6 @@
 #include "sortbench/merge_sort.hpp"
 
 #include <cstddef>
-#include <cstdint>
 #include <utility>
 #include <vector>
 
@@ -14,24 +13,19 @@ void MergeSort::sort(std::span<Game> data, OpCounter& ops) const {
     }
 
     std::vector<Game> buffer(data.size());
-    ++ops.allocations;
 
-    sort_rec(data, buffer, 0, data.size(), 1, ops);
+    sort_rec(data, buffer, 0, data.size(), ops);
 }
 
 void MergeSort::sort_rec(std::span<Game> data, std::vector<Game>& buffer, std::size_t lo,
-                         std::size_t hi, std::uint64_t depth, OpCounter& ops) {
-    if (depth > ops.max_recursion_depth) {
-        ops.max_recursion_depth = depth;
-    }
-
+                         std::size_t hi, OpCounter& ops) {
     if (hi - lo <= 1) {
         return;
     }
 
     const std::size_t mid = lo + (hi - lo) / 2;
-    sort_rec(data, buffer, lo, mid, depth + 1, ops);
-    sort_rec(data, buffer, mid, hi, depth + 1, ops);
+    sort_rec(data, buffer, lo, mid, ops);
+    sort_rec(data, buffer, mid, hi, ops);
     merge(data, buffer, lo, mid, hi, ops);
 }
 

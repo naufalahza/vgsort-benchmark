@@ -11,10 +11,8 @@
   "results": [
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 99,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 198,
       "n": 100,
       "pmu": {
@@ -33,10 +31,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 199,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 398,
       "n": 200,
       "pmu": {
@@ -55,10 +51,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 2391,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 2494,
       "n": 100,
       "pmu": {
@@ -77,10 +71,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 10236,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 10440,
       "n": 200,
       "pmu": {
@@ -99,10 +91,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 4888,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 5039,
       "n": 100,
       "pmu": {
@@ -121,10 +111,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 19640,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 19916,
       "n": 200,
       "pmu": {
@@ -143,10 +131,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 316,
       "kind": "recursive",
-      "max_depth": 8,
       "moves": 1344,
       "n": 100,
       "pmu": {
@@ -165,10 +151,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 732,
       "kind": "recursive",
-      "max_depth": 9,
       "moves": 3088,
       "n": 200,
       "pmu": {
@@ -187,10 +171,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 544,
       "kind": "recursive",
-      "max_depth": 8,
       "moves": 1344,
       "n": 100,
       "pmu": {
@@ -209,10 +191,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 1283,
       "kind": "recursive",
-      "max_depth": 9,
       "moves": 3088,
       "n": 200,
       "pmu": {
@@ -231,10 +211,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 370,
       "kind": "recursive",
-      "max_depth": 8,
       "moves": 1344,
       "n": 100,
       "pmu": {
@@ -253,10 +231,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 870,
       "kind": "recursive",
-      "max_depth": 9,
       "moves": 3088,
       "n": 200,
       "pmu": {

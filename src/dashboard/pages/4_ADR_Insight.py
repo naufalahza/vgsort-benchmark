@@ -83,8 +83,8 @@ adr_matrix = pl.DataFrame(
             "Kondisi Beban Kerja": "Ukuran data sangat kecil (n < n*)",
             "Algoritma Disarankan": "Insertion Sort (iteratif)",
             "Alasan Empiris & Teoretis": (
-                "Konstanta rendah, in-place O(1), 0 alokasi heap, dan lokalitas cache tinggi "
-                "mengalahkan overhead rekursi & buffer Merge Sort."
+                "Konstanta rendah, tanpa overhead rekursi, dan lokalitas cache tinggi "
+                "mengalahkan overhead pemanggilan rekursif Merge Sort."
             ),
         },
         {

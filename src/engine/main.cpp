@@ -239,9 +239,8 @@ int handle_sort(const sortbench::StrategyRegistry& registry, const SortCliOption
     std::println("Scenario  : {} | n={} | seed={} | validated={}", meta.scenario, meta.n, meta.seed,
                  meta.validated_sorted ? "true" : "false");
     std::println(
-        "Metrics   : elapsed_ns={} | comparisons={} | moves={} | allocations={} | max_depth={}",
-        result.elapsed_ns, result.ops.comparisons, result.ops.moves, result.ops.allocations,
-        result.ops.max_recursion_depth);
+        "Metrics   : elapsed_ns={} | comparisons={} | moves={}",
+        result.elapsed_ns, result.ops.comparisons, result.ops.moves);
     if (result.pmu.has_value()) {
         std::println("PMU       : cycles={} | instructions={} | ipc={:.3f} | llc_misses={} | "
                      "branch_misses={}",

@@ -92,8 +92,6 @@ nlohmann::json make_sort_json(const SortReportMeta& meta, const SingleSortResult
              {"elapsed_ns", result.elapsed_ns},
              {"comparisons", result.ops.comparisons},
              {"moves", result.ops.moves},
-             {"allocations", result.ops.allocations},
-             {"max_depth", result.ops.max_recursion_depth},
              {"pmu", pmu_json},
          }},
         {"top_games", std::move(top_games)},
@@ -121,8 +119,6 @@ nlohmann::json make_bench_summary_json(const BenchmarkReport& report) {
              }},
             {"comparisons", entry.ops.comparisons},
             {"moves", entry.ops.moves},
-            {"allocations", entry.ops.allocations},
-            {"max_depth", entry.ops.max_recursion_depth},
             {"pmu", pmu_json},
         });
     }
@@ -144,14 +140,14 @@ nlohmann::json make_bench_summary_json(const BenchmarkReport& report) {
 
 std::string make_bench_raw_csv(const BenchmarkReport& report) {
     std::string out =
-        "algorithm,kind,scenario,n,rep,elapsed_ns,comparisons,moves,allocations,max_depth,"
+        "algorithm,kind,scenario,n,rep,elapsed_ns,comparisons,moves,"
         "cycles,instructions,ipc,llc_misses,branch_misses\n";
 
     for (const auto& entry : report.results) {
         for (const auto& raw : entry.raw_samples) {
-            out += std::format("{},{},{},{},{},{},{},{},{},{},", raw.algorithm, raw.kind,
+            out += std::format("{},{},{},{},{},{},{},{},", raw.algorithm, raw.kind,
                                raw.scenario, raw.n, raw.rep, raw.elapsed_ns, raw.ops.comparisons,
-                               raw.ops.moves, raw.ops.allocations, raw.ops.max_recursion_depth);
+                               raw.ops.moves);
             if (raw.pmu.has_value()) {
                 out += std::format("{},{},{:.6f},{},{}\n", raw.pmu->cycles, raw.pmu->instructions,
                                    raw.pmu->ipc, raw.pmu->llc_misses, raw.pmu->branch_misses);

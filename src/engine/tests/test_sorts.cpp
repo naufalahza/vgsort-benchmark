@@ -65,8 +65,6 @@ TYPED_TEST(SortStrategyTypedTest, HandlesEmptyInput) {
     EXPECT_TRUE(is_sorted_desc(data));
     EXPECT_EQ(ops.comparisons, 0U);
     EXPECT_EQ(ops.moves, 0U);
-    EXPECT_EQ(ops.allocations, 0U);
-    EXPECT_EQ(ops.max_recursion_depth, 0U);
 }
 
 TYPED_TEST(SortStrategyTypedTest, HandlesSingleElement) {
@@ -227,8 +225,6 @@ TEST(OpCounterAccuracyTest, InsertionSortBestCaseCountsExactLinearComparisons) {
     EXPECT_TRUE(is_sorted_desc(data));
     EXPECT_EQ(ops.comparisons, kN - 1);
     EXPECT_EQ(ops.moves, 2 * (kN - 1));
-    EXPECT_EQ(ops.allocations, 0U);
-    EXPECT_EQ(ops.max_recursion_depth, 0U);
 }
 
 TEST(OpCounterAccuracyTest, InsertionSortWorstCaseCountsExactQuadraticComparisons) {
@@ -245,11 +241,9 @@ TEST(OpCounterAccuracyTest, InsertionSortWorstCaseCountsExactQuadraticComparison
 
     EXPECT_TRUE(is_sorted_desc(data));
     EXPECT_EQ(ops.comparisons, kN * (kN - 1) / 2);
-    EXPECT_EQ(ops.allocations, 0U);
-    EXPECT_EQ(ops.max_recursion_depth, 0U);
 }
 
-TEST(OpCounterAccuracyTest, MergeSortReportsSingleBufferAndLogarithmicDepth) {
+TEST(OpCounterAccuracyTest, MergeSortCountsLogLinearComparisons) {
     constexpr std::size_t kN = 100;
     auto data = make_random_games_with_ties(kN, 99);
 
@@ -258,9 +252,6 @@ TEST(OpCounterAccuracyTest, MergeSortReportsSingleBufferAndLogarithmicDepth) {
     merge.sort(data, ops);
 
     EXPECT_TRUE(is_sorted_desc(data));
-    EXPECT_EQ(ops.allocations, 1U);
-    const auto expected_depth = static_cast<std::uint64_t>(std::ceil(std::log2(kN))) + 1;
-    EXPECT_EQ(ops.max_recursion_depth, expected_depth);
     EXPECT_GT(ops.comparisons, 0U);
     EXPECT_LE(ops.comparisons,
               kN * static_cast<std::uint64_t>(std::ceil(std::log2(static_cast<double>(kN)))));

@@ -11,10 +11,8 @@
     "validated_sorted": true
   },
   "metrics": {
-    "allocations": 1,
     "comparisons": 3850,
     "elapsed_ns": 373410,
-    "max_depth": 10,
     "moves": 8976,
     "pmu": null
   },

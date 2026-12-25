@@ -108,8 +108,6 @@ def summary_to_dataframe(summary: dict[str, Any]) -> pl.DataFrame:
                 "median_ms": median_ns / 1_000_000.0,
                 "comparisons": int(item.get("comparisons", 0)),
                 "moves": int(item.get("moves", 0)),
-                "allocations": int(item.get("allocations", 0)),
-                "max_depth": int(item.get("max_depth", 0)),
                 "cycles": int(pmu["cycles"]) if "cycles" in pmu else None,
                 "instructions": int(pmu["instructions"]) if "instructions" in pmu else None,
                 "ipc": float(pmu["ipc"]) if "ipc" in pmu else None,

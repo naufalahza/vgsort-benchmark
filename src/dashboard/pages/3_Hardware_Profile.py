@@ -104,14 +104,14 @@ st.divider()
 st.markdown(
     """
 ### Interpretasi Mikroarsitektur
-- **Insertion Sort (Iteratif, In-Place)**: Akses memori berurutan (*high spatial locality*) tanpa
-  alokasi buffer tambahan (`allocations = 0`), sehingga sering memiliki *cache miss* sangat rendah
-  pada data kecil atau hampir terurut (*best/incremental*). Namun pada data acak/terbalik besar,
-  jumlah instruksi dan *branch misprediction* melonjak kuadratik.
-- **Merge Sort (Rekursif, Buffer O(n))**: Memerlukan satu buffer tambahan (`allocations = 1`) dan
-  aliran merge dua-arah, sehingga pada $n$ kecil memiliki overhead instruksi & cache footprint lebih
-  besar. Namun pada $n$ besar, pertumbuhan instruksi $O(n \\log n)$ dan pola akses sekuensial saat
-  merge menghasilkan total siklus jauh lebih kecil.
+- **Insertion Sort (Iteratif)**: Akses memori berurutan (*high spatial locality*) tanpa overhead
+  rekursi, sehingga sering memiliki *cache miss* sangat rendah pada data kecil atau hampir terurut
+  (*best/incremental*). Namun pada data acak/terbalik besar, jumlah instruksi dan *branch
+  misprediction* melonjak kuadratik $O(n^2)$.
+- **Merge Sort (Rekursif)**: Memanfaatkan pola *divide-and-conquer* dan aliran merge dua-arah,
+  sehingga pada $n$ kecil memiliki overhead instruksi & cache footprint lebih besar. Namun pada
+  $n$ besar, pertumbuhan instruksi $O(n \\log n)$ dan pola akses sekuensial saat merge menghasilkan
+  total siklus jauh lebih kecil.
 """
 )
 

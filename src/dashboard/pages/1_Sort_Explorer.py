@@ -141,8 +141,6 @@ if "compare_results" in st.session_state:
                 "Elapsed (ns)": m_ins["elapsed_ns"],
                 "Comparisons": m_ins["comparisons"],
                 "Moves": m_ins["moves"],
-                "Allocations": m_ins["allocations"],
-                "Max Depth": m_ins["max_depth"],
                 "Tervalidasi": res_ins["meta"]["validated_sorted"],
             },
             {
@@ -151,8 +149,6 @@ if "compare_results" in st.session_state:
                 "Elapsed (ns)": m_mrg["elapsed_ns"],
                 "Comparisons": m_mrg["comparisons"],
                 "Moves": m_mrg["moves"],
-                "Allocations": m_mrg["allocations"],
-                "Max Depth": m_mrg["max_depth"],
                 "Tervalidasi": res_mrg["meta"]["validated_sorted"],
             },
         ]
@@ -176,15 +172,13 @@ st.subheader(
     f"Skenario: `{meta['scenario']}` | n = {meta['n']:,}"
 )
 
-c1, c2, c3, c4, c5, c6 = st.columns(6)
+c1, c2, c3, c4 = st.columns(4)
 c1.metric(
     "Waktu Eksekusi", format_duration_ns(metrics["elapsed_ns"]), f"{metrics['elapsed_ns']:,} ns"
 )
 c2.metric("Comparisons", format_int(metrics["comparisons"]))
 c3.metric("Moves", format_int(metrics["moves"]))
-c4.metric("Allocations", format_int(metrics["allocations"]))
-c5.metric("Max Depth", format_int(metrics["max_depth"]))
-c6.metric("Validasi Desc", "✓ Valid" if meta["validated_sorted"] else "✗ Gagal")
+c4.metric("Validasi Desc", "✓ Valid" if meta["validated_sorted"] else "✗ Gagal")
 
 pmu = metrics.get("pmu")
 if pmu:

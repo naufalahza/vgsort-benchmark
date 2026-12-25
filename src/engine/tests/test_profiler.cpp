@@ -98,7 +98,6 @@ TEST(BenchmarkHarnessTest, MeasureSingleSortValidatesAndPopulatesMetrics) {
     EXPECT_TRUE(is_sorted_desc(res.sorted_data));
     EXPECT_GT(res.elapsed_ns, 0U);
     EXPECT_GT(res.ops.comparisons, 0U);
-    EXPECT_EQ(res.ops.allocations, 1U);
     EXPECT_FALSE(res.pmu.has_value());
 }
 

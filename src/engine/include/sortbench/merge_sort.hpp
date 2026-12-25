@@ -3,7 +3,6 @@
 #include "sortbench/sort_strategy.hpp"
 
 #include <cstddef>
-#include <cstdint>
 #include <vector>
 
 namespace sortbench {
@@ -16,7 +15,7 @@ public:
 
 private:
     static void sort_rec(std::span<Game> data, std::vector<Game>& buffer, std::size_t lo,
-                         std::size_t hi, std::uint64_t depth, OpCounter& ops);
+                         std::size_t hi, OpCounter& ops);
     static void merge(std::span<Game> data, std::vector<Game>& buffer, std::size_t lo,
                       std::size_t mid, std::size_t hi, OpCounter& ops);
 };

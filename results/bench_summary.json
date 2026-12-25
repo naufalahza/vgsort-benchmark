@@ -11,10 +11,8 @@
   "results": [
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 9,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 18,
       "n": 10,
       "pmu": {
@@ -33,10 +31,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 19,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 38,
       "n": 20,
       "pmu": {
@@ -55,10 +51,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 29,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 58,
       "n": 30,
       "pmu": {
@@ -77,10 +71,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 49,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 98,
       "n": 50,
       "pmu": {
@@ -99,10 +91,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 74,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 148,
       "n": 75,
       "pmu": {
@@ -121,10 +111,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 99,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 198,
       "n": 100,
       "pmu": {
@@ -143,10 +131,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 199,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 398,
       "n": 200,
       "pmu": {
@@ -165,10 +151,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 399,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 798,
       "n": 400,
       "pmu": {
@@ -187,10 +171,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 599,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 1198,
       "n": 600,
       "pmu": {
@@ -209,10 +191,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 799,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 1598,
       "n": 800,
       "pmu": {
@@ -231,10 +211,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 999,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 1998,
       "n": 1000,
       "pmu": {
@@ -253,10 +231,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 1999,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 3998,
       "n": 2000,
       "pmu": {
@@ -275,10 +251,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 3999,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 7998,
       "n": 4000,
       "pmu": {
@@ -297,10 +271,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 7999,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 15998,
       "n": 8000,
       "pmu": {
@@ -319,10 +291,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 35,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 47,
       "n": 10,
       "pmu": {
@@ -341,10 +311,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 115,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 138,
       "n": 20,
       "pmu": {
@@ -363,10 +331,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 265,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 298,
       "n": 30,
       "pmu": {
@@ -385,10 +351,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 658,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 711,
       "n": 50,
       "pmu": {
@@ -407,10 +371,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 1330,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 1408,
       "n": 75,
       "pmu": {
@@ -429,10 +391,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 2391,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 2494,
       "n": 100,
       "pmu": {
@@ -451,10 +411,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 10236,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 10440,
       "n": 200,
       "pmu": {
@@ -473,10 +431,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 39902,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 40306,
       "n": 400,
       "pmu": {
@@ -495,10 +451,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 86719,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 87323,
       "n": 600,
       "pmu": {
@@ -517,10 +471,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 155240,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 156045,
       "n": 800,
       "pmu": {
@@ -539,10 +491,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 244356,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 245361,
       "n": 1000,
       "pmu": {
@@ -561,10 +511,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 975852,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 977857,
       "n": 2000,
       "pmu": {
@@ -583,10 +531,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 3864349,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 3868356,
       "n": 4000,
       "pmu": {
@@ -605,10 +551,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 15745126,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 15753133,
       "n": 8000,
       "pmu": {
@@ -627,10 +571,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 45,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 62,
       "n": 10,
       "pmu": {
@@ -649,10 +591,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 189,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 223,
       "n": 20,
       "pmu": {
@@ -671,10 +611,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 432,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 484,
       "n": 30,
       "pmu": {
@@ -693,10 +631,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 1209,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 1293,
       "n": 50,
       "pmu": {
@@ -715,10 +651,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 2746,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 2866,
       "n": 75,
       "pmu": {
@@ -737,10 +671,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 4888,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 5039,
       "n": 100,
       "pmu": {
@@ -759,10 +691,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 19640,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 19916,
       "n": 200,
       "pmu": {
@@ -781,10 +711,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 78619,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 79139,
       "n": 400,
       "pmu": {
@@ -803,10 +731,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 176724,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 177463,
       "n": 600,
       "pmu": {
@@ -825,10 +751,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 314130,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 315090,
       "n": 800,
       "pmu": {
@@ -847,10 +771,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 490607,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 491782,
       "n": 1000,
       "pmu": {
@@ -869,10 +791,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 1960902,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 1963152,
       "n": 2000,
       "pmu": {
@@ -891,10 +811,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 7835597,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 7839928,
       "n": 4000,
       "pmu": {
@@ -913,10 +831,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 31357742,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 31366186,
       "n": 8000,
       "pmu": {
@@ -935,10 +851,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 33,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 43,
       "n": 10,
       "pmu": {
@@ -957,10 +871,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 67,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 86,
       "n": 20,
       "pmu": {
@@ -979,10 +891,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 100,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 129,
       "n": 30,
       "pmu": {
@@ -1001,10 +911,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 162,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 211,
       "n": 50,
       "pmu": {
@@ -1023,10 +931,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 189,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 263,
       "n": 75,
       "pmu": {
@@ -1045,10 +951,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 327,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 426,
       "n": 100,
       "pmu": {
@@ -1067,10 +971,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 623,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 822,
       "n": 200,
       "pmu": {
@@ -1089,10 +991,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 1289,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 1688,
       "n": 400,
       "pmu": {
@@ -1111,10 +1011,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 2545,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 3144,
       "n": 600,
       "pmu": {
@@ -1133,10 +1031,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 2581,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 3380,
       "n": 800,
       "pmu": {
@@ -1155,10 +1051,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 4003,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 5002,
       "n": 1000,
       "pmu": {
@@ -1177,10 +1071,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 4116,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 6115,
       "n": 2000,
       "pmu": {
@@ -1199,10 +1091,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 12302,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 16301,
       "n": 4000,
       "pmu": {
@@ -1221,10 +1111,8 @@
     },
     {
       "algorithm": "insertion",
-      "allocations": 0,
       "comparisons": 23483,
       "kind": "iterative",
-      "max_depth": 0,
       "moves": 31482,
       "n": 8000,
       "pmu": {
@@ -1243,10 +1131,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 15,
       "kind": "recursive",
-      "max_depth": 5,
       "moves": 68,
       "n": 10,
       "pmu": {
@@ -1265,10 +1151,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 40,
       "kind": "recursive",
-      "max_depth": 6,
       "moves": 176,
       "n": 20,
       "pmu": {
@@ -1287,10 +1171,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 71,
       "kind": "recursive",
-      "max_depth": 6,
       "moves": 296,
       "n": 30,
       "pmu": {
@@ -1309,10 +1191,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 133,
       "kind": "recursive",
-      "max_depth": 7,
       "moves": 572,
       "n": 50,
       "pmu": {
@@ -1331,10 +1211,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 220,
       "kind": "recursive",
-      "max_depth": 8,
       "moves": 944,
       "n": 75,
       "pmu": {
@@ -1353,10 +1231,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 316,
       "kind": "recursive",
-      "max_depth": 8,
       "moves": 1344,
       "n": 100,
       "pmu": {
@@ -1375,10 +1251,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 732,
       "kind": "recursive",
-      "max_depth": 9,
       "moves": 3088,
       "n": 200,
       "pmu": {
@@ -1397,10 +1271,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 1664,
       "kind": "recursive",
-      "max_depth": 10,
       "moves": 6976,
       "n": 400,
       "pmu": {
@@ -1419,10 +1291,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 2660,
       "kind": "recursive",
-      "max_depth": 11,
       "moves": 11152,
       "n": 600,
       "pmu": {
@@ -1441,10 +1311,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 3728,
       "kind": "recursive",
-      "max_depth": 11,
       "moves": 15552,
       "n": 800,
       "pmu": {
@@ -1463,10 +1331,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 4932,
       "kind": "recursive",
-      "max_depth": 11,
       "moves": 19952,
       "n": 1000,
       "pmu": {
@@ -1485,10 +1351,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 10864,
       "kind": "recursive",
-      "max_depth": 12,
       "moves": 43904,
       "n": 2000,
       "pmu": {
@@ -1507,10 +1371,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 23728,
       "kind": "recursive",
-      "max_depth": 13,
       "moves": 95808,
       "n": 4000,
       "pmu": {
@@ -1529,10 +1391,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 51456,
       "kind": "recursive",
-      "max_depth": 14,
       "moves": 207616,
       "n": 8000,
       "pmu": {
@@ -1551,10 +1411,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 21,
       "kind": "recursive",
-      "max_depth": 5,
       "moves": 68,
       "n": 10,
       "pmu": {
@@ -1573,10 +1431,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 62,
       "kind": "recursive",
-      "max_depth": 6,
       "moves": 176,
       "n": 20,
       "pmu": {
@@ -1595,10 +1451,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 113,
       "kind": "recursive",
-      "max_depth": 6,
       "moves": 296,
       "n": 30,
       "pmu": {
@@ -1617,10 +1471,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 219,
       "kind": "recursive",
-      "max_depth": 7,
       "moves": 572,
       "n": 50,
       "pmu": {
@@ -1639,10 +1491,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 377,
       "kind": "recursive",
-      "max_depth": 8,
       "moves": 944,
       "n": 75,
       "pmu": {
@@ -1661,10 +1511,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 544,
       "kind": "recursive",
-      "max_depth": 8,
       "moves": 1344,
       "n": 100,
       "pmu": {
@@ -1683,10 +1531,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 1283,
       "kind": "recursive",
-      "max_depth": 9,
       "moves": 3088,
       "n": 200,
       "pmu": {
@@ -1705,10 +1551,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 2961,
       "kind": "recursive",
-      "max_depth": 10,
       "moves": 6976,
       "n": 400,
       "pmu": {
@@ -1727,10 +1571,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 4787,
       "kind": "recursive",
-      "max_depth": 11,
       "moves": 11152,
       "n": 600,
       "pmu": {
@@ -1749,10 +1591,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 6674,
       "kind": "recursive",
-      "max_depth": 11,
       "moves": 15552,
       "n": 800,
       "pmu": {
@@ -1771,10 +1611,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 8663,
       "kind": "recursive",
-      "max_depth": 11,
       "moves": 19952,
       "n": 1000,
       "pmu": {
@@ -1793,10 +1631,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 19326,
       "kind": "recursive",
-      "max_depth": 12,
       "moves": 43904,
       "n": 2000,
       "pmu": {
@@ -1815,10 +1651,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 42534,
       "kind": "recursive",
-      "max_depth": 13,
       "moves": 95808,
       "n": 4000,
       "pmu": {
@@ -1837,10 +1671,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 92879,
       "kind": "recursive",
-      "max_depth": 14,
       "moves": 207616,
       "n": 8000,
       "pmu": {
@@ -1859,10 +1691,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 20,
       "kind": "recursive",
-      "max_depth": 5,
       "moves": 68,
       "n": 10,
       "pmu": {
@@ -1881,10 +1711,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 50,
       "kind": "recursive",
-      "max_depth": 6,
       "moves": 176,
       "n": 20,
       "pmu": {
@@ -1903,10 +1731,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 82,
       "kind": "recursive",
-      "max_depth": 6,
       "moves": 296,
       "n": 30,
       "pmu": {
@@ -1925,10 +1751,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 157,
       "kind": "recursive",
-      "max_depth": 7,
       "moves": 572,
       "n": 50,
       "pmu": {
@@ -1947,10 +1771,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 263,
       "kind": "recursive",
-      "max_depth": 8,
       "moves": 944,
       "n": 75,
       "pmu": {
@@ -1969,10 +1791,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 370,
       "kind": "recursive",
-      "max_depth": 8,
       "moves": 1344,
       "n": 100,
       "pmu": {
@@ -1991,10 +1811,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 870,
       "kind": "recursive",
-      "max_depth": 9,
       "moves": 3088,
       "n": 200,
       "pmu": {
@@ -2013,10 +1831,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 1963,
       "kind": "recursive",
-      "max_depth": 10,
       "moves": 6976,
       "n": 400,
       "pmu": {
@@ -2035,10 +1851,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 3129,
       "kind": "recursive",
-      "max_depth": 11,
       "moves": 11152,
       "n": 600,
       "pmu": {
@@ -2057,10 +1871,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 4380,
       "kind": "recursive",
-      "max_depth": 11,
       "moves": 15552,
       "n": 800,
       "pmu": {
@@ -2079,10 +1891,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 5693,
       "kind": "recursive",
-      "max_depth": 11,
       "moves": 19952,
       "n": 1000,
       "pmu": {
@@ -2101,10 +1911,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 12540,
       "kind": "recursive",
-      "max_depth": 12,
       "moves": 43904,
       "n": 2000,
       "pmu": {
@@ -2123,10 +1931,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 27162,
       "kind": "recursive",
-      "max_depth": 13,
       "moves": 95808,
       "n": 4000,
       "pmu": {
@@ -2145,10 +1951,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 58492,
       "kind": "recursive",
-      "max_depth": 14,
       "moves": 207616,
       "n": 8000,
       "pmu": {
@@ -2167,10 +1971,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 19,
       "kind": "recursive",
-      "max_depth": 5,
       "moves": 68,
       "n": 10,
       "pmu": {
@@ -2189,10 +1991,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 49,
       "kind": "recursive",
-      "max_depth": 6,
       "moves": 176,
       "n": 20,
       "pmu": {
@@ -2211,10 +2011,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 82,
       "kind": "recursive",
-      "max_depth": 6,
       "moves": 296,
       "n": 30,
       "pmu": {
@@ -2233,10 +2031,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 150,
       "kind": "recursive",
-      "max_depth": 7,
       "moves": 572,
       "n": 50,
       "pmu": {
@@ -2255,10 +2051,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 231,
       "kind": "recursive",
-      "max_depth": 8,
       "moves": 944,
       "n": 75,
       "pmu": {
@@ -2277,10 +2071,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 331,
       "kind": "recursive",
-      "max_depth": 8,
       "moves": 1344,
       "n": 100,
       "pmu": {
@@ -2299,10 +2091,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 756,
       "kind": "recursive",
-      "max_depth": 9,
       "moves": 3088,
       "n": 200,
       "pmu": {
@@ -2321,10 +2111,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 1687,
       "kind": "recursive",
-      "max_depth": 10,
       "moves": 6976,
       "n": 400,
       "pmu": {
@@ -2343,10 +2131,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 2690,
       "kind": "recursive",
-      "max_depth": 11,
       "moves": 11152,
       "n": 600,
       "pmu": {
@@ -2365,10 +2151,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 3759,
       "kind": "recursive",
-      "max_depth": 11,
       "moves": 15552,
       "n": 800,
       "pmu": {
@@ -2387,10 +2171,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 4966,
       "kind": "recursive",
-      "max_depth": 11,
       "moves": 19952,
       "n": 1000,
       "pmu": {
@@ -2409,10 +2191,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 10898,
       "kind": "recursive",
-      "max_depth": 12,
       "moves": 43904,
       "n": 2000,
       "pmu": {
@@ -2431,10 +2211,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 23770,
       "kind": "recursive",
-      "max_depth": 13,
       "moves": 95808,
       "n": 4000,
       "pmu": {
@@ -2453,10 +2231,8 @@
     },
     {
       "algorithm": "merge",
-      "allocations": 1,
       "comparisons": 51502,
       "kind": "recursive",
-      "max_depth": 14,
       "moves": 207616,
       "n": 8000,
       "pmu": {

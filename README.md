@@ -1,7 +1,8 @@
 # Analisis Algoritma Pengurutan Insertion dan Merge pada Penjualan Global *Video Game*
 
-> Nama: Muhammad Naufal Ahza Danendra
-> NIM: 103022500079
+Nama: Muhammad Naufal Ahza Danendra
+
+NIM: 103022500079
 
 [![C++23](https://img.shields.io/badge/Engine-C%2B%2B23-00599C?logo=cplusplus)](src/engine/)
 [![Python 3.12+](https://img.shields.io/badge/Dashboard-Python%20%2B%20Streamlit-FF4B4B?logo=streamlit)](src/dashboard/)
@@ -81,11 +82,11 @@ public:
 
 ### 2.1 Insertion Sort Iteratif
 
-Implementasi pada [insertion_sort.cpp](src/engine/algorithms/insertion_sort.cpp) menjaga awalan `data[0..i-1]` tetap terurut dan pada setiap iterasi $i = 1, \dots, n - 1$ menyisipkan elemen `key` ke posisi yang tepat dengan menggeser elemen di sebelah kirinya ke kanan secara iteratif. Pergeseran dilakukan selama `data[j - 1].global_sales < key.global_sales` menggunakan operator perbandingan ketat sehingga elemen bernilai kembar tidak saling melewati dan sifat stabil tetap terjaga. Algoritma ini bekerja *in-place* dengan ruang tambahan $O(1)$, $0$ alokasi *heap*, kedalaman rekursi $0$, bersifat adaptif terhadap urutan awal, serta memanfaatkan lokalitas *cache* L1 secara baik.
+Implementasi pada [insertion_sort.cpp](src/engine/algorithms/insertion_sort.cpp) menjaga awalan `data[0..i-1]` tetap terurut dan pada setiap iterasi $i = 1, \dots, n - 1$ menyisipkan elemen `key` ke posisi yang tepat dengan menggeser elemen di sebelah kirinya ke kanan secara iteratif. Pergeseran dilakukan selama `data[j - 1].global_sales < key.global_sales` menggunakan operator perbandingan ketat sehingga elemen bernilai kembar tidak saling melewati dan sifat stabil tetap terjaga. Algoritma ini bersifat adaptif terhadap urutan awal, tanpa overhead rekursi, serta memanfaatkan lokalitas *cache* L1 secara baik.
 
 ### 2.2 Merge Sort Rekursif
 
-Implementasi pada [merge_sort.cpp](src/engine/algorithms/merge_sort.cpp) menerapkan paradigma *divide-and-conquer* secara rekursif dengan membagi rentang `[lo, hi)` menjadi dua paruh sama besar hingga berukuran paling banyak $1$, lalu menggabungkannya kembali secara *descending* melalui fungsi `merge()`. Untuk menekan biaya alokasi, algoritma menyiapkan $1$ *buffer* pra-alokasi `std::vector<Game>(data.size())` di luar rekursi sehingga jumlah alokasi *heap* selalu $1$ dengan kedalaman rekursi maksimum $\lceil \log_2 n \rceil + 1$. Saat proses penggabungan, elemen dari paruh kiri dipilih lebih dulu apabila `data[l].global_sales >= data[r].global_sales` agar stabilitas tetap terjamin di seluruh tingkat rekursi.
+Implementasi pada [merge_sort.cpp](src/engine/algorithms/merge_sort.cpp) menerapkan paradigma *divide-and-conquer* secara rekursif dengan membagi rentang `[lo, hi)` menjadi dua paruh sama besar hingga berukuran paling banyak $1$, lalu menggabungkannya kembali secara *descending* melalui fungsi `merge()`. Saat proses penggabungan, elemen dari paruh kiri dipilih lebih dulu apabila `data[l].global_sales >= data[r].global_sales` agar stabilitas tetap terjamin di seluruh tingkat rekursi.
 
 ### 2.3 Relevansi dengan Studi Kasus
 
@@ -306,9 +307,9 @@ Grafik kiri memperlihatkan rasio waktu $t_{\text{Ins}} / t_{\text{Mrg}}$ terhada
 
 Grafik ini menyajikan metrik IPC, *LLC misses*, dan *branch misses* dari *hardware counter* PMU Linux terhadap ukuran input $n$. Terlihat bahwa lonjakan waktu Insertion Sort pada skala besar diiringi oleh kenaikan tajam *LLC misses* dan *branch misses* akibat pola pergeseran elemen yang melampaui kapasitas *cache* L1 dan L2.
 
-## 7. Rangkuman Kompleksitas Algoritma
+## 7. Rangkuman Kompleksitas Waktu Algoritma
 
-Tabel berikut merangkum kelas kompleksitas waktu, ruang tambahan, serta karakteristik implementasi kedua algoritma berdasarkan analisis teoretis CLRS [1] dan rancangan implementasi pada proyek ini.
+Tabel berikut merangkum kelas kompleksitas waktu serta karakteristik implementasi kedua algoritma berdasarkan analisis teoretis CLRS [1] dan rancangan implementasi pada proyek ini.
 
 | Dimensi | Insertion Sort (Iteratif) | Merge Sort (Rekursif) |
 |---|---|---|
@@ -317,9 +318,6 @@ Tabel berikut merangkum kelas kompleksitas waktu, ruang tambahan, serta karakter
 | Kompleksitas waktu (*average case*) | $\Theta(n^2)$ ($\approx n^2 / 4$ perbandingan) | $\Theta(n \log n)$ |
 | Kompleksitas waktu (*worst case*) | $\Theta(n^2)$ (maksimal $n(n - 1) / 2$ perbandingan) | $\Theta(n \log n)$ |
 | Kompleksitas waktu (*incremental*, $k$ item baru) | $O(n + k \cdot n)$ | $\Theta(n \log n)$ |
-| Kompleksitas ruang tambahan | $O(1)$ (*in-place*) | $O(n)$ ($1$ *buffer* dan $O(\log n)$ *call stack*) |
-| Jumlah alokasi *heap* | $0$ | $1$ (*buffer* tunggal ukuran $n$) |
-| Kedalaman rekursi maksimum | $0$ | $\lceil \log_2 n \rceil + 1$ ($14$ pada $n = 8.000$) |
 | Stabilitas pada `Global_Sales` kembar | Stabil (operator ketat `<`) | Stabil (pilih kiri saat `>=`) |
 | Adaptif terhadap urutan awal | Ya | Tidak |
 

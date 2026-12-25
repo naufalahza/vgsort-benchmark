@@ -54,7 +54,6 @@ Seluruh data diambil dari eksperimen terkontrol ([`results/bench_summary.json`](
 |---|---|---:|---:|---:|
 | **`average`, `n = 50`** *(di bawah $n^*$)* | Waktu median | **11,99 µs** | 19,65 µs | **0,61×** (Ins lebih cepat) |
 | | Comparisons / Moves | 658 / 711 | 219 / 572 | 3,00× / 1,24× |
-| | Allocations / Max Depth | **0 / 0** | 1 / 7 | — |
 | | IPC / LLC Misses | **3,16** / **9** | 1,98 / 158 | **0,06×** LLC misses |
 | **`average`, `n = 1.000`** | Waktu median | 4.725,20 µs | **774,92 µs** | **6,10×** (Mrg lebih cepat) |
 | | Comparisons / Moves | 244.356 / 245.361 | **8.663 / 19.952** | 28,21× / 12,30× |
@@ -85,7 +84,7 @@ Perhatikan data `average, n = 50`: Insertion Sort melakukan **3× lebih banyak p
 | Dimension | Assessment |
 |---|---|
 | Complexity | Rendah — ~25 baris kode iteratif, mudah diverifikasi |
-| Cost (Memory & CPU) | Memori $O(1)$ (*0 alokasi heap*), namun waktu meledak $O(n^2)$ |
+| Cost (CPU / Time) | Overhead rendah pada $n$ kecil, namun waktu meledak $O(n^2)$ |
 | Scalability | **Buruk** — pada `n = 8.000` (`worst`) mencapai **664 ms**; proyeksi pada dataset penuh `n = 16.598` mencapai **~2,85 detik** per request |
 | Stability & Correctness | Stabil penuh (`<` ketat), akurat untuk semua edge case |
 
@@ -97,7 +96,7 @@ Perhatikan data `average, n = 50`: Insertion Sort melakukan **3× lebih banyak p
 | Dimension | Assessment |
 |---|---|
 | Complexity | Sedang — rekursif *divide-and-conquer* dengan 1 buffer pra-alokasi |
-| Cost (Memory & CPU) | Memori tambahan $O(n)$ (`allocations = 1`), waktu konsisten $O(n \log n)$ |
+| Cost (CPU / Time) | Waktu konsisten $O(n \log n)$ di semua distribusi input |
 | Scalability | **Sangat baik** — hanya **5,05–5,41 ms** di `n = 8.000` (proyeksi ~11–12 ms di `n = 16.598`) di semua distribusi input |
 | Stability & Correctness | Stabil penuh (`>=` memilih sisi kiri lebih dulu) |
 
@@ -109,7 +108,7 @@ Perhatikan data `average, n = 50`: Insertion Sort melakukan **3× lebih banyak p
 | Dimension | Assessment |
 |---|---|
 | Complexity | Sedang — sudah tersedia melalui `SortStrategy` + `StrategyRegistry` |
-| Cost (Memory & CPU) | Optimal sesuai konteks beban kerja; biaya *virtual dispatch* hanya 1× per `sort()` (diabaikan vs µs/ms) |
+| Cost (CPU / Time) | Optimal sesuai konteks beban kerja; biaya *virtual dispatch* hanya 1× per `sort()` (diabaikan vs µs/ms) |
 | Scalability | **Optimal** — $O(n \log n)$ di skala besar, $O(n)$ di *incremental/nearly sorted*, konstanta minimal di $n$ kecil |
 | Maintainability | Sangat baik — menambah strategi baru (mis. `HybridMergeInsertionSort`) tidak menyentuh kode CLI, harness, atau dasbor |
 

@@ -37,8 +37,7 @@ TEST(JsonReporterTest, InfoJsonMatchesContractSchema) {
 TEST(JsonReporterTest, SortJsonMatchesContractSchemaWithAndWithoutPmu) {
     SingleSortResult res;
     res.elapsed_ns = 123456;
-    res.ops =
-        OpCounter{.comparisons = 4210, .moves = 8900, .allocations = 1, .max_recursion_depth = 10};
+    res.ops = OpCounter{.comparisons = 4210, .moves = 8900};
     res.validated_sorted = true;
     res.sorted_data = {
         Game{.rank = 1,
@@ -83,8 +82,6 @@ TEST(JsonReporterTest, SortJsonMatchesContractSchemaWithAndWithoutPmu) {
     EXPECT_EQ(j.at("metrics").at("elapsed_ns"), 123456U);
     EXPECT_EQ(j.at("metrics").at("comparisons"), 4210U);
     EXPECT_EQ(j.at("metrics").at("moves"), 8900U);
-    EXPECT_EQ(j.at("metrics").at("allocations"), 1U);
-    EXPECT_EQ(j.at("metrics").at("max_depth"), 10U);
     EXPECT_TRUE(j.at("metrics").at("pmu").is_null());
 
     ASSERT_EQ(j.at("top_games").size(), 2U);
@@ -122,8 +119,7 @@ TEST(JsonReporterTest, BenchSummaryAndRawCsvWriteExpectedFormat) {
     entry.scenario = "worst";
     entry.n = 100;
     entry.time_ns = TimeStats{.median = 5000.0, .p25 = 4800.0, .p75 = 5200.0};
-    entry.ops =
-        OpCounter{.comparisons = 4950, .moves = 5148, .allocations = 0, .max_recursion_depth = 0};
+    entry.ops = OpCounter{.comparisons = 4950, .moves = 5148};
     entry.raw_samples = {
         RawRepSample{.algorithm = "insertion",
                      .kind = "iterative",
@@ -170,10 +166,10 @@ TEST(JsonReporterTest, BenchSummaryAndRawCsvWriteExpectedFormat) {
         std::stringstream ss;
         ss << f.rdbuf();
         const std::string csv = ss.str();
-        EXPECT_NE(csv.find("algorithm,kind,scenario,n,rep,elapsed_ns,comparisons,moves,allocations,"
-                           "max_depth,cycles,instructions,ipc,llc_misses,branch_misses\n"),
+        EXPECT_NE(csv.find("algorithm,kind,scenario,n,rep,elapsed_ns,comparisons,moves,"
+                           "cycles,instructions,ipc,llc_misses,branch_misses\n"),
                   std::string::npos);
-        EXPECT_NE(csv.find("insertion,iterative,worst,100,1,4800,4950,5148,0,0,,,,,\n"),
+        EXPECT_NE(csv.find("insertion,iterative,worst,100,1,4800,4950,5148,,,,,\n"),
                   std::string::npos);
     }
 
