@@ -14,7 +14,7 @@ from ui_common import (
 )
 
 st.set_page_config(
-    page_title="Sort Explorer — Analisis Algoritma Pengurutan", page_icon="🔎", layout="wide"
+    page_title="Sort Explorer", layout="wide"
 )
 st.title("Sort Explorer — Urutkan Game Berdasarkan Global_Sales")
 st.caption(
@@ -193,7 +193,7 @@ top_games = res.get("top_games", [])
 if top_games:
     # Displayed verbatim in the descending order returned by C++ `sortbench`.
     games_df = pl.DataFrame(top_games)
-    st.markdown(f"### Top {len(top_games)} Game Terlaris (`Global_Sales`, juta kopi)")
+    st.markdown(f"### Top {len(top_games)} Game Terlaris (`Global_Sales`)")
     st.dataframe(
         games_df,
         width="stretch",

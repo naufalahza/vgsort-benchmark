@@ -13,7 +13,6 @@ from ui_common import (
 
 st.set_page_config(
     page_title="Analisis Algoritma Pengurutan Insertion dan Merge pada Penjualan Global Video Game",
-    page_icon="🎮",
     layout="wide",
 )
 

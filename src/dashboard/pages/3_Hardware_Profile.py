@@ -19,9 +19,9 @@ from ui_common import (
 )
 
 st.set_page_config(
-    page_title="Hardware Profile — Analisis Algoritma Pengurutan", page_icon="🔬", layout="wide"
+    page_title="Hardware Profile", layout="wide"
 )
-st.title("Hardware Profile — Counter PMU Linux (`perf_event_open`)")
+st.title("Counter PMU Linux (`perf_event_open`)")
 st.caption(
     "Analisis mikroarsitektur CPU: Instructions Per Cycle (IPC), LLC/Cache Misses, "
     "Branch Misses, Cycles, dan Instructions untuk Insertion Sort vs Merge Sort."
@@ -104,11 +104,11 @@ st.divider()
 st.markdown(
     """
 ### Interpretasi Mikroarsitektur
-- **Insertion Sort (Iteratif)**: Akses memori berurutan (*high spatial locality*) tanpa overhead
+- Pada **Insertion Sort (Iteratif)**, akses memori berurutan (*high spatial locality*) tanpa overhead
   rekursi, sehingga sering memiliki *cache miss* sangat rendah pada data kecil atau hampir terurut
   (*best/incremental*). Namun pada data acak/terbalik besar, jumlah instruksi dan *branch
   misprediction* melonjak kuadratik $O(n^2)$.
-- **Merge Sort (Rekursif)**: Memanfaatkan pola *divide-and-conquer* dan aliran merge dua-arah,
+- **Merge Sort (Rekursif)** Memanfaatkan pola *divide-and-conquer* dan aliran merge dua-arah,
   sehingga pada $n$ kecil memiliki overhead instruksi & cache footprint lebih besar. Namun pada
   $n$ besar, pertumbuhan instruksi $O(n \\log n)$ dan pola akses sekuensial saat merge menghasilkan
   total siklus jauh lebih kecil.

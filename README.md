@@ -325,7 +325,9 @@ Tabel berikut merangkum kelas kompleksitas waktu serta karakteristik implementas
 
 ### 8.1 Analisis Teoretis Insertion Sort
 
-Berdasarkan analisis baris demi baris pada *Introduction to Algorithms* edisi keempat Bab 2 (Bagian 2.1 dan 2.2) [1], setiap baris $k$ pada prosedur `INSERTION-SORT(A, n)` membutuhkan biaya konstan $c_k$, sedangkan baris komentar ke-$3$ tidak memiliki biaya eksekusi. Dengan memisalkan $t_i$ sebagai jumlah pengujian kondisi kalang `while` pada iterasi $i \in \{2, \dots, n\}$, total waktu eksekusi $T(n)$ dinyatakan sebagai berikut.
+![Insertion Sort Pseudocode](screenshots/Insertion-Sort.png)
+
+Berdasarkan analisis baris demi baris pada *Introduction to Algorithms* edisi keempat Bab 2 (Bagian 2.1 dan 2.2) [1], setiap baris $k$ pada prosedur `INSERTION-SORT(A, n)` membutuhkan biaya konstan $c_k$, sedangkan baris komentar ketiga tidak memiliki biaya eksekusi. Dengan memisalkan $t_i$ sebagai jumlah pengujian kondisi kalang `while` pada iterasi $i \in \{2, \dots, n\}$, total waktu eksekusi $T(n)$ dinyatakan sebagai berikut.
 
 $$
 T(n) = c_1 n + c_2(n - 1) + c_4(n - 1) + c_5 \sum_{i=2}^{n} t_i + c_6 \sum_{i=2}^{n} (t_i - 1) + c_7 \sum_{i=2}^{n} (t_i - 1) + c_8(n - 1)
@@ -340,6 +342,10 @@ $$
 Pada kasus rata-rata (*average case*), secara ekspektasi separuh elemen pada *subarray* `A[1 : i - 1]` bernilai lebih kecil dari `key`, sehingga $t_i \approx i / 2$ dan kompleksitas waktunya tetap berada pada kelas kuadratik $\Theta(n^2)$.
 
 ### 8.2 Analisis Teoretis Merge Sort
+
+![Merge Pseudocode](screenshots/Merge.png)
+
+![Merge Sort Pseudocode](screenshots/Merge-Sort.png)
 
 Pada CLRS Bab 2 (Bagian 2.3) [1], Merge Sort dianalisis melalui tahapan *divide-and-conquer*. Tahap pembagian indeks tengah memerlukan waktu $D(n) = \Theta(1)$, tahap penyelesaian rekursif dua *subarray* berukuran $n / 2$ memerlukan waktu $2T(n / 2)$, dan tahap penggabungan melalui prosedur `MERGE` memerlukan waktu $C(n) = \Theta(n)$. Karena algoritma selalu membelah dan menggabungkan tanpa melihat urutan awal, relasi rekurensi berikut berlaku seragam pada *best*, *average*, maupun *worst case*.
 
