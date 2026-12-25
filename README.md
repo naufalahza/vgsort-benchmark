@@ -1,5 +1,8 @@
 # Analisis Algoritma Pengurutan Insertion dan Merge pada Penjualan Global *Video Game*
 
+> Nama: Muhammad Naufal Ahza Danendra
+> NIM: 103022500079
+
 [![C++23](https://img.shields.io/badge/Engine-C%2B%2B23-00599C?logo=cplusplus)](src/engine/)
 [![Python 3.12+](https://img.shields.io/badge/Dashboard-Python%20%2B%20Streamlit-FF4B4B?logo=streamlit)](src/dashboard/)
 [![Strategy Pattern](https://img.shields.io/badge/Pattern-Strategy%20Pattern-2E8B57)](src/engine/include/sortbench/sort_strategy.hpp)
@@ -303,9 +306,7 @@ Grafik kiri memperlihatkan rasio waktu $t_{\text{Ins}} / t_{\text{Mrg}}$ terhada
 
 Grafik ini menyajikan metrik IPC, *LLC misses*, dan *branch misses* dari *hardware counter* PMU Linux terhadap ukuran input $n$. Terlihat bahwa lonjakan waktu Insertion Sort pada skala besar diiringi oleh kenaikan tajam *LLC misses* dan *branch misses* akibat pola pergeseran elemen yang melampaui kapasitas *cache* L1 dan L2.
 
-## 7. Tabel dan Rangkuman Kompleksitas Algoritma
-
-### 7.1 Rangkuman Kompleksitas Teoretis
+## 7. Rangkuman Kompleksitas Algoritma
 
 Tabel berikut merangkum kelas kompleksitas waktu, ruang tambahan, serta karakteristik implementasi kedua algoritma berdasarkan analisis teoretis CLRS [1] dan rancangan implementasi pada proyek ini.
 
@@ -321,43 +322,6 @@ Tabel berikut merangkum kelas kompleksitas waktu, ruang tambahan, serta karakter
 | Kedalaman rekursi maksimum | $0$ | $\lceil \log_2 n \rceil + 1$ ($14$ pada $n = 8.000$) |
 | Stabilitas pada `Global_Sales` kembar | Stabil (operator ketat `<`) | Stabil (pilih kiri saat `>=`) |
 | Adaptif terhadap urutan awal | Ya | Tidak |
-
-### 7.2 Cuplikan Data Empiris Kunci
-
-Tabel berikut menampilkan nilai median dari $R = 31$ pengulangan pada [results/bench_summary.json](results/bench_summary.json) untuk titik ukuran representatif di sekitar batas wajib dan *crossover point*.
-
-| Skenario | $n$ | Insertion Median | Merge Median | Rasio $t_{\text{Ins}} / t_{\text{Mrg}}$ | Perbandingan (Ins vs Mrg) | LLC Misses (Ins vs Mrg) | Branch Misses (Ins vs Mrg) |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| `best` | $100$ | $3{,}91\ \mu\text{s}$ | $33{,}01\ \mu\text{s}$ | $0{,}12\times$ | $99$ vs $316$ | $10$ vs $39$ | $2$ vs $54$ |
-| `best` | $1.000$ | $39{,}33\ \mu\text{s}$ | $625{,}48\ \mu\text{s}$ | $0{,}06\times$ | $999$ vs $4.932$ | $162$ vs $1.630$ | $231$ vs $18.835$ |
-| `best` | $8.000$ | $505{,}15\ \mu\text{s}$ | $7.090{,}49\ \mu\text{s}$ | $0{,}07\times$ | $7.999$ vs $51.456$ | $747$ vs $22.873$ | $24.785$ vs $259.845$ |
-| `average` | $50$ | $11{,}99\ \mu\text{s}$ | $19{,}65\ \mu\text{s}$ | $0{,}61\times$ | $658$ vs $219$ | $9$ vs $158$ | $82$ vs $22$ |
-| `average` | $75$ | $22{,}92\ \mu\text{s}$ | $19{,}11\ \mu\text{s}$ | $1{,}20\times$ | $1.330$ vs $377$ | $8$ vs $40$ | $143$ vs $100$ |
-| `average` | $100$ | $42{,}42\ \mu\text{s}$ | $26{,}31\ \mu\text{s}$ | $1{,}61\times$ | $2.391$ vs $544$ | $20$ vs $59$ | $375$ vs $75$ |
-| `average` | $1.000$ | $4.725{,}20\ \mu\text{s}$ | $774{,}92\ \mu\text{s}$ | $6{,}10\times$ | $244.356$ vs $8.663$ | $26.664$ vs $3.132$ | $44.219$ vs $15.620$ |
-| `average` | $8.000$ | $323.487{,}78\ \mu\text{s}$ | $5.411{,}41\ \mu\text{s}$ | $59{,}78\times$ | $15.745.126$ vs $92.879$ | $1.580.524$ vs $20.333$ | $5.113.895$ vs $153.047$ |
-| `worst` | $10$ | $1{,}24\ \mu\text{s}$ | $2{,}04\ \mu\text{s}$ | $0{,}61\times$ | $45$ vs $20$ | $4$ vs $38$ | $5$ vs $3$ |
-| `worst` | $20$ | $4{,}68\ \mu\text{s}$ | $3{,}99\ \mu\text{s}$ | $1{,}17\times$ | $189$ vs $50$ | $99$ vs $27$ | $33$ vs $4$ |
-| `worst` | $1.000$ | $8.992{,}69\ \mu\text{s}$ | $442{,}35\ \mu\text{s}$ | $20{,}33\times$ | $490.607$ vs $5.693$ | $49.354$ vs $1.274$ | $119.041$ vs $9.364$ |
-| `worst` | $8.000$ | $663.998{,}37\ \mu\text{s}$ | $5.047{,}21\ \mu\text{s}$ | $131{,}56\times$ | $31.357.742$ vs $58.492$ | $2.524.603$ vs $18.374$ | $13.010.508$ vs $107.230$ |
-| `incremental` ($k = 5$) | $100$ | $6{,}81\ \mu\text{s}$ | $27{,}02\ \mu\text{s}$ | $0{,}25\times$ | $327$ vs $331$ | $13$ vs $55$ | $22$ vs $105$ |
-| `incremental` ($k = 5$) | $1.000$ | $93{,}05\ \mu\text{s}$ | $434{,}28\ \mu\text{s}$ | $0{,}21\times$ | $4.003$ vs $4.966$ | $289$ vs $1.452$ | $1.308$ vs $8.869$ |
-| `incremental` ($k = 5$) | $8.000$ | $706{,}02\ \mu\text{s}$ | $6.033{,}83\ \mu\text{s}$ | $0{,}12\times$ | $23.483$ vs $51.502$ | $1.983$ vs $22.177$ | $24.167$ vs $162.084$ |
-
-### 7.3 Validasi Statistik Curve Fitting
-
-Tabel berikut merangkum koefisien determinasi $R^2$ dari hasil pencocokan kurva menggunakan SciPy [17] untuk model asimtotik tanpa intersep, regresi OLS penuh, serta model pembanding.
-
-| Algoritma | Skenario | Model Teoretis | $R^2$ ($0$-Intercept) | $R^2$ (OLS Penuh) | $R^2$ Model Pembanding |
-|---|---|---|---:|---:|---:|
-| Insertion Sort | `best` | Linear ($a \cdot n$) | $0{,}9943$ | $0{,}9966$ | $n \log_2 n$: $0{,}9985$ |
-| Insertion Sort | `average` | Kuadratik ($a \cdot n^2$) | $0{,}9993$ | $0{,}9998$ | $n \log_2 n$: $0{,}9356$ |
-| Insertion Sort | `worst` | Kuadratik ($a \cdot n^2$) | $0{,}9996$ | $0{,}9999$ | $n \log_2 n$: $0{,}9376$ |
-| Insertion Sort | `incremental` | Linear ($a \cdot n$) | $0{,}9967$ | $0{,}9972$ | $n \log_2 n$: $0{,}9981$ |
-| Merge Sort | `best` | $a \cdot n \log_2 n$ | $0{,}9997$ | $0{,}9999$ | - |
-| Merge Sort | `average` | $a \cdot n \log_2 n$ | $0{,}9974$ | $0{,}9978$ | - |
-| Merge Sort | `worst` | $a \cdot n \log_2 n$ | $0{,}9995$ | $0{,}9997$ | - |
-| Merge Sort | `incremental` | $a \cdot n \log_2 n$ | $0{,}9953$ | $0{,}9957$ | - |
 
 ## 8. Analisis Perbandingan Algoritma
 
