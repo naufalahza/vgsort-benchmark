@@ -11,22 +11,122 @@
   "results": [
     {
       "algorithm": "insertion",
+      "comparisons": 9,
+      "kind": "iterative",
+      "moves": 18,
+      "n": 10,
+      "pmu": {
+        "branch_misses": 29,
+        "cycles": 4383,
+        "instructions": 2892,
+        "ipc": 0.6598220396988365,
+        "llc_misses": 162
+      },
+      "scenario": "best",
+      "time_ns": {
+        "median": 1302.0,
+        "p25": 711.0,
+        "p75": 1533.0
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 19,
+      "kind": "iterative",
+      "moves": 38,
+      "n": 20,
+      "pmu": {
+        "branch_misses": 29,
+        "cycles": 3887,
+        "instructions": 5719,
+        "ipc": 1.4713146385387188,
+        "llc_misses": 140
+      },
+      "scenario": "best",
+      "time_ns": {
+        "median": 1252.0,
+        "p25": 901.5,
+        "p75": 2344.5
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 29,
+      "kind": "iterative",
+      "moves": 58,
+      "n": 30,
+      "pmu": {
+        "branch_misses": 37,
+        "cycles": 5688,
+        "instructions": 8487,
+        "ipc": 1.4920886075949367,
+        "llc_misses": 120
+      },
+      "scenario": "best",
+      "time_ns": {
+        "median": 1974.0,
+        "p25": 1268.0,
+        "p75": 2810.5
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 49,
+      "kind": "iterative",
+      "moves": 98,
+      "n": 50,
+      "pmu": {
+        "branch_misses": 6,
+        "cycles": 5530,
+        "instructions": 14270,
+        "ipc": 2.580470162748644,
+        "llc_misses": 21
+      },
+      "scenario": "best",
+      "time_ns": {
+        "median": 2124.0,
+        "p25": 2058.5,
+        "p75": 2369.5
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 74,
+      "kind": "iterative",
+      "moves": 148,
+      "n": 75,
+      "pmu": {
+        "branch_misses": 6,
+        "cycles": 7960,
+        "instructions": 21639,
+        "ipc": 2.718467336683417,
+        "llc_misses": 16
+      },
+      "scenario": "best",
+      "time_ns": {
+        "median": 3146.0,
+        "p25": 3106.0,
+        "p75": 3387.0
+      }
+    },
+    {
+      "algorithm": "insertion",
       "comparisons": 99,
       "kind": "iterative",
       "moves": 198,
       "n": 100,
       "pmu": {
-        "branch_misses": 2,
-        "cycles": 10514,
+        "branch_misses": 5,
+        "cycles": 10471,
         "instructions": 28911,
-        "ipc": 2.7497622217995055,
-        "llc_misses": 5
+        "ipc": 2.761054340559641,
+        "llc_misses": 9
       },
       "scenario": "best",
       "time_ns": {
-        "median": 3006.0,
-        "p25": 2995.0,
-        "p75": 3026.0
+        "median": 4218.0,
+        "p25": 4107.5,
+        "p75": 4874.5
       }
     },
     {
@@ -37,16 +137,16 @@
       "n": 200,
       "pmu": {
         "branch_misses": 2,
-        "cycles": 20192,
+        "cycles": 20303,
         "instructions": 57097,
-        "ipc": 2.8277040412044374,
-        "llc_misses": 9
+        "ipc": 2.8122444958873074,
+        "llc_misses": 10
       },
       "scenario": "best",
       "time_ns": {
-        "median": 5811.0,
-        "p25": 5781.0,
-        "p75": 5830.5
+        "median": 8306.0,
+        "p25": 8230.5,
+        "p75": 8425.5
       }
     },
     {
@@ -56,17 +156,17 @@
       "moves": 798,
       "n": 400,
       "pmu": {
-        "branch_misses": 110,
-        "cycles": 70873,
+        "branch_misses": 5,
+        "cycles": 39340,
         "instructions": 114271,
-        "ipc": 1.612334739604645,
-        "llc_misses": 132
+        "ipc": 2.9047025927808847,
+        "llc_misses": 42
       },
       "scenario": "best",
       "time_ns": {
-        "median": 19807.0,
-        "p25": 11717.0,
-        "p75": 21936.0
+        "median": 16201.0,
+        "p25": 16115.0,
+        "p75": 16581.5
       }
     },
     {
@@ -76,17 +176,17 @@
       "moves": 1198,
       "n": 600,
       "pmu": {
-        "branch_misses": 32,
-        "cycles": 60430,
+        "branch_misses": 21,
+        "cycles": 59142,
         "instructions": 171517,
-        "ipc": 2.8382756908820124,
-        "llc_misses": 61
+        "ipc": 2.9000879239795747,
+        "llc_misses": 87
       },
       "scenario": "best",
       "time_ns": {
-        "median": 17442.0,
-        "p25": 17257.5,
-        "p75": 24345.5
+        "median": 24366.0,
+        "p25": 24250.5,
+        "p75": 24536.0
       }
     },
     {
@@ -96,17 +196,17 @@
       "moves": 1598,
       "n": 800,
       "pmu": {
-        "branch_misses": 62,
-        "cycles": 80699,
+        "branch_misses": 370,
+        "cycles": 87435,
         "instructions": 228734,
-        "ipc": 2.834409348319062,
-        "llc_misses": 120
+        "ipc": 2.616046205752845,
+        "llc_misses": 206
       },
       "scenario": "best",
       "time_ns": {
-        "median": 23314.0,
-        "p25": 23118.5,
-        "p75": 23815.0
+        "median": 36859.0,
+        "p25": 32295.5,
+        "p75": 61154.5
       }
     },
     {
@@ -116,17 +216,177 @@
       "moves": 1998,
       "n": 1000,
       "pmu": {
-        "branch_misses": 1398,
-        "cycles": 196895,
+        "branch_misses": 67,
+        "cycles": 96582,
         "instructions": 284847,
-        "ipc": 1.446694938926839,
-        "llc_misses": 256
+        "ipc": 2.949276262657638,
+        "llc_misses": 145
       },
       "scenario": "best",
       "time_ns": {
-        "median": 56736.0,
-        "p25": 52869.0,
-        "p75": 62867.5
+        "median": 39885.0,
+        "p25": 39619.5,
+        "p75": 43511.0
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 1999,
+      "kind": "iterative",
+      "moves": 3998,
+      "n": 2000,
+      "pmu": {
+        "branch_misses": 4231,
+        "cycles": 273323,
+        "instructions": 568812,
+        "ipc": 2.0810981878583217,
+        "llc_misses": 287
+      },
+      "scenario": "best",
+      "time_ns": {
+        "median": 113222.0,
+        "p25": 111404.0,
+        "p75": 123827.5
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 3999,
+      "kind": "iterative",
+      "moves": 7998,
+      "n": 4000,
+      "pmu": {
+        "branch_misses": 12200,
+        "cycles": 730938,
+        "instructions": 1141314,
+        "ipc": 1.5614374953826453,
+        "llc_misses": 763
+      },
+      "scenario": "best",
+      "time_ns": {
+        "median": 323046.0,
+        "p25": 267477.0,
+        "p75": 368375.0
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 7999,
+      "kind": "iterative",
+      "moves": 15998,
+      "n": 8000,
+      "pmu": {
+        "branch_misses": 25671,
+        "cycles": 1408308,
+        "instructions": 2282962,
+        "ipc": 1.6210672665354453,
+        "llc_misses": 1256
+      },
+      "scenario": "best",
+      "time_ns": {
+        "median": 598152.0,
+        "p25": 570326.5,
+        "p75": 658128.0
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 35,
+      "kind": "iterative",
+      "moves": 47,
+      "n": 10,
+      "pmu": {
+        "branch_misses": 8,
+        "cycles": 3035,
+        "instructions": 6514,
+        "ipc": 2.146293245469522,
+        "llc_misses": 39
+      },
+      "scenario": "average",
+      "time_ns": {
+        "median": 1042.0,
+        "p25": 911.5,
+        "p75": 2329.0
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 115,
+      "kind": "iterative",
+      "moves": 138,
+      "n": 20,
+      "pmu": {
+        "branch_misses": 12,
+        "cycles": 6286,
+        "instructions": 18490,
+        "ipc": 2.941457206490614,
+        "llc_misses": 0
+      },
+      "scenario": "average",
+      "time_ns": {
+        "median": 2494.0,
+        "p25": 2469.5,
+        "p75": 2775.0
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 265,
+      "kind": "iterative",
+      "moves": 298,
+      "n": 30,
+      "pmu": {
+        "branch_misses": 36,
+        "cycles": 13576,
+        "instructions": 39100,
+        "ipc": 2.880082498526812,
+        "llc_misses": 27
+      },
+      "scenario": "average",
+      "time_ns": {
+        "median": 5510.0,
+        "p25": 5130.0,
+        "p75": 8426.5
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 658,
+      "kind": "iterative",
+      "moves": 711,
+      "n": 50,
+      "pmu": {
+        "branch_misses": 83,
+        "cycles": 30995,
+        "instructions": 93979,
+        "ipc": 3.0320696886594614,
+        "llc_misses": 3
+      },
+      "scenario": "average",
+      "time_ns": {
+        "median": 12614.0,
+        "p25": 12328.0,
+        "p75": 12950.0
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 1330,
+      "kind": "iterative",
+      "moves": 1408,
+      "n": 75,
+      "pmu": {
+        "branch_misses": 142,
+        "cycles": 58641,
+        "instructions": 184726,
+        "ipc": 3.1501168124690917,
+        "llc_misses": 5
+      },
+      "scenario": "average",
+      "time_ns": {
+        "median": 24266.0,
+        "p25": 23870.0,
+        "p75": 26299.0
       }
     },
     {
@@ -136,17 +396,17 @@
       "moves": 2494,
       "n": 100,
       "pmu": {
-        "branch_misses": 392,
-        "cycles": 187147,
+        "branch_misses": 485,
+        "cycles": 131635,
         "instructions": 329095,
-        "ipc": 1.758483972492212,
-        "llc_misses": 284
+        "ipc": 2.5000569757283397,
+        "llc_misses": 232
       },
       "scenario": "average",
       "time_ns": {
-        "median": 53911.0,
-        "p25": 52167.5,
-        "p75": 55003.0
+        "median": 54141.0,
+        "p25": 45029.5,
+        "p75": 82444.5
       }
     },
     {
@@ -156,17 +416,17 @@
       "moves": 10440,
       "n": 200,
       "pmu": {
-        "branch_misses": 1590,
-        "cycles": 432308,
+        "branch_misses": 1627,
+        "cycles": 476594,
         "instructions": 1374870,
-        "ipc": 3.1803020069024863,
-        "llc_misses": 108
+        "ipc": 2.884782435364272,
+        "llc_misses": 464
       },
       "scenario": "average",
       "time_ns": {
-        "median": 125144.0,
-        "p25": 124448.0,
-        "p75": 153327.5
+        "median": 199263.0,
+        "p25": 186740.0,
+        "p75": 248385.5
       }
     },
     {
@@ -176,17 +436,17 @@
       "moves": 40306,
       "n": 400,
       "pmu": {
-        "branch_misses": 6219,
-        "cycles": 1799872,
+        "branch_misses": 7550,
+        "cycles": 1719591,
         "instructions": 5308960,
-        "ipc": 2.9496319738292502,
-        "llc_misses": 2406
+        "ipc": 3.0873387916080044,
+        "llc_misses": 1560
       },
       "scenario": "average",
       "time_ns": {
-        "median": 522950.0,
-        "p25": 492908.5,
-        "p75": 868527.0
+        "median": 730259.0,
+        "p25": 703574.0,
+        "p75": 759614.5
       }
     },
     {
@@ -196,17 +456,17 @@
       "moves": 87323,
       "n": 600,
       "pmu": {
-        "branch_misses": 12646,
-        "cycles": 3955722,
-        "instructions": 11517488,
-        "ipc": 2.91160197809654,
-        "llc_misses": 10531
+        "branch_misses": 13013,
+        "cycles": 4224306,
+        "instructions": 11517487,
+        "ipc": 2.726480278654056,
+        "llc_misses": 10501
       },
       "scenario": "average",
       "time_ns": {
-        "median": 1166135.0,
-        "p25": 1089767.0,
-        "p75": 1547084.0
+        "median": 1825832.0,
+        "p25": 1685720.5,
+        "p75": 2082574.5
       }
     },
     {
@@ -216,17 +476,17 @@
       "moves": 156045,
       "n": 800,
       "pmu": {
-        "branch_misses": 26963,
-        "cycles": 6579070,
-        "instructions": 20565181,
-        "ipc": 3.1258492461700516,
-        "llc_misses": 22095
+        "branch_misses": 24811,
+        "cycles": 6597113,
+        "instructions": 20565182,
+        "ipc": 3.1173002493666546,
+        "llc_misses": 13365
       },
       "scenario": "average",
       "time_ns": {
-        "median": 1948190.0,
-        "p25": 1893732.5,
-        "p75": 1999626.0
+        "median": 2825357.0,
+        "p25": 2767553.5,
+        "p75": 3159863.5
       }
     },
     {
@@ -236,17 +496,177 @@
       "moves": 245361,
       "n": 1000,
       "pmu": {
-        "branch_misses": 36475,
-        "cycles": 11583004,
-        "instructions": 32373877,
-        "ipc": 2.7949465440916708,
-        "llc_misses": 25737
+        "branch_misses": 38991,
+        "cycles": 11110110,
+        "instructions": 32373879,
+        "ipc": 2.913911653439975,
+        "llc_misses": 26321
       },
       "scenario": "average",
       "time_ns": {
-        "median": 3534502.0,
-        "p25": 3120371.5,
-        "p75": 4318939.0
+        "median": 4742411.0,
+        "p25": 4464505.0,
+        "p75": 5480722.5
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 975852,
+      "kind": "iterative",
+      "moves": 977857,
+      "n": 2000,
+      "pmu": {
+        "branch_misses": 155203,
+        "cycles": 44089723,
+        "instructions": 128996538,
+        "ipc": 2.9257733826089134,
+        "llc_misses": 88438
+      },
+      "scenario": "average",
+      "time_ns": {
+        "median": 18859817.0,
+        "p25": 18158752.5,
+        "p75": 20210910.0
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 3864349,
+      "kind": "iterative",
+      "moves": 3868356,
+      "n": 4000,
+      "pmu": {
+        "branch_misses": 845844,
+        "cycles": 177519791,
+        "instructions": 510461656,
+        "ipc": 2.8755196990965364,
+        "llc_misses": 380470
+      },
+      "scenario": "average",
+      "time_ns": {
+        "median": 76921375.0,
+        "p25": 74977345.5,
+        "p75": 79816557.5
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 15745126,
+      "kind": "iterative",
+      "moves": 15753133,
+      "n": 8000,
+      "pmu": {
+        "branch_misses": 5044146,
+        "cycles": 748264907,
+        "instructions": 2078423602,
+        "ipc": 2.7776574613567973,
+        "llc_misses": 1709457
+      },
+      "scenario": "average",
+      "time_ns": {
+        "median": 322341291.0,
+        "p25": 318518514.0,
+        "p75": 336092837.0
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 45,
+      "kind": "iterative",
+      "moves": 62,
+      "n": 10,
+      "pmu": {
+        "branch_misses": 33,
+        "cycles": 6788,
+        "instructions": 9024,
+        "ipc": 1.3294048320565703,
+        "llc_misses": 118
+      },
+      "scenario": "worst",
+      "time_ns": {
+        "median": 2234.0,
+        "p25": 1432.5,
+        "p75": 3075.5
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 189,
+      "kind": "iterative",
+      "moves": 223,
+      "n": 20,
+      "pmu": {
+        "branch_misses": 17,
+        "cycles": 9951,
+        "instructions": 30232,
+        "ipc": 3.0380866244598534,
+        "llc_misses": 1
+      },
+      "scenario": "worst",
+      "time_ns": {
+        "median": 3927.0,
+        "p25": 3877.0,
+        "p75": 4087.5
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 432,
+      "kind": "iterative",
+      "moves": 484,
+      "n": 30,
+      "pmu": {
+        "branch_misses": 37,
+        "cycles": 21875,
+        "instructions": 66173,
+        "ipc": 3.0250514285714285,
+        "llc_misses": 10
+      },
+      "scenario": "worst",
+      "time_ns": {
+        "median": 8646.0,
+        "p25": 8456.0,
+        "p75": 15464.0
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 1209,
+      "kind": "iterative",
+      "moves": 1293,
+      "n": 50,
+      "pmu": {
+        "branch_misses": 59,
+        "cycles": 58261,
+        "instructions": 180325,
+        "ipc": 3.09512366763358,
+        "llc_misses": 27
+      },
+      "scenario": "worst",
+      "time_ns": {
+        "median": 23765.0,
+        "p25": 23589.0,
+        "p75": 27762.0
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 2746,
+      "kind": "iterative",
+      "moves": 2866,
+      "n": 75,
+      "pmu": {
+        "branch_misses": 94,
+        "cycles": 131877,
+        "instructions": 405878,
+        "ipc": 3.0777011912615544,
+        "llc_misses": 24
+      },
+      "scenario": "worst",
+      "time_ns": {
+        "median": 53711.0,
+        "p25": 53254.5,
+        "p75": 58810.5
       }
     },
     {
@@ -256,17 +676,17 @@
       "moves": 5039,
       "n": 100,
       "pmu": {
-        "branch_misses": 134,
-        "cycles": 222444,
+        "branch_misses": 139,
+        "cycles": 222567,
         "instructions": 699664,
-        "ipc": 3.1453489417561276,
-        "llc_misses": 38
+        "ipc": 3.143610688017541,
+        "llc_misses": 39
       },
       "scenario": "worst",
       "time_ns": {
-        "median": 64080.0,
-        "p25": 64000.0,
-        "p75": 64375.5
+        "median": 91451.0,
+        "p25": 91121.0,
+        "p75": 102242.0
       }
     },
     {
@@ -276,17 +696,17 @@
       "moves": 19916,
       "n": 200,
       "pmu": {
-        "branch_misses": 652,
-        "cycles": 1243016,
-        "instructions": 2716244,
-        "ipc": 2.18520437387773,
-        "llc_misses": 853
+        "branch_misses": 778,
+        "cycles": 924400,
+        "instructions": 2716245,
+        "ipc": 2.938387061877975,
+        "llc_misses": 1256
       },
       "scenario": "worst",
       "time_ns": {
-        "median": 382617.0,
-        "p25": 255809.0,
-        "p75": 427425.5
+        "median": 404819.0,
+        "p25": 357079.0,
+        "p75": 496979.0
       }
     },
     {
@@ -296,17 +716,17 @@
       "moves": 79139,
       "n": 400,
       "pmu": {
-        "branch_misses": 6574,
-        "cycles": 3288418,
-        "instructions": 10595012,
-        "ipc": 3.2219176515880887,
-        "llc_misses": 13439
+        "branch_misses": 6813,
+        "cycles": 3475823,
+        "instructions": 10595013,
+        "ipc": 3.048202684659144,
+        "llc_misses": 10277
       },
       "scenario": "worst",
       "time_ns": {
-        "median": 984124.0,
-        "p25": 967778.0,
-        "p75": 1032704.5
+        "median": 1508859.0,
+        "p25": 1400355.0,
+        "p75": 1739977.0
       }
     },
     {
@@ -316,17 +736,17 @@
       "moves": 177463,
       "n": 600,
       "pmu": {
-        "branch_misses": 19329,
-        "cycles": 7930263,
+        "branch_misses": 19276,
+        "cycles": 7710767,
         "instructions": 23718199,
-        "ipc": 2.9908464574251825,
-        "llc_misses": 17276
+        "ipc": 3.0759843994767317,
+        "llc_misses": 14513
       },
       "scenario": "worst",
       "time_ns": {
-        "median": 2348150.0,
-        "p25": 2190193.5,
-        "p75": 3563170.5
+        "median": 3264250.0,
+        "p25": 3157885.5,
+        "p75": 3538774.5
       }
     },
     {
@@ -336,17 +756,17 @@
       "moves": 315090,
       "n": 800,
       "pmu": {
-        "branch_misses": 57437,
-        "cycles": 13633914,
-        "instructions": 41927066,
-        "ipc": 3.075203936301784,
-        "llc_misses": 30639
+        "branch_misses": 48881,
+        "cycles": 14918484,
+        "instructions": 41927070,
+        "ipc": 2.81041089697854,
+        "llc_misses": 21297
       },
       "scenario": "worst",
       "time_ns": {
-        "median": 3995365.0,
-        "p25": 3917178.5,
-        "p75": 4477503.5
+        "median": 6425026.0,
+        "p25": 5900386.5,
+        "p75": 6948469.0
       }
     },
     {
@@ -356,17 +776,457 @@
       "moves": 491782,
       "n": 1000,
       "pmu": {
-        "branch_misses": 117815,
-        "cycles": 21991949,
-        "instructions": 65204353,
-        "ipc": 2.96491925295025,
-        "llc_misses": 43253
+        "branch_misses": 105284,
+        "cycles": 22704043,
+        "instructions": 65204360,
+        "ipc": 2.871927259827688,
+        "llc_misses": 38478
       },
       "scenario": "worst",
       "time_ns": {
-        "median": 6474872.0,
-        "p25": 6258068.5,
-        "p75": 7143463.5
+        "median": 9720553.0,
+        "p25": 9178832.5,
+        "p75": 10225544.5
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 1960902,
+      "kind": "iterative",
+      "moves": 1963152,
+      "n": 2000,
+      "pmu": {
+        "branch_misses": 404125,
+        "cycles": 86446662,
+        "instructions": 259881570,
+        "ipc": 3.0062649498253617,
+        "llc_misses": 140102
+      },
+      "scenario": "worst",
+      "time_ns": {
+        "median": 36988784.0,
+        "p25": 36445535.5,
+        "p75": 38735453.0
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 7835597,
+      "kind": "iterative",
+      "moves": 7839928,
+      "n": 4000,
+      "pmu": {
+        "branch_misses": 2354107,
+        "cycles": 395928099,
+        "instructions": 1036600737,
+        "ipc": 2.618154002249787,
+        "llc_misses": 728725
+      },
+      "scenario": "worst",
+      "time_ns": {
+        "median": 171301439.0,
+        "p25": 161346337.0,
+        "p75": 193557129.0
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 31357742,
+      "kind": "iterative",
+      "moves": 31366186,
+      "n": 8000,
+      "pmu": {
+        "branch_misses": 12902746,
+        "cycles": 1547447840,
+        "instructions": 4144516990,
+        "ipc": 2.6782918834924994,
+        "llc_misses": 3170365
+      },
+      "scenario": "worst",
+      "time_ns": {
+        "median": 664090560.0,
+        "p25": 655267780.0,
+        "p75": 693751195.5
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 33,
+      "kind": "iterative",
+      "moves": 43,
+      "n": 10,
+      "pmu": {
+        "branch_misses": 2,
+        "cycles": 2400,
+        "instructions": 6296,
+        "ipc": 2.6233333333333335,
+        "llc_misses": 0
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 872.0,
+        "p25": 862.0,
+        "p75": 897.0
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 67,
+      "kind": "iterative",
+      "moves": 86,
+      "n": 20,
+      "pmu": {
+        "branch_misses": 33,
+        "cycles": 7663,
+        "instructions": 11423,
+        "ipc": 1.4906694506068119,
+        "llc_misses": 97
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 2946.0,
+        "p25": 1678.0,
+        "p75": 3601.5
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 100,
+      "kind": "iterative",
+      "moves": 129,
+      "n": 30,
+      "pmu": {
+        "branch_misses": 44,
+        "cycles": 11836,
+        "instructions": 16958,
+        "ipc": 1.4327475498479216,
+        "llc_misses": 105
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 4468.0,
+        "p25": 2139.0,
+        "p75": 4934.0
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 162,
+      "kind": "iterative",
+      "moves": 211,
+      "n": 50,
+      "pmu": {
+        "branch_misses": 53,
+        "cycles": 10817,
+        "instructions": 28043,
+        "ipc": 2.5924932975871315,
+        "llc_misses": 31
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 4268.0,
+        "p25": 3672.0,
+        "p75": 7604.5
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 189,
+      "kind": "iterative",
+      "moves": 263,
+      "n": 75,
+      "pmu": {
+        "branch_misses": 20,
+        "cycles": 11728,
+        "instructions": 35252,
+        "ipc": 3.0057980900409276,
+        "llc_misses": 4
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 4719.0,
+        "p25": 4628.5,
+        "p75": 5365.0
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 327,
+      "kind": "iterative",
+      "moves": 426,
+      "n": 100,
+      "pmu": {
+        "branch_misses": 94,
+        "cycles": 21753,
+        "instructions": 55325,
+        "ipc": 2.5433273571461408,
+        "llc_misses": 41
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 8486.0,
+        "p25": 7293.5,
+        "p75": 13315.0
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 623,
+      "kind": "iterative",
+      "moves": 822,
+      "n": 200,
+      "pmu": {
+        "branch_misses": 54,
+        "cycles": 32931,
+        "instructions": 106674,
+        "ipc": 3.2393185752026965,
+        "llc_misses": 16
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 13425.0,
+        "p25": 13325.0,
+        "p75": 13560.5
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 1289,
+      "kind": "iterative",
+      "moves": 1688,
+      "n": 400,
+      "pmu": {
+        "branch_misses": 160,
+        "cycles": 71608,
+        "instructions": 218634,
+        "ipc": 3.053206345659703,
+        "llc_misses": 79
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 29124.0,
+        "p25": 27521.5,
+        "p75": 34795.0
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 2545,
+      "kind": "iterative",
+      "moves": 3144,
+      "n": 600,
+      "pmu": {
+        "branch_misses": 562,
+        "cycles": 128013,
+        "instructions": 404666,
+        "ipc": 3.1611320725238845,
+        "llc_misses": 160
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 52208.0,
+        "p25": 51336.5,
+        "p75": 55043.0
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 2581,
+      "kind": "iterative",
+      "moves": 3380,
+      "n": 800,
+      "pmu": {
+        "branch_misses": 851,
+        "cycles": 145873,
+        "instructions": 433331,
+        "ipc": 2.970604566986351,
+        "llc_misses": 249
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 59651.0,
+        "p25": 57067.0,
+        "p75": 75081.0
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 4003,
+      "kind": "iterative",
+      "moves": 5002,
+      "n": 1000,
+      "pmu": {
+        "branch_misses": 1215,
+        "cycles": 213572,
+        "instructions": 647806,
+        "ipc": 3.033197235592681,
+        "llc_misses": 297
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 87594.0,
+        "p25": 85660.0,
+        "p75": 94151.5
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 4116,
+      "kind": "iterative",
+      "moves": 6115,
+      "n": 2000,
+      "pmu": {
+        "branch_misses": 4562,
+        "cycles": 360299,
+        "instructions": 827484,
+        "ipc": 2.2966591636390885,
+        "llc_misses": 435
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 153728.0,
+        "p25": 138540.0,
+        "p75": 164744.0
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 12302,
+      "kind": "iterative",
+      "moves": 16301,
+      "n": 4000,
+      "pmu": {
+        "branch_misses": 10866,
+        "cycles": 865072,
+        "instructions": 2117861,
+        "ipc": 2.4481904396397063,
+        "llc_misses": 1239
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 364723.0,
+        "p25": 345097.0,
+        "p75": 413996.5
+      }
+    },
+    {
+      "algorithm": "insertion",
+      "comparisons": 23483,
+      "kind": "iterative",
+      "moves": 31482,
+      "n": 8000,
+      "pmu": {
+        "branch_misses": 25156,
+        "cycles": 1794636,
+        "instructions": 4134692,
+        "ipc": 2.3039167831248233,
+        "llc_misses": 2360
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 772658.0,
+        "p25": 704025.0,
+        "p75": 825177.0
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 15,
+      "kind": "recursive",
+      "moves": 68,
+      "n": 10,
+      "pmu": {
+        "branch_misses": 3,
+        "cycles": 4980,
+        "instructions": 14312,
+        "ipc": 2.8738955823293173,
+        "llc_misses": 15
+      },
+      "scenario": "best",
+      "time_ns": {
+        "median": 1934.0,
+        "p25": 1903.0,
+        "p75": 2175.0
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 40,
+      "kind": "recursive",
+      "moves": 176,
+      "n": 20,
+      "pmu": {
+        "branch_misses": 6,
+        "cycles": 11661,
+        "instructions": 35233,
+        "ipc": 3.021438984649687,
+        "llc_misses": 26
+      },
+      "scenario": "best",
+      "time_ns": {
+        "median": 4609.0,
+        "p25": 4553.5,
+        "p75": 4784.0
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 71,
+      "kind": "recursive",
+      "moves": 296,
+      "n": 30,
+      "pmu": {
+        "branch_misses": 12,
+        "cycles": 18666,
+        "instructions": 57996,
+        "ipc": 3.107039537126326,
+        "llc_misses": 18
+      },
+      "scenario": "best",
+      "time_ns": {
+        "median": 7554.0,
+        "p25": 7504.0,
+        "p75": 7905.0
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 133,
+      "kind": "recursive",
+      "moves": 572,
+      "n": 50,
+      "pmu": {
+        "branch_misses": 31,
+        "cycles": 36564,
+        "instructions": 110955,
+        "ipc": 3.0345421726288153,
+        "llc_misses": 93
+      },
+      "scenario": "best",
+      "time_ns": {
+        "median": 14728.0,
+        "p25": 14397.0,
+        "p75": 23479.5
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 220,
+      "kind": "recursive",
+      "moves": 944,
+      "n": 75,
+      "pmu": {
+        "branch_misses": 34,
+        "cycles": 58319,
+        "instructions": 183501,
+        "ipc": 3.146504569694268,
+        "llc_misses": 25
+      },
+      "scenario": "best",
+      "time_ns": {
+        "median": 23804.0,
+        "p25": 23679.0,
+        "p75": 30137.0
       }
     },
     {
@@ -376,17 +1236,17 @@
       "moves": 1344,
       "n": 100,
       "pmu": {
-        "branch_misses": 58,
-        "cycles": 81685,
+        "branch_misses": 68,
+        "cycles": 82326,
         "instructions": 259220,
-        "ipc": 3.1734100508049212,
-        "llc_misses": 17
+        "ipc": 3.1487015037776644,
+        "llc_misses": 41
       },
       "scenario": "best",
       "time_ns": {
-        "median": 23484.0,
-        "p25": 23403.5,
-        "p75": 23739.5
+        "median": 33643.0,
+        "p25": 33517.5,
+        "p75": 34405.0
       }
     },
     {
@@ -396,17 +1256,17 @@
       "moves": 3088,
       "n": 200,
       "pmu": {
-        "branch_misses": 140,
-        "cycles": 181469,
+        "branch_misses": 346,
+        "cycles": 215497,
         "instructions": 581768,
-        "ipc": 3.2058808942574215,
-        "llc_misses": 83
+        "ipc": 2.6996570717921826,
+        "llc_misses": 351
       },
       "scenario": "best",
       "time_ns": {
-        "median": 52248.0,
-        "p25": 52193.0,
-        "p75": 52483.5
+        "median": 89418.0,
+        "p25": 79053.0,
+        "p75": 105597.5
       }
     },
     {
@@ -416,17 +1276,17 @@
       "moves": 6976,
       "n": 400,
       "pmu": {
-        "branch_misses": 1849,
-        "cycles": 437151,
+        "branch_misses": 2420,
+        "cycles": 485096,
         "instructions": 1304917,
-        "ipc": 2.9850486445187134,
-        "llc_misses": 321
+        "ipc": 2.6900180582812476,
+        "llc_misses": 605
       },
       "scenario": "best",
       "time_ns": {
-        "median": 126307.0,
-        "p25": 123922.0,
-        "p75": 134517.0
+        "median": 201909.0,
+        "p25": 185868.5,
+        "p75": 251045.5
       }
     },
     {
@@ -436,17 +1296,17 @@
       "moves": 11152,
       "n": 600,
       "pmu": {
-        "branch_misses": 7285,
-        "cycles": 787546,
+        "branch_misses": 7833,
+        "cycles": 808050,
         "instructions": 2079555,
-        "ipc": 2.6405505202235804,
-        "llc_misses": 707
+        "ipc": 2.5735474289957305,
+        "llc_misses": 1002
       },
       "scenario": "best",
       "time_ns": {
-        "median": 227066.0,
-        "p25": 225287.0,
-        "p75": 233622.5
+        "median": 337553.0,
+        "p25": 328375.5,
+        "p75": 380353.0
       }
     },
     {
@@ -456,17 +1316,17 @@
       "moves": 15552,
       "n": 800,
       "pmu": {
-        "branch_misses": 14099,
-        "cycles": 1191211,
-        "instructions": 2895139,
-        "ipc": 2.4304166096518585,
-        "llc_misses": 1219
+        "branch_misses": 14105,
+        "cycles": 1192340,
+        "instructions": 2895140,
+        "ipc": 2.4281161413690726,
+        "llc_misses": 1501
       },
       "scenario": "best",
       "time_ns": {
-        "median": 346970.0,
-        "p25": 337567.5,
-        "p75": 363991.5
+        "median": 499326.0,
+        "p25": 485520.5,
+        "p75": 606429.5
       }
     },
     {
@@ -476,17 +1336,177 @@
       "moves": 19952,
       "n": 1000,
       "pmu": {
-        "branch_misses": 19852,
-        "cycles": 1552023,
+        "branch_misses": 19756,
+        "cycles": 1601693,
         "instructions": 3699720,
-        "ipc": 2.38380487918027,
-        "llc_misses": 1774
+        "ipc": 2.3098808573178506,
+        "llc_misses": 2208
       },
       "scenario": "best",
       "time_ns": {
-        "median": 461104.0,
-        "p25": 443280.0,
-        "p75": 501063.5
+        "median": 692032.0,
+        "p25": 642144.5,
+        "p75": 820909.0
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 10864,
+      "kind": "recursive",
+      "moves": 43904,
+      "n": 2000,
+      "pmu": {
+        "branch_misses": 50620,
+        "cycles": 3631459,
+        "instructions": 8085325,
+        "ipc": 2.226467378538488,
+        "llc_misses": 5356
+      },
+      "scenario": "best",
+      "time_ns": {
+        "median": 1566216.0,
+        "p25": 1488373.0,
+        "p75": 1732350.0
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 23728,
+      "kind": "recursive",
+      "moves": 95808,
+      "n": 4000,
+      "pmu": {
+        "branch_misses": 117837,
+        "cycles": 8152729,
+        "instructions": 17642825,
+        "ipc": 2.1640391824627065,
+        "llc_misses": 11924
+      },
+      "scenario": "best",
+      "time_ns": {
+        "median": 3501264.0,
+        "p25": 3367503.5,
+        "p75": 3818207.5
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 51456,
+      "kind": "recursive",
+      "moves": 207616,
+      "n": 8000,
+      "pmu": {
+        "branch_misses": 264284,
+        "cycles": 18398239,
+        "instructions": 38120684,
+        "ipc": 2.0719746058304818,
+        "llc_misses": 26300
+      },
+      "scenario": "best",
+      "time_ns": {
+        "median": 8014144.0,
+        "p25": 7505345.0,
+        "p75": 8160754.0
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 21,
+      "kind": "recursive",
+      "moves": 68,
+      "n": 10,
+      "pmu": {
+        "branch_misses": 4,
+        "cycles": 4391,
+        "instructions": 13047,
+        "ipc": 2.971304941926668,
+        "llc_misses": 7
+      },
+      "scenario": "average",
+      "time_ns": {
+        "median": 1673.0,
+        "p25": 1653.0,
+        "p75": 1984.0
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 62,
+      "kind": "recursive",
+      "moves": 176,
+      "n": 20,
+      "pmu": {
+        "branch_misses": 13,
+        "cycles": 9913,
+        "instructions": 31556,
+        "ipc": 3.183294663573086,
+        "llc_misses": 18
+      },
+      "scenario": "average",
+      "time_ns": {
+        "median": 3907.0,
+        "p25": 3812.0,
+        "p75": 4463.0
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 113,
+      "kind": "recursive",
+      "moves": 296,
+      "n": 30,
+      "pmu": {
+        "branch_misses": 19,
+        "cycles": 15433,
+        "instructions": 51021,
+        "ipc": 3.3059677314844813,
+        "llc_misses": 25
+      },
+      "scenario": "average",
+      "time_ns": {
+        "median": 6282.0,
+        "p25": 5941.0,
+        "p75": 9753.0
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 219,
+      "kind": "recursive",
+      "moves": 572,
+      "n": 50,
+      "pmu": {
+        "branch_misses": 29,
+        "cycles": 28419,
+        "instructions": 97791,
+        "ipc": 3.4410429642140823,
+        "llc_misses": 25
+      },
+      "scenario": "average",
+      "time_ns": {
+        "median": 11582.0,
+        "p25": 11451.0,
+        "p75": 14507.0
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 377,
+      "kind": "recursive",
+      "moves": 944,
+      "n": 75,
+      "pmu": {
+        "branch_misses": 132,
+        "cycles": 46517,
+        "instructions": 157878,
+        "ipc": 3.3939849947331084,
+        "llc_misses": 19
+      },
+      "scenario": "average",
+      "time_ns": {
+        "median": 18915.0,
+        "p25": 18099.0,
+        "p75": 23489.5
       }
     },
     {
@@ -496,17 +1516,17 @@
       "moves": 1344,
       "n": 100,
       "pmu": {
-        "branch_misses": 176,
-        "cycles": 67888,
-        "instructions": 224970,
-        "ipc": 3.3138404430827246,
-        "llc_misses": 23
+        "branch_misses": 309,
+        "cycles": 74595,
+        "instructions": 224992,
+        "ipc": 3.0161807091628123,
+        "llc_misses": 202
       },
       "scenario": "average",
       "time_ns": {
-        "median": 19636.0,
-        "p25": 18670.0,
-        "p75": 22146.5
+        "median": 33783.0,
+        "p25": 27612.0,
+        "p75": 51792.0
       }
     },
     {
@@ -516,17 +1536,17 @@
       "moves": 3088,
       "n": 200,
       "pmu": {
-        "branch_misses": 845,
-        "cycles": 159479,
+        "branch_misses": 1133,
+        "cycles": 202643,
         "instructions": 508994,
-        "ipc": 3.191605164316305,
-        "llc_misses": 105
+        "ipc": 2.5117768686803887,
+        "llc_misses": 427
       },
       "scenario": "average",
       "time_ns": {
-        "median": 45916.0,
-        "p25": 44658.5,
-        "p75": 53991.5
+        "median": 82946.0,
+        "p25": 66865.5,
+        "p75": 112631.0
       }
     },
     {
@@ -536,17 +1556,17 @@
       "moves": 6976,
       "n": 400,
       "pmu": {
-        "branch_misses": 4564,
-        "cycles": 474661,
-        "instructions": 1140248,
-        "ipc": 2.402236543554242,
-        "llc_misses": 478
+        "branch_misses": 4763,
+        "cycles": 483131,
+        "instructions": 1140246,
+        "ipc": 2.3601176492504106,
+        "llc_misses": 723
       },
       "scenario": "average",
       "time_ns": {
-        "median": 137107.0,
-        "p25": 118442.0,
-        "p75": 189775.5
+        "median": 220383.0,
+        "p25": 164739.0,
+        "p75": 291256.0
       }
     },
     {
@@ -556,17 +1576,17 @@
       "moves": 11152,
       "n": 600,
       "pmu": {
-        "branch_misses": 7906,
-        "cycles": 664535,
-        "instructions": 1818493,
-        "ipc": 2.7364894249362335,
-        "llc_misses": 605
+        "branch_misses": 8468,
+        "cycles": 692490,
+        "instructions": 1818495,
+        "ipc": 2.6260234804834726,
+        "llc_misses": 806
       },
       "scenario": "average",
       "time_ns": {
-        "median": 193623.0,
-        "p25": 189905.5,
-        "p75": 202098.5
+        "median": 291186.0,
+        "p25": 274645.0,
+        "p75": 380748.5
       }
     },
     {
@@ -576,17 +1596,17 @@
       "moves": 15552,
       "n": 800,
       "pmu": {
-        "branch_misses": 11071,
-        "cycles": 926246,
-        "instructions": 2527622,
-        "ipc": 2.7288884378448057,
-        "llc_misses": 806
+        "branch_misses": 11735,
+        "cycles": 954441,
+        "instructions": 2527623,
+        "ipc": 2.648275797037219,
+        "llc_misses": 1139
       },
       "scenario": "average",
       "time_ns": {
-        "median": 271028.0,
-        "p25": 263724.0,
-        "p75": 282484.5
+        "median": 400100.0,
+        "p25": 388447.5,
+        "p75": 449217.0
       }
     },
     {
@@ -596,17 +1616,177 @@
       "moves": 19952,
       "n": 1000,
       "pmu": {
-        "branch_misses": 14924,
-        "cycles": 1196550,
+        "branch_misses": 15245,
+        "cycles": 1242414,
         "instructions": 3245326,
-        "ipc": 2.7122360118674522,
-        "llc_misses": 1265
+        "ipc": 2.612113192542904,
+        "llc_misses": 1657
       },
       "scenario": "average",
       "time_ns": {
-        "median": 358362.0,
-        "p25": 341730.5,
-        "p75": 488009.5
+        "median": 535785.0,
+        "p25": 498434.5,
+        "p75": 615012.5
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 19326,
+      "kind": "recursive",
+      "moves": 43904,
+      "n": 2000,
+      "pmu": {
+        "branch_misses": 32387,
+        "cycles": 2693810,
+        "instructions": 7106809,
+        "ipc": 2.638199798797985,
+        "llc_misses": 3839
+      },
+      "scenario": "average",
+      "time_ns": {
+        "median": 1125610.0,
+        "p25": 1093525.0,
+        "p75": 1245830.5
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 42534,
+      "kind": "recursive",
+      "moves": 95808,
+      "n": 4000,
+      "pmu": {
+        "branch_misses": 72394,
+        "cycles": 6227118,
+        "instructions": 15454355,
+        "ipc": 2.481782905029261,
+        "llc_misses": 9465
+      },
+      "scenario": "average",
+      "time_ns": {
+        "median": 2696956.0,
+        "p25": 2514990.0,
+        "p75": 2967490.5
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 92879,
+      "kind": "recursive",
+      "moves": 207616,
+      "n": 8000,
+      "pmu": {
+        "branch_misses": 154514,
+        "cycles": 13148594,
+        "instructions": 33385807,
+        "ipc": 2.5391161214651543,
+        "llc_misses": 18652
+      },
+      "scenario": "average",
+      "time_ns": {
+        "median": 5613198.0,
+        "p25": 5333639.5,
+        "p75": 6119557.5
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 20,
+      "kind": "recursive",
+      "moves": 68,
+      "n": 10,
+      "pmu": {
+        "branch_misses": 3,
+        "cycles": 4725,
+        "instructions": 13891,
+        "ipc": 2.93989417989418,
+        "llc_misses": 24
+      },
+      "scenario": "worst",
+      "time_ns": {
+        "median": 1843.0,
+        "p25": 1783.0,
+        "p75": 2389.5
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 50,
+      "kind": "recursive",
+      "moves": 176,
+      "n": 20,
+      "pmu": {
+        "branch_misses": 4,
+        "cycles": 9654,
+        "instructions": 31612,
+        "ipc": 3.2744976175678477,
+        "llc_misses": 14
+      },
+      "scenario": "worst",
+      "time_ns": {
+        "median": 3857.0,
+        "p25": 3802.5,
+        "p75": 4799.0
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 82,
+      "kind": "recursive",
+      "moves": 296,
+      "n": 30,
+      "pmu": {
+        "branch_misses": 12,
+        "cycles": 15871,
+        "instructions": 52567,
+        "ipc": 3.3121416419885326,
+        "llc_misses": 8
+      },
+      "scenario": "worst",
+      "time_ns": {
+        "median": 6392.0,
+        "p25": 6357.0,
+        "p75": 7334.0
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 157,
+      "kind": "recursive",
+      "moves": 572,
+      "n": 50,
+      "pmu": {
+        "branch_misses": 17,
+        "cycles": 30544,
+        "instructions": 101811,
+        "ipc": 3.333256940806705,
+        "llc_misses": 9
+      },
+      "scenario": "worst",
+      "time_ns": {
+        "median": 12443.0,
+        "p25": 12338.0,
+        "p75": 13796.0
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 263,
+      "kind": "recursive",
+      "moves": 944,
+      "n": 75,
+      "pmu": {
+        "branch_misses": 35,
+        "cycles": 51129,
+        "instructions": 169645,
+        "ipc": 3.3179800113438556,
+        "llc_misses": 10
+      },
+      "scenario": "worst",
+      "time_ns": {
+        "median": 20839.0,
+        "p25": 20784.0,
+        "p75": 21059.0
       }
     },
     {
@@ -616,17 +1796,17 @@
       "moves": 1344,
       "n": 100,
       "pmu": {
-        "branch_misses": 154,
-        "cycles": 76184,
-        "instructions": 233949,
-        "ipc": 3.070841646539956,
-        "llc_misses": 60
+        "branch_misses": 57,
+        "cycles": 72817,
+        "instructions": 233779,
+        "ipc": 3.2105002952607222,
+        "llc_misses": 88
       },
       "scenario": "worst",
       "time_ns": {
-        "median": 21911.0,
-        "p25": 20283.0,
-        "p75": 37084.5
+        "median": 29656.0,
+        "p25": 28664.0,
+        "p75": 37625.5
       }
     },
     {
@@ -636,17 +1816,17 @@
       "moves": 3088,
       "n": 200,
       "pmu": {
-        "branch_misses": 219,
-        "cycles": 154928,
+        "branch_misses": 844,
+        "cycles": 169882,
         "instructions": 520364,
-        "ipc": 3.3587472890633068,
-        "llc_misses": 81
+        "ipc": 3.0630908512967823,
+        "llc_misses": 341
       },
       "scenario": "worst",
       "time_ns": {
-        "median": 44593.0,
-        "p25": 44098.0,
-        "p75": 49482.5
+        "median": 74230.0,
+        "p25": 63038.5,
+        "p75": 112972.0
       }
     },
     {
@@ -656,17 +1836,17 @@
       "moves": 6976,
       "n": 400,
       "pmu": {
-        "branch_misses": 1508,
-        "cycles": 349520,
+        "branch_misses": 2976,
+        "cycles": 403072,
         "instructions": 1139004,
-        "ipc": 3.258766308079652,
-        "llc_misses": 298
+        "ipc": 2.8258077961257544,
+        "llc_misses": 431
       },
       "scenario": "worst",
       "time_ns": {
-        "median": 101690.0,
-        "p25": 100198.0,
-        "p75": 113477.5
+        "median": 166302.0,
+        "p25": 145673.5,
+        "p75": 194645.0
       }
     },
     {
@@ -676,17 +1856,17 @@
       "moves": 11152,
       "n": 600,
       "pmu": {
-        "branch_misses": 4571,
-        "cycles": 592540,
+        "branch_misses": 4449,
+        "cycles": 603089,
         "instructions": 1807836,
-        "ipc": 3.0509940257197825,
-        "llc_misses": 685
+        "ipc": 2.9976272158835595,
+        "llc_misses": 787
       },
       "scenario": "worst",
       "time_ns": {
-        "median": 174918.0,
-        "p25": 169057.0,
-        "p75": 294797.0
+        "median": 253726.0,
+        "p25": 241528.5,
+        "p75": 269981.0
       }
     },
     {
@@ -696,17 +1876,17 @@
       "moves": 15552,
       "n": 800,
       "pmu": {
-        "branch_misses": 7149,
-        "cycles": 829028,
+        "branch_misses": 7622,
+        "cycles": 862754,
         "instructions": 2501660,
-        "ipc": 3.0175820358299115,
-        "llc_misses": 785
+        "ipc": 2.899621444815092,
+        "llc_misses": 1116
       },
       "scenario": "worst",
       "time_ns": {
-        "median": 240230.0,
-        "p25": 236458.5,
-        "p75": 258775.0
+        "median": 361077.0,
+        "p25": 340674.0,
+        "p75": 432150.0
       }
     },
     {
@@ -716,17 +1896,357 @@
       "moves": 19952,
       "n": 1000,
       "pmu": {
-        "branch_misses": 9789,
-        "cycles": 1062996,
+        "branch_misses": 10041,
+        "cycles": 1121143,
         "instructions": 3191226,
-        "ipc": 3.002105370104873,
-        "llc_misses": 1070
+        "ipc": 2.8464040715591143,
+        "llc_misses": 1516
       },
       "scenario": "worst",
       "time_ns": {
-        "median": 312796.0,
-        "p25": 304134.5,
-        "p75": 322874.5
+        "median": 469590.0,
+        "p25": 449663.5,
+        "p75": 509620.5
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 12540,
+      "kind": "recursive",
+      "moves": 43904,
+      "n": 2000,
+      "pmu": {
+        "branch_misses": 22751,
+        "cycles": 2387002,
+        "instructions": 6970588,
+        "ipc": 2.92022713009876,
+        "llc_misses": 3388
+      },
+      "scenario": "worst",
+      "time_ns": {
+        "median": 1017036.0,
+        "p25": 968951.5,
+        "p75": 1143348.5
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 27162,
+      "kind": "recursive",
+      "moves": 95808,
+      "n": 4000,
+      "pmu": {
+        "branch_misses": 49705,
+        "cycles": 5513595,
+        "instructions": 15117872,
+        "ipc": 2.7419264563320302,
+        "llc_misses": 8996
+      },
+      "scenario": "worst",
+      "time_ns": {
+        "median": 2414917.0,
+        "p25": 2171977.5,
+        "p75": 2826538.5
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 58492,
+      "kind": "recursive",
+      "moves": 207616,
+      "n": 8000,
+      "pmu": {
+        "branch_misses": 108621,
+        "cycles": 11895499,
+        "instructions": 32611307,
+        "ipc": 2.741482891974519,
+        "llc_misses": 18140
+      },
+      "scenario": "worst",
+      "time_ns": {
+        "median": 5152159.0,
+        "p25": 4856990.0,
+        "p75": 5553541.5
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 19,
+      "kind": "recursive",
+      "moves": 68,
+      "n": 10,
+      "pmu": {
+        "branch_misses": 19,
+        "cycles": 9108,
+        "instructions": 13708,
+        "ipc": 1.505050505050505,
+        "llc_misses": 129
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 3577.0,
+        "p25": 3396.5,
+        "p75": 4553.0
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 49,
+      "kind": "recursive",
+      "moves": 176,
+      "n": 20,
+      "pmu": {
+        "branch_misses": 20,
+        "cycles": 18831,
+        "instructions": 31152,
+        "ipc": 1.654293452286124,
+        "llc_misses": 261
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 7504.0,
+        "p25": 6968.0,
+        "p75": 8645.5
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 82,
+      "kind": "recursive",
+      "moves": 296,
+      "n": 30,
+      "pmu": {
+        "branch_misses": 46,
+        "cycles": 28952,
+        "instructions": 51870,
+        "ipc": 1.7915860735009672,
+        "llc_misses": 243
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 11732.0,
+        "p25": 6387.0,
+        "p75": 12539.0
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 150,
+      "kind": "recursive",
+      "moves": 572,
+      "n": 50,
+      "pmu": {
+        "branch_misses": 67,
+        "cycles": 32333,
+        "instructions": 101944,
+        "ipc": 3.152939721028052,
+        "llc_misses": 107
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 13255.0,
+        "p25": 12589.0,
+        "p75": 22116.5
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 231,
+      "kind": "recursive",
+      "moves": 944,
+      "n": 75,
+      "pmu": {
+        "branch_misses": 55,
+        "cycles": 49920,
+        "instructions": 165224,
+        "ipc": 3.309775641025641,
+        "llc_misses": 12
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 20278.0,
+        "p25": 19872.5,
+        "p75": 21235.0
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 331,
+      "kind": "recursive",
+      "moves": 1344,
+      "n": 100,
+      "pmu": {
+        "branch_misses": 96,
+        "cycles": 65242,
+        "instructions": 224717,
+        "ipc": 3.444360994451427,
+        "llc_misses": 27
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 26549.0,
+        "p25": 26404.0,
+        "p75": 29775.5
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 756,
+      "kind": "recursive",
+      "moves": 3088,
+      "n": 200,
+      "pmu": {
+        "branch_misses": 358,
+        "cycles": 156101,
+        "instructions": 511617,
+        "ipc": 3.2774741993965444,
+        "llc_misses": 202
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 63519.0,
+        "p25": 61716.0,
+        "p75": 74880.5
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 1687,
+      "kind": "recursive",
+      "moves": 6976,
+      "n": 400,
+      "pmu": {
+        "branch_misses": 2221,
+        "cycles": 447038,
+        "instructions": 1142265,
+        "ipc": 2.555185465217722,
+        "llc_misses": 850
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 226044.0,
+        "p25": 169823.0,
+        "p75": 261866.0
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 2690,
+      "kind": "recursive",
+      "moves": 11152,
+      "n": 600,
+      "pmu": {
+        "branch_misses": 4065,
+        "cycles": 573322,
+        "instructions": 1766368,
+        "ipc": 3.0809353208144814,
+        "llc_misses": 875
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 241834.0,
+        "p25": 224837.0,
+        "p75": 278492.5
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 3759,
+      "kind": "recursive",
+      "moves": 15552,
+      "n": 800,
+      "pmu": {
+        "branch_misses": 6891,
+        "cycles": 837501,
+        "instructions": 2469527,
+        "ipc": 2.9486854344054514,
+        "llc_misses": 1269
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 348483.0,
+        "p25": 334031.0,
+        "p75": 410031.5
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 4966,
+      "kind": "recursive",
+      "moves": 19952,
+      "n": 1000,
+      "pmu": {
+        "branch_misses": 8807,
+        "cycles": 1104513,
+        "instructions": 3220376,
+        "ipc": 2.9156524187583126,
+        "llc_misses": 1640
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 464961.0,
+        "p25": 443075.5,
+        "p75": 536220.0
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 10898,
+      "kind": "recursive",
+      "moves": 43904,
+      "n": 2000,
+      "pmu": {
+        "branch_misses": 42577,
+        "cycles": 3301896,
+        "instructions": 7765212,
+        "ipc": 2.3517433619956534,
+        "llc_misses": 4917
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 1429540.0,
+        "p25": 1314754.5,
+        "p75": 1598266.0
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 23770,
+      "kind": "recursive",
+      "moves": 95808,
+      "n": 4000,
+      "pmu": {
+        "branch_misses": 61728,
+        "cycles": 5711135,
+        "instructions": 15598333,
+        "ipc": 2.7312141982285483,
+        "llc_misses": 9107
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 2484077.0,
+        "p25": 2377051.0,
+        "p75": 2668312.5
+      }
+    },
+    {
+      "algorithm": "merge",
+      "comparisons": 51502,
+      "kind": "recursive",
+      "moves": 207616,
+      "n": 8000,
+      "pmu": {
+        "branch_misses": 162943,
+        "cycles": 14088117,
+        "instructions": 34569089,
+        "ipc": 2.453776398932519,
+        "llc_misses": 20802
+      },
+      "scenario": "incremental",
+      "time_ns": {
+        "median": 6016970.0,
+        "p25": 5761245.0,
+        "p75": 6288694.0
       }
     }
   ]

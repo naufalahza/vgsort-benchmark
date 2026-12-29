@@ -144,6 +144,8 @@ uv run streamlit run src/dashboard/app.py
 
 #### Opsi A: MinGW-w64 (MSYS2 UCRT64 / WinLibs)
 
+[Link Download MSYS2](https://www.msys2.org/)
+
 Pastikan `gcc`, `g++`, `mingw32-make`, dan `cmake` tersedia di `PATH` (misalnya melalui terminal **MSYS2 UCRT64** atau PowerShell dengan folder `bin` MinGW-w64 pada `PATH`), lalu gunakan preset `mingw-release` yang memakai triplet vcpkg `x64-mingw-static` dan menautkan pustaka runtime MinGW secara statis agar `sortbench.exe` dapat langsung dijalankan oleh dasbor Streamlit:
 
 ```powershell
