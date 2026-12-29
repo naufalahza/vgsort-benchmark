@@ -6,8 +6,9 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-option(SORTBENCH_ENABLE_PMU   "Enable Linux perf_event_open counters" ON)
-option(SORTBENCH_BUILD_TESTS  "Build unit tests" ON)
+option(SORTBENCH_ENABLE_PMU          "Enable Linux perf_event_open counters" ON)
+option(SORTBENCH_BUILD_TESTS         "Build unit tests" ON)
+option(SORTBENCH_MINGW_STATIC_RUNTIME "Statically link MinGW C/C++ runtime libraries" ON)
 
 find_package(CLI11 CONFIG REQUIRED)
 find_package(nlohmann_json CONFIG REQUIRED)
@@ -69,6 +70,35 @@ target_compile_options(sortbench PRIVATE
     $<$<CONFIG:Release>:${SORTBENCH_RELEASE_FLAGS}>
 )
 
+if(MINGW)
+    include(CheckCXXSourceCompiles)
+    set(CMAKE_REQUIRED_FLAGS "-std=c++23")
+    check_cxx_source_compiles("
+        #include <print>
+        int main() { std::println(\"ok\"); return 0; }
+    " SORTBENCH_HAS_NATIVE_STD_PRINT)
+    if(NOT SORTBENCH_HAS_NATIVE_STD_PRINT)
+        set(CMAKE_REQUIRED_LIBRARIES "stdc++exp")
+        check_cxx_source_compiles("
+            #include <print>
+            int main() { std::println(\"ok\"); return 0; }
+        " SORTBENCH_NEEDS_STDCPPEXP)
+        unset(CMAKE_REQUIRED_LIBRARIES)
+        if(SORTBENCH_NEEDS_STDCPPEXP)
+            target_link_libraries(sortbench PRIVATE stdc++exp)
+        endif()
+    endif()
+    unset(CMAKE_REQUIRED_FLAGS)
+
+    if(SORTBENCH_MINGW_STATIC_RUNTIME)
+        target_link_options(sortbench PRIVATE -static-libgcc -static-libstdc++)
+        find_library(SORTBENCH_WINPTHREAD_STATIC NAMES libwinpthread.a)
+        if(SORTBENCH_WINPTHREAD_STATIC)
+            target_link_libraries(sortbench PRIVATE ${SORTBENCH_WINPTHREAD_STATIC})
+        endif()
+    endif()
+endif()
+
 if(SORTBENCH_BUILD_TESTS)
     enable_testing()
     find_package(GTest CONFIG REQUIRED)
@@ -80,6 +110,12 @@ if(SORTBENCH_BUILD_TESTS)
     )
     target_link_libraries(sortbench_tests PRIVATE
       sortbench_core GTest::gtest_main)
+    if(MINGW AND SORTBENCH_MINGW_STATIC_RUNTIME)
+        target_link_options(sortbench_tests PRIVATE -static-libgcc -static-libstdc++)
+        if(SORTBENCH_WINPTHREAD_STATIC)
+            target_link_libraries(sortbench_tests PRIVATE ${SORTBENCH_WINPTHREAD_STATIC})
+        endif()
+    endif()
     target_compile_options(sortbench_tests PRIVATE
         ${SORTBENCH_WARNING_FLAGS}
         $<$<CONFIG:Release>:${SORTBENCH_RELEASE_FLAGS}>
@@ -87,5 +123,5 @@ if(SORTBENCH_BUILD_TESTS)
     target_compile_definitions(sortbench_tests PRIVATE
       SORTBENCH_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
     include(GoogleTest)
-    gtest_discover_tests(sortbench_tests)
+    gtest_discover_tests(sortbench_tests DISCOVERY_TIMEOUT 30)
 endif()

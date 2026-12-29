@@ -84,7 +84,13 @@ def test_find_sortbench_binary_resolves_windows_exe_paths(
     vs_exe.write_bytes(b"MZ")
     assert find_sortbench_binary(tmp_path) == vs_exe
 
-    # Ninja Release layout takes precedence over VS layout
+    # MinGW Release layout takes precedence over VS layout
+    mingw_exe = tmp_path / "build" / "mingw-release" / "sortbench.exe"
+    mingw_exe.parent.mkdir(parents=True)
+    mingw_exe.write_bytes(b"MZ")
+    assert find_sortbench_binary(tmp_path) == mingw_exe
+
+    # Ninja Release layout takes precedence over MinGW and VS layout
     ninja_exe = tmp_path / "build" / "release" / "sortbench.exe"
     ninja_exe.parent.mkdir(parents=True)
     ninja_exe.write_bytes(b"MZ")

@@ -196,9 +196,15 @@ std::string detect_compiler_info() {
 #if defined(__clang__) && defined(_MSC_VER)
     return "clang-cl " + std::to_string(__clang_major__) + "." + std::to_string(__clang_minor__) +
            "." + std::to_string(__clang_patchlevel__);
+#elif defined(__clang__) && (defined(__MINGW32__) || defined(__MINGW64__))
+    return "MinGW clang++ " + std::to_string(__clang_major__) + "." +
+           std::to_string(__clang_minor__) + "." + std::to_string(__clang_patchlevel__);
 #elif defined(__clang__)
     return "clang++ " + std::to_string(__clang_major__) + "." + std::to_string(__clang_minor__) +
            "." + std::to_string(__clang_patchlevel__);
+#elif defined(__GNUC__) && (defined(__MINGW32__) || defined(__MINGW64__))
+    return "MinGW g++ " + std::to_string(__GNUC__) + "." + std::to_string(__GNUC_MINOR__) + "." +
+           std::to_string(__GNUC_PATCHLEVEL__);
 #elif defined(__GNUC__)
     return "g++ " + std::to_string(__GNUC__) + "." + std::to_string(__GNUC_MINOR__) + "." +
            std::to_string(__GNUC_PATCHLEVEL__);

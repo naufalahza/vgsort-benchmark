@@ -57,9 +57,11 @@ def find_sortbench_binary(repo_root: Path | None = None) -> Path:
     if is_windows:
         candidates = [
             root / "build" / "release" / "sortbench.exe",
+            root / "build" / "mingw-release" / "sortbench.exe",
             root / "build" / "vs" / "Release" / "sortbench.exe",
             root / "build" / "release" / "Release" / "sortbench.exe",
             root / "build" / "debug" / "sortbench.exe",
+            root / "build" / "mingw-debug" / "sortbench.exe",
             root / "build" / "vs" / "Debug" / "sortbench.exe",
             root / "build" / "debug" / "Debug" / "sortbench.exe",
         ]
@@ -74,9 +76,10 @@ def find_sortbench_binary(repo_root: Path | None = None) -> Path:
             return candidate
 
     build_hint = (
-        "  cmake --preset vs && cmake --build --preset vs-release\n"
-        "  # atau dengan Ninja (Developer PowerShell / MSYS2 MinGW):\n"
-        "  cmake --preset release && cmake --build --preset release"
+        "  # Dengan MinGW-w64 (MSYS2 UCRT64 / WinLibs):\n"
+        "  cmake --preset mingw-release && cmake --build --preset mingw-release\n"
+        "  # Atau dengan Visual Studio 2022:\n"
+        "  cmake --preset vs && cmake --build --preset vs-release"
         if is_windows
         else "  cmake --preset release && cmake --build --preset release"
     )

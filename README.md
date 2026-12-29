@@ -117,7 +117,7 @@ Penerapan Strategy Pattern membuat analis bisnis dapat beralih antara Merge Sort
 
 ### 4.1 Prasyarat Sistem
 
-Aplikasi mendukung sistem operasi Linux (native atau WSL2) serta Windows 10 dan Windows 11 arsitektur x64, dengan *graceful fallback* otomatis untuk fitur PMU Linux pada sistem non-Linux. Diperlukan kompiler C++23 berupa GCC versi 14 atau lebih baru (teruji pada `g++ 15.2.0`), Clang versi 18 dengan libc++ 18, atau Visual Studio 2022 versi 17.10 ke atas pada Windows. Perangkat bangun yang dibutuhkan meliputi CMake versi 3.28 atau lebih baru [7], Ninja (opsional di Windows bila memakai preset `vs`), vcpkg yang sudah disertakan sebagai *git submodule* pada direktori `vcpkg/` [8], serta `uv` untuk mengelola lingkungan Python versi 3.12 ke atas secara otomatis [9].
+Aplikasi mendukung sistem operasi Linux (native atau WSL2) serta Windows 10 dan Windows 11 arsitektur x64, dengan *graceful fallback* otomatis untuk fitur PMU Linux pada sistem non-Linux. Diperlukan kompiler C++23 berupa GCC versi 14 atau lebih baru (Linux maupun MinGW-w64 seperti MSYS2 UCRT64 / WinLibs pada Windows), Clang versi 18 dengan libc++ 18, atau Visual Studio 2022 versi 17.10 ke atas pada Windows. Perangkat bangun yang dibutuhkan meliputi CMake versi 3.28 atau lebih baru [7], Ninja (opsional di Windows bila memakai preset `mingw-release` atau `vs`), vcpkg yang sudah disertakan sebagai *git submodule* pada direktori `vcpkg/` [8], serta `uv` untuk mengelola lingkungan Python versi 3.12 ke atas secara otomatis [9].
 
 ### 4.2 Instalasi dan Eksekusi di Linux atau WSL2
 
@@ -142,7 +142,27 @@ uv run streamlit run src/dashboard/app.py
 
 ### 4.3 Instalasi dan Eksekusi di Windows 10/11
 
-Pada PowerShell biasa di Windows, gunakan preset Visual Studio `vs` agar tidak memerlukan Ninja, lalu jalankan dasbor Streamlit yang akan mendeteksi berkas `sortbench.exe` secara otomatis. Setelah server berjalan, buka `http://localhost:8501` pada peramban untuk mengakses seluruh halaman dasbor.
+#### Opsi A: MinGW-w64 (MSYS2 UCRT64 / WinLibs)
+
+Pastikan `gcc`, `g++`, `mingw32-make`, dan `cmake` tersedia di `PATH` (misalnya melalui terminal **MSYS2 UCRT64** atau PowerShell dengan folder `bin` MinGW-w64 pada `PATH`), lalu gunakan preset `mingw-release` yang memakai triplet vcpkg `x64-mingw-static` dan menautkan pustaka runtime MinGW secara statis agar `sortbench.exe` dapat langsung dijalankan oleh dasbor Streamlit:
+
+```powershell
+git submodule update --init
+cmake --preset mingw-release
+cmake --build --preset mingw-release
+ctest --preset mingw-release
+
+uv sync
+
+.\build\mingw-release\sortbench.exe info
+.\build\mingw-release\sortbench.exe sort --data data\vgsales.csv --algo merge --n 500 --scenario average --top 10
+
+uv run streamlit run src/dashboard/app.py
+```
+
+#### Opsi B: Visual Studio 2022 (MSVC)
+
+Pada PowerShell biasa di Windows dengan Visual Studio 2022, gunakan preset `vs` agar tidak memerlukan Ninja, lalu jalankan dasbor Streamlit yang akan mendeteksi berkas `sortbench.exe` secara otomatis. Setelah server berjalan, buka `http://localhost:8501` pada peramban untuk mengakses seluruh halaman dasbor.
 
 ```powershell
 git submodule update --init

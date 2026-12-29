@@ -15,9 +15,15 @@
 #include <expected>
 #include <filesystem>
 #include <optional>
+#if __has_include(<print>)
 #include <print>
+#endif
+#if !defined(__cpp_lib_print) || __cpp_lib_print < 202207L
+#include <format>
+#endif
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 #if defined(_WIN32)
@@ -31,6 +37,28 @@
 #endif
 
 namespace {
+
+#if defined(__cpp_lib_print) && __cpp_lib_print >= 202207L
+template <typename... Args> void println_out(std::format_string<Args...> fmt, Args&&... args) {
+    std::println(fmt, std::forward<Args>(args)...);
+}
+
+template <typename... Args> void println_err(std::format_string<Args...> fmt, Args&&... args) {
+    std::println(stderr, fmt, std::forward<Args>(args)...);
+}
+#else
+template <typename... Args> void println_out(std::format_string<Args...> fmt, Args&&... args) {
+    const std::string line = std::format(fmt, std::forward<Args>(args)...);
+    std::fwrite(line.data(), 1, line.size(), stdout);
+    std::fputc('\n', stdout);
+}
+
+template <typename... Args> void println_err(std::format_string<Args...> fmt, Args&&... args) {
+    const std::string line = std::format(fmt, std::forward<Args>(args)...);
+    std::fwrite(line.data(), 1, line.size(), stderr);
+    std::fputc('\n', stderr);
+}
+#endif
 
 [[nodiscard]] std::vector<std::string_view> split_csv_tokens(std::string_view input) {
     std::vector<std::string_view> tokens;
@@ -108,19 +136,19 @@ int handle_info(const sortbench::StrategyRegistry& registry, bool as_json) {
     }
 
     if (as_json) {
-        std::println("{}", sortbench::make_info_json(info).dump(2));
+        println_out("{}", sortbench::make_info_json(info).dump(2));
         return 0;
     }
 
-    std::println("sortbench 1.0.0 — Environment Info");
-    std::println("  CPU       : {}", info.cpu);
-    std::println("  Compiler  : {}", info.compiler);
-    std::println("  Flags     : {}", info.flags);
-    std::println("  PMU       : {} ({})", info.pmu_available ? "available" : "unavailable",
-                 info.pmu_reason);
-    std::println("  Algorithms:");
+    println_out("sortbench 1.0.0 — Environment Info");
+    println_out("  CPU       : {}", info.cpu);
+    println_out("  Compiler  : {}", info.compiler);
+    println_out("  Flags     : {}", info.flags);
+    println_out("  PMU       : {} ({})", info.pmu_available ? "available" : "unavailable",
+                info.pmu_reason);
+    println_out("  Algorithms:");
     for (const auto& [name, kind] : info.algorithms) {
-        std::println("    - {} ({})", name, kind);
+        println_out("    - {} ({})", name, kind);
     }
     return 0;
 }
@@ -142,31 +170,31 @@ struct SortCliOptions {
 int handle_sort(const sortbench::StrategyRegistry& registry, const SortCliOptions& opts) {
     const auto strategy_res = registry.get(opts.algo);
     if (!strategy_res.has_value()) {
-        std::println(stderr, "Error: {}", strategy_res.error().message);
+        println_err("Error: {}", strategy_res.error().message);
         return 1;
     }
     const sortbench::SortStrategy* strategy = *strategy_res;
 
     const auto scenario_res = sortbench::parse_scenario_kind(opts.scenario);
     if (!scenario_res.has_value()) {
-        std::println(stderr, "Error: {}", scenario_res.error());
+        println_err("Error: {}", scenario_res.error());
         return 1;
     }
 
     const auto pmu_mode_res = sortbench::parse_pmu_mode(opts.pmu);
     if (!pmu_mode_res.has_value()) {
-        std::println(stderr, "Error: {}", pmu_mode_res.error());
+        println_err("Error: {}", pmu_mode_res.error());
         return 1;
     }
 
     const auto loaded = sortbench::load_games_csv(opts.data_path);
     if (!loaded.has_value()) {
-        std::println(stderr, "Error: {}", loaded.error().message);
+        println_err("Error: {}", loaded.error().message);
         return 1;
     }
     if (loaded->skipped_rows > 0) {
-        std::println(stderr, "Warning: skipped {} malformed CSV row(s) from '{}'",
-                     loaded->skipped_rows, opts.data_path.string());
+        println_err("Warning: skipped {} malformed CSV row(s) from '{}'", loaded->skipped_rows,
+                    opts.data_path.string());
     }
 
     sortbench::FilterOptions filter;
@@ -179,7 +207,7 @@ int handle_sort(const sortbench::StrategyRegistry& registry, const SortCliOption
 
     const auto filtered = sortbench::filter_games(loaded->games, filter);
     if (filtered.empty()) {
-        std::println(stderr, "Error: no games matched the specified filters");
+        println_err("Error: no games matched the specified filters");
         return 1;
     }
 
@@ -198,16 +226,16 @@ int handle_sort(const sortbench::StrategyRegistry& registry, const SortCliOption
             pmu_group.emplace(std::move(*opened));
             pmu_enabled = true;
         } else {
-            std::println(stderr, "Notice: PMU unavailable ({}); continuing with timer+OpCounter",
-                         opened.error().message);
+            println_err("Notice: PMU unavailable ({}); continuing with timer+OpCounter",
+                        opened.error().message);
         }
         break;
     }
     case sortbench::PmuMode::On: {
         auto opened = sortbench::PerfCounterGroup::open();
         if (!opened.has_value()) {
-            std::println(stderr, "Error: PMU required (--pmu on) but unavailable: {}",
-                         opened.error().message);
+            println_err("Error: PMU required (--pmu on) but unavailable: {}",
+                        opened.error().message);
             return 1;
         }
         pmu_group.emplace(std::move(*opened));
@@ -231,29 +259,28 @@ int handle_sort(const sortbench::StrategyRegistry& registry, const SortCliOption
     meta.validated_sorted = result.validated_sorted;
 
     if (opts.as_json) {
-        std::println("{}", sortbench::make_sort_json(meta, result, opts.top).dump(2));
+        println_out("{}", sortbench::make_sort_json(meta, result, opts.top).dump(2));
         return result.validated_sorted ? 0 : 2;
     }
 
-    std::println("Algorithm : {} ({})", meta.algorithm, meta.kind);
-    std::println("Scenario  : {} | n={} | seed={} | validated={}", meta.scenario, meta.n, meta.seed,
-                 meta.validated_sorted ? "true" : "false");
-    std::println(
-        "Metrics   : elapsed_ns={} | comparisons={} | moves={}",
-        result.elapsed_ns, result.ops.comparisons, result.ops.moves);
+    println_out("Algorithm : {} ({})", meta.algorithm, meta.kind);
+    println_out("Scenario  : {} | n={} | seed={} | validated={}", meta.scenario, meta.n, meta.seed,
+                meta.validated_sorted ? "true" : "false");
+    println_out("Metrics   : elapsed_ns={} | comparisons={} | moves={}", result.elapsed_ns,
+                result.ops.comparisons, result.ops.moves);
     if (result.pmu.has_value()) {
-        std::println("PMU       : cycles={} | instructions={} | ipc={:.3f} | llc_misses={} | "
-                     "branch_misses={}",
-                     result.pmu->cycles, result.pmu->instructions, result.pmu->ipc,
-                     result.pmu->llc_misses, result.pmu->branch_misses);
+        println_out("PMU       : cycles={} | instructions={} | ipc={:.3f} | llc_misses={} | "
+                    "branch_misses={}",
+                    result.pmu->cycles, result.pmu->instructions, result.pmu->ipc,
+                    result.pmu->llc_misses, result.pmu->branch_misses);
     }
 
     const std::size_t show = std::min(opts.top, result.sorted_data.size());
-    std::println("Top {} games:", show);
+    println_out("Top {} games:", show);
     for (std::size_t i = 0; i < show; ++i) {
         const auto& g = result.sorted_data[i];
-        std::println("  {:>3}. {:<40} | {:<6} | {:<12} | {:.2f}M", i + 1, g.name, g.platform,
-                     g.genre, g.global_sales);
+        println_out("  {:>3}. {:<40} | {:<6} | {:<12} | {:.2f}M", i + 1, g.name, g.platform,
+                    g.genre, g.global_sales);
     }
     return result.validated_sorted ? 0 : 2;
 }
@@ -275,19 +302,19 @@ struct BenchCliOptions {
 int handle_bench(const sortbench::StrategyRegistry& registry, const BenchCliOptions& opts) {
     const auto sizes_res = parse_sizes_list(opts.sizes);
     if (!sizes_res.has_value()) {
-        std::println(stderr, "Error: {}", sizes_res.error());
+        println_err("Error: {}", sizes_res.error());
         return 1;
     }
 
     const auto scenarios_res = parse_scenarios_list(opts.scenarios);
     if (!scenarios_res.has_value()) {
-        std::println(stderr, "Error: {}", scenarios_res.error());
+        println_err("Error: {}", scenarios_res.error());
         return 1;
     }
 
     const auto pmu_mode_res = sortbench::parse_pmu_mode(opts.pmu);
     if (!pmu_mode_res.has_value()) {
-        std::println(stderr, "Error: {}", pmu_mode_res.error());
+        println_err("Error: {}", pmu_mode_res.error());
         return 1;
     }
 
@@ -298,7 +325,7 @@ int handle_bench(const sortbench::StrategyRegistry& registry, const BenchCliOpti
         for (const auto tok : split_csv_tokens(opts.algos)) {
             const auto res = registry.get(tok);
             if (!res.has_value()) {
-                std::println(stderr, "Error: {}", res.error().message);
+                println_err("Error: {}", res.error().message);
                 return 1;
             }
             strategies.push_back(*res);
@@ -307,12 +334,12 @@ int handle_bench(const sortbench::StrategyRegistry& registry, const BenchCliOpti
 
     const auto loaded = sortbench::load_games_csv(opts.data_path);
     if (!loaded.has_value()) {
-        std::println(stderr, "Error: {}", loaded.error().message);
+        println_err("Error: {}", loaded.error().message);
         return 1;
     }
     if (loaded->skipped_rows > 0) {
-        std::println(stderr, "Warning: skipped {} malformed CSV row(s) from '{}'",
-                     loaded->skipped_rows, opts.data_path.string());
+        println_err("Warning: skipped {} malformed CSV row(s) from '{}'", loaded->skipped_rows,
+                    opts.data_path.string());
     }
 
     sortbench::ScenarioGenerator generator(loaded->games);
@@ -328,30 +355,30 @@ int handle_bench(const sortbench::StrategyRegistry& registry, const BenchCliOpti
     sortbench::BenchmarkHarness harness;
     const auto report_res = harness.run(strategies, generator, cfg);
     if (!report_res.has_value()) {
-        std::println(stderr, "Error: {}", report_res.error());
+        println_err("Error: {}", report_res.error());
         return 1;
     }
 
     for (const auto& warning : report_res->warnings) {
-        std::println(stderr, "Notice: {}", warning);
+        println_err("Notice: {}", warning);
     }
 
     const auto write_res = sortbench::write_bench_outputs(*report_res, opts.out_dir);
     if (!write_res.has_value()) {
-        std::println(stderr, "Error: {}", write_res.error());
+        println_err("Error: {}", write_res.error());
         return 1;
     }
 
     if (opts.as_json) {
-        std::println("{}", sortbench::make_bench_summary_json(*report_res).dump(2));
+        println_out("{}", sortbench::make_bench_summary_json(*report_res).dump(2));
         return 0;
     }
 
-    std::println("Benchmark complete ({} configurations, reps={}, pmu={}).",
-                 report_res->results.size(), report_res->meta.reps,
-                 report_res->meta.pmu ? "true" : "false");
-    std::println("  Summary : {}", (opts.out_dir / "bench_summary.json").string());
-    std::println("  Raw CSV : {}", (opts.out_dir / "bench_raw.csv").string());
+    println_out("Benchmark complete ({} configurations, reps={}, pmu={}).",
+                report_res->results.size(), report_res->meta.reps,
+                report_res->meta.pmu ? "true" : "false");
+    println_out("  Summary : {}", (opts.out_dir / "bench_summary.json").string());
+    println_out("  Raw CSV : {}", (opts.out_dir / "bench_raw.csv").string());
     return 0;
 }
 
