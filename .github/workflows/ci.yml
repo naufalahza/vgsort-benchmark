@@ -1,0 +1,148 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux-gcc:
+    name: Linux (GCC 14 + Python)
+    runs-on: ubuntu-24.04
+    env:
+      CC: gcc-14
+      CXX: g++-14
+      VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/.vcpkg-cache
+
+    steps:
+      - name: Checkout repository (with vcpkg submodule)
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Install build tools and GCC 14
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gcc-14 g++-14 ninja-build pkg-config curl zip unzip tar
+
+      - name: Cache vcpkg binary packages
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
+          key: vcpkg-${{ runner.os }}-gcc14-${{ hashFiles('vcpkg.json', 'CMakePresets.json') }}
+          restore-keys: |
+            vcpkg-${{ runner.os }}-gcc14-
+
+      - name: Configure and build C++23 engine (Release)
+        run: |
+          mkdir -p "${VCPKG_DEFAULT_BINARY_CACHE}"
+          cmake --preset release
+          cmake --build --preset release
+
+      - name: Run C++ unit tests (CTest)
+        run: ctest --preset release
+
+      - name: Smoke-test CLI (info & sort)
+        run: |
+          ./build/release/sortbench info --json
+          ./build/release/sortbench sort \
+            --data data/vgsales.csv \
+            --algo merge --n 200 --scenario average --pmu auto --json > /dev/null
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Sync Python dependencies
+        run: uv sync --locked
+
+      - name: Lint and format check Python dashboard (ruff)
+        run: |
+          uv run ruff check src/dashboard
+          uv run ruff format --check src/dashboard
+
+      - name: Run Python tests (pytest)
+        run: uv run pytest
+
+  windows-mingw:
+    name: Windows (MinGW-w64 UCRT64 + Python)
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}\.vcpkg-cache
+
+    steps:
+      - name: Checkout repository (with vcpkg submodule)
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Set up MSYS2 MinGW-w64 (UCRT64)
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-make
+
+      - name: Add MinGW UCRT64 bin to PATH
+        run: |
+          Add-Content -Path $env:GITHUB_PATH -Value "C:\msys64\ucrt64\bin"
+
+      - name: Cache vcpkg binary packages
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
+          key: vcpkg-${{ runner.os }}-mingw-${{ hashFiles('vcpkg.json', 'CMakePresets.json') }}
+          restore-keys: |
+            vcpkg-${{ runner.os }}-mingw-
+
+      - name: Configure and build C++23 engine (MinGW Release)
+        run: |
+          New-Item -ItemType Directory -Force -Path $env:VCPKG_DEFAULT_BINARY_CACHE | Out-Null
+          # MinGW Makefiles generator forbids sh.exe on PATH.
+          $env:PATH = ($env:PATH -split ';' | Where-Object {
+            $_ -and -not (Test-Path (Join-Path $_ 'sh.exe'))
+          }) -join ';'
+          g++ --version
+          cmake --preset mingw-release
+          cmake --build --preset mingw-release --parallel
+
+      - name: Run C++ unit tests (CTest)
+        run: ctest --preset mingw-release
+
+      - name: Smoke-test CLI (info & sort)
+        run: |
+          .\build\mingw-release\sortbench.exe info --json
+          .\build\mingw-release\sortbench.exe sort `
+            --data data\vgsales.csv `
+            --algo merge --n 200 --scenario average --pmu auto --json | Out-Null
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Sync Python dependencies
+        run: uv sync --locked
+
+      - name: Run Python integration tests against MinGW binary (pytest)
+        run: uv run pytest
+
+      - name: Upload Windows MinGW binary artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sortbench-windows-mingw-x64
+          path: build/mingw-release/sortbench.exe
+          retention-days: 14

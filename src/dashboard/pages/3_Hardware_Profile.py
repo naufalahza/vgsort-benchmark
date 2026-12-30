@@ -18,9 +18,7 @@ from ui_common import (
     resolve_summary_source,
 )
 
-st.set_page_config(
-    page_title="Hardware Profile", layout="wide"
-)
+st.set_page_config(page_title="Hardware Profile", layout="wide")
 st.title("Counter PMU Linux (`perf_event_open`)")
 st.caption(
     "Analisis mikroarsitektur CPU: Instructions Per Cycle (IPC), LLC/Cache Misses, "
@@ -104,9 +102,9 @@ st.divider()
 st.markdown(
     """
 ### Interpretasi Mikroarsitektur
-- Pada **Insertion Sort (Iteratif)**, akses memori berurutan (*high spatial locality*) tanpa overhead
-  rekursi, sehingga sering memiliki *cache miss* sangat rendah pada data kecil atau hampir terurut
-  (*best/incremental*). Namun pada data acak/terbalik besar, jumlah instruksi dan *branch
+- Pada **Insertion Sort (Iteratif)**, akses memori berurutan (*high spatial locality*) tanpa
+  overhead rekursi, sehingga sering memiliki *cache miss* sangat rendah pada data kecil atau hampir
+  terurut (*best/incremental*). Namun pada data acak/terbalik besar, jumlah instruksi dan *branch
   misprediction* melonjak kuadratik $O(n^2)$.
 - **Merge Sort (Rekursif)** Memanfaatkan pola *divide-and-conquer* dan aliran merge dua-arah,
   sehingga pada $n$ kecil memiliki overhead instruksi & cache footprint lebih besar. Namun pada

@@ -22,9 +22,7 @@ from ui_common import (
     resolve_summary_source,
 )
 
-st.set_page_config(
-    page_title="Benchmark Report", layout="wide"
-)
+st.set_page_config(page_title="Benchmark Report", layout="wide")
 st.title("Analisis Efisiensi Empiris vs Teoretis")
 st.caption(
     "Visualisasi waktu eksekusi median (+ IQR p25–p75), jumlah perbandingan, skala log-log, "

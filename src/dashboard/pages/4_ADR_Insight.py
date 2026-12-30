@@ -13,9 +13,7 @@ from analysis import (
 )
 from ui_common import cached_bench_summary, resolve_summary_source
 
-st.set_page_config(
-    page_title="Mini ADR", layout="wide"
-)
+st.set_page_config(page_title="Mini ADR", layout="wide")
 st.title("Kapan Insertion Sort Lebih Menguntungkan dari Merge Sort?")
 st.caption(
     "Bukti empiris *crossover point* n*, performa skenario update inkremental, dan panduan "
