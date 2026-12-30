@@ -104,10 +104,8 @@ Tabel berikut merangkum kondisi kapan Insertion Sort lebih menguntungkan dibandi
 
 | Kondisi Beban Kerja | Rekomendasi Algoritma | Dasar Empiris |
 |---|---|---|
-| Katalog umum, acak, atau urutan tidak diketahui ($n \ge 64$) | Merge Sort (bawaan) | Jaminan $\Theta(n \log n)$, waktu median $5{,}41\text{ ms}$ pada $n = 8.000$ ($59{,}78\times$ hingga $131{,}56\times$ lebih cepat dari Insertion Sort), dan stabil. |
 | Subset hasil filter sangat kecil ($n \le 64$ acak, $n \le 15$ terbalik) | Insertion Sort | Berada di bawah *crossover point* ($n^* \approx 66{,}7$ pada data acak), $0$ alokasi *heap*, $17{,}5\times$ lebih sedikit *LLC misses*, dan $1{,}64\times$ lebih cepat pada $n = 50$. |
 | Data sudah atau hampir terurut serta *incremental append* ($k \ll n$) | Insertion Sort | Bersifat adaptif $O(n + k \cdot n)$, tercatat $8{,}55\times$ hingga $14{,}04\times$ lebih cepat pada $n = 8.000$ dengan penurunan *LLC misses* sebesar $91\%$. |
-| Evolusi sistem produksi bergaya Timsort | Hybrid Merge dan Insertion ($K \in [32, 64]$) | Merge Sort menangani partisi besar dan Insertion Sort menangani *subarray* berukuran paling banyak $64$ elemen, selaras dengan ambang *minrun* pada Timsort [6]. |
 
 ### 3.3 Konsekuensi dan Arah Pengembangan
 
@@ -384,6 +382,8 @@ Solusi asimtotik rekurensi tersebut diselesaikan menggunakan *Master Method* pad
 $$
 T(n) = \Theta(n^{\log_b a} \lg^{k + 1} n) = \Theta(n \lg n)
 $$
+
+![Master Theorem](screenshots/master_theorem.png)
 
 ### 8.3 Kesesuaian Pertumbuhan Waktu Empiris dengan Teori
 
